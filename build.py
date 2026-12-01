@@ -115,6 +115,8 @@ kb = {"services": [{"id": s["id"], "title": s["title"], "desc": s["desc"], "cat"
 kb_json = json.dumps(kb, ensure_ascii=False).replace("</", "<\\/")
 
 CONFIG = json.loads((SRC / "config.json").read_text())
+BASE = "https://amazioo.com"
+URLS = []
 header = (SRC / "partials" / "header.html").read_text()
 footer = (SRC / "partials" / "footer.html").read_text()
 head = (SRC / "partials" / "head.html").read_text()
@@ -123,13 +125,18 @@ for page in sorted((SRC / "pages").glob("*.html")):
     raw = page.read_text()
     meta_line, body = raw.split("\n", 1)
     meta = json.loads(re.sub(r"^<!--|-->$", "", meta_line.strip()))
-    out = head.replace("{{TITLE}}", e(meta["title"])).replace("{{DESCRIPTION}}", e(meta["description"])).replace("{{BODY_CLASS}}", meta.get("body", ""))
+    canon = BASE + "/" + ("" if page.stem == "index" else page.name)
+    URLS.append((canon, "1.0" if page.stem == "index" else "0.8"))
+    out = head.replace("{{TITLE}}", e(meta["title"])).replace("{{DESCRIPTION}}", e(meta["description"])).replace("{{BODY_CLASS}}", meta.get("body", "")).replace("{{CANONICAL}}", canon)
     out += header.replace(f'data-page="{page.stem}"', f'data-page="{page.stem}" aria-current="page"') + body + footer
     for k, v in {"SERVICES_HOME": home_cards, "SERVICES_ALL": services_all, "CATEGORY_NAV": cat_nav,
                  "SERVICE_OPTIONS": options, "FOOTER_SERVICES": footer_services, "SERVICE_COUNT": str(len(all_services)), "VER": VER, "FAQ_ITEMS": faq_items, "FAQ_SCHEMA": faq_schema, "LOGOS": logos,
                  "ORBIT_INNER": orbit_inner, "ORBIT_OUTER": orbit_outer, "GALLERY": gallery, "KB_JSON": kb_json, "LOG_URL": CONFIG.get("log_url", "")}.items():
         out = out.replace("{{" + k + "}}", v)
     out = out.replace("{{ROOT}}", "")
+    if page.stem == "404":
+        import re as _r
+        out = _r.sub(r'(href|src)="(?!https?:|mailto:|tel:|#|/|data:)', r'\1="/', out).replace('content="index, follow, max-image-preview:large"', 'content="noindex"')
     (ROOT / page.name).write_text(out)
     print("built", page.name)
 
@@ -240,10 +247,24 @@ for s, c in all_services:
 '''
     title = f'{s["title"]} | Amazioo Limited'
     desc = (s["desc"] + " " + d["intro"][0])[:155].rsplit(" ", 1)[0] + "…"
-    out = head.replace("{{TITLE}}", e(title)).replace("{{DESCRIPTION}}", e(desc)).replace("{{BODY_CLASS}}", "page-service")
+    canon = f'{BASE}/services/{s["id"]}.html'
+    URLS.append((canon, "0.7"))
+    out = head.replace("{{TITLE}}", e(title)).replace("{{DESCRIPTION}}", e(desc)).replace("{{BODY_CLASS}}", "page-service").replace("{{CANONICAL}}", canon)
     out += header.replace('data-page="services"', 'data-page="services" aria-current="page"') + body + footer
     for k, v in {"FOOTER_SERVICES": footer_services, "VER": VER, "KB_JSON": kb_json, "LOG_URL": CONFIG.get("log_url", "")}.items():
         out = out.replace("{{" + k + "}}", v)
     out = to_sub(out).replace("{{ROOT}}", "../")
     (ROOT / "services" / f'{s["id"]}.html').write_text(out)
 print("service pages:", len(all_services) - len(missing), "missing details:", missing)
+
+# ---------- sitemap + robots ----------
+import datetime
+today = datetime.date.today().isoformat()
+sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+for u, pr in URLS:
+    if u.endswith("/404.html"): continue
+    sm.append(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod><priority>{pr}</priority></url>")
+sm.append("</urlset>")
+(ROOT / "sitemap.xml").write_text("\n".join(sm) + "\n")
+(ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /src/\n\nSitemap: {BASE}/sitemap.xml\n")
+print("sitemap urls:", len(URLS))

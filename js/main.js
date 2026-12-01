@@ -10,13 +10,15 @@
   /* ---------- Header + mobile menu ---------- */
   var nav = $("#nav"), burger = $("#burger"), mmenu = $("#mmenu");
   var darkZones = $$(".hero, .phero, .marquee, .panel, .gallery, .quote, .footer");
-  function overDark() {
+  function overDark(y) {
+    y = y == null ? 40 : y;
     for (var i = 0; i < darkZones.length; i++) {
       var r = darkZones[i].getBoundingClientRect();
-      if (r.top <= 40 && r.bottom >= 40) return true;
+      if (r.top <= y && r.bottom >= y) return true;
     }
     return false;
   }
+  var aiBox = document.getElementById("ai");
   function setMenu(open) {
     burger.setAttribute("aria-expanded", open);
     mmenu.classList.toggle("is-open", open);
@@ -50,6 +52,7 @@
     requestAnimationFrame(function () {
       ticking = false;
       if (!mmenu.classList.contains("is-open")) nav.classList.toggle("is-solid", !overDark());
+      if (aiBox) aiBox.classList.toggle("on-light", !overDark(window.innerHeight - 40));
       if (statement && words.length) {
         var on = Math.round(clamp(progress(statement) * 1.25, 0, 1) * words.length);
         for (var i = 0; i < words.length; i++) words[i].classList.toggle("on", reduce || i < on);

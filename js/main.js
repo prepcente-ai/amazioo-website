@@ -131,6 +131,14 @@
         d.get("investment") ? "Investment budget: " + d.get("investment") : "",
         d.get("consult") ? "Wants a consultation on how to invest: Yes" : "",
         d.get("message") ? "Message: " + d.get("message") : ""].filter(Boolean).join("\n");
+      if (window.AMZ_LOG) {
+        var tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (er) {}
+        try { fetch(window.AMZ_LOG, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ type: "quote", session: "FORM", name: name, email: d.get("email") || "", phone: phone, topic: svcText,
+            investment: d.get("investment") || "", consult: d.get("consult") ? "Yes" : "No", text: d.get("message") || "",
+            page: location.pathname.replace(/^\//, "") || "index.html", tz: tz, lang: navigator.language || "",
+            device: /Mobi|Android|iPhone/i.test(navigator.userAgent) ? "Mobile" : "Desktop" }) }); } catch (er) {}
+      }
       window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
     });
   });

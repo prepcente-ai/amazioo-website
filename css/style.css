@@ -652,3 +652,23 @@ body{overflow-x:clip;max-width:100%}
 .legal__body p{margin-bottom:14px}
 .legal__body ul{padding-left:20px;display:grid;gap:10px}
 .legal__body a{color:var(--blue);text-decoration:underline}
+/* Founder spotlight */
+.founder-spot{display:grid;grid-template-columns:minmax(260px,400px) 1fr;gap:56px;align-items:center}
+.founder-spot__photo{position:relative;margin:0;border-radius:28px;overflow:hidden;box-shadow:0 30px 60px rgba(11,13,23,.18)}
+.founder-spot__photo img{width:100%;height:auto;display:block;aspect-ratio:4/5;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.founder-spot__photo:hover img{transform:scale(1.04)}
+.founder-spot__photo figcaption{position:absolute;left:16px;right:16px;bottom:16px;padding:14px 18px;border-radius:18px;background:rgba(26,26,26,.35);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;display:flex;flex-direction:column}
+.founder-spot__photo figcaption b{font-size:18px}
+.founder-spot__photo figcaption span{font-size:13px;opacity:.85}
+.founder-spot__body h3{font-size:clamp(24px,2.6vw,34px);margin-bottom:14px}
+.founder-spot__body>p{color:var(--ink-3);font-size:17px;margin-bottom:24px}
+.depts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:28px}
+.dept{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:2px;transition:transform .35s,box-shadow .35s,border-color .35s}
+.dept:hover,.dept.is-active{transform:translateY(-4px);border-color:rgba(46,111,192,.3);box-shadow:0 20px 40px rgba(46,111,192,.14)}
+.dept__ic{width:38px;height:38px;border-radius:12px;background:#eaf3fc;color:var(--blue);display:grid;place-items:center;margin-bottom:10px}
+.dept__ic svg{width:20px;height:20px}
+.dept b{font-size:15px}
+.dept small{font-size:12px;color:var(--ink-3)}
+.founder__img{width:clamp(160px,20vw,260px);aspect-ratio:4/5;object-fit:cover;border-radius:28px}
+@media (max-width:1024px){.founder-spot{grid-template-columns:1fr;gap:36px}.founder-spot__photo{max-width:420px;margin:0 auto}}
+@media (max-width:640px){.depts{grid-template-columns:1fr 1fr}}

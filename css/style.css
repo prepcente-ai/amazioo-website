@@ -560,3 +560,4 @@ main,.footer{position:relative;z-index:1}
 .ai.on-light .ai__send{color:var(--ink);border-color:rgba(11,13,23,.22)}
 .ai.on-light .ai__send:not(:disabled){background:var(--ink);color:#fff;border-color:var(--ink)}
 .ai.on-light .ai__min{color:var(--ink);background:rgba(11,13,23,.08)}
+[data-count]{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}

@@ -102,8 +102,9 @@
     (function step(ts) {
       if (run !== el._run) return;
       if (!t0) t0 = ts;
-      var k = Math.min(1, (ts - t0) / 1600);
-      el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))).toLocaleString("en-US") + suf;
+      var k = Math.min(1, (ts - t0) / (end >= 1000 ? 2600 : 1800));
+      var e = k === 1 ? 1 : 1 - Math.pow(2, -10 * k);
+      el.textContent = Math.round(end * e).toLocaleString("en-US") + suf;
       if (k < 1) requestAnimationFrame(step);
     })(performance.now());
   }

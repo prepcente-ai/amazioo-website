@@ -114,6 +114,7 @@ kb = {"services": [{"id": s["id"], "title": s["title"], "desc": s["desc"], "cat"
       "faqs": faqs}
 kb_json = json.dumps(kb, ensure_ascii=False).replace("</", "<\\/")
 
+CONFIG = json.loads((SRC / "config.json").read_text())
 header = (SRC / "partials" / "header.html").read_text()
 footer = (SRC / "partials" / "footer.html").read_text()
 head = (SRC / "partials" / "head.html").read_text()
@@ -126,7 +127,7 @@ for page in sorted((SRC / "pages").glob("*.html")):
     out += header.replace(f'data-page="{page.stem}"', f'data-page="{page.stem}" aria-current="page"') + body + footer
     for k, v in {"SERVICES_HOME": home_cards, "SERVICES_ALL": services_all, "CATEGORY_NAV": cat_nav,
                  "SERVICE_OPTIONS": options, "FOOTER_SERVICES": footer_services, "SERVICE_COUNT": str(len(all_services)), "VER": VER, "FAQ_ITEMS": faq_items, "FAQ_SCHEMA": faq_schema, "LOGOS": logos,
-                 "ORBIT_INNER": orbit_inner, "ORBIT_OUTER": orbit_outer, "GALLERY": gallery, "KB_JSON": kb_json}.items():
+                 "ORBIT_INNER": orbit_inner, "ORBIT_OUTER": orbit_outer, "GALLERY": gallery, "KB_JSON": kb_json, "LOG_URL": CONFIG.get("log_url", "")}.items():
         out = out.replace("{{" + k + "}}", v)
     out = out.replace("{{ROOT}}", "")
     (ROOT / page.name).write_text(out)
@@ -241,7 +242,7 @@ for s, c in all_services:
     desc = (s["desc"] + " " + d["intro"][0])[:155].rsplit(" ", 1)[0] + "…"
     out = head.replace("{{TITLE}}", e(title)).replace("{{DESCRIPTION}}", e(desc)).replace("{{BODY_CLASS}}", "page-service")
     out += header.replace('data-page="services"', 'data-page="services" aria-current="page"') + body + footer
-    for k, v in {"FOOTER_SERVICES": footer_services, "VER": VER, "KB_JSON": kb_json}.items():
+    for k, v in {"FOOTER_SERVICES": footer_services, "VER": VER, "KB_JSON": kb_json, "LOG_URL": CONFIG.get("log_url", "")}.items():
         out = out.replace("{{" + k + "}}", v)
     out = to_sub(out).replace("{{ROOT}}", "../")
     (ROOT / "services" / f'{s["id"]}.html').write_text(out)

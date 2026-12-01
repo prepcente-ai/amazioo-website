@@ -629,3 +629,26 @@ body{overflow-x:clip;max-width:100%}
 .hero .reveal:nth-child(3),.phero .reveal:nth-child(3){animation-delay:.16s}
 .hero .reveal:nth-child(4),.phero .reveal:nth-child(4){animation-delay:.24s}
 .hero .reveal:nth-child(5),.phero .reveal:nth-child(5){animation-delay:.32s}
+/* Chat lead form */
+.ai__lead{display:grid;gap:8px;margin:0}
+.ai__lead b{font-size:15px;color:#fff}
+.ai__lead>span{font-size:13px;color:rgba(255,255,255,.7);margin-bottom:4px}
+.ai__lead input[name]{font:inherit;font-size:14px;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:10px 12px;outline:none}
+.ai__lead input[name]:focus{border-color:var(--sky)}
+.ai__lead input::placeholder{color:rgba(255,255,255,.5)}
+.ai__consent{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:rgba(255,255,255,.7);line-height:1.45}
+.ai__consent input{margin-top:2px;accent-color:var(--sky)}
+.ai__consent a,.ai__note a{color:var(--sky);text-decoration:underline}
+.ai__err{color:#fca5a5;font-size:12px;margin:0}
+.ai__err:empty{display:none}
+.ai__lead-btns{display:flex;gap:8px}
+.ai__lead-btns button{font:inherit;font-size:13px;font-weight:600;padding:9px 14px;border-radius:12px;border:0;cursor:pointer}
+.ai__lead-btns button[type=submit]{background:var(--sky);color:var(--night);flex:1}
+.ai__lead-btns .ai__skip{background:rgba(255,255,255,.08);color:#fff}
+/* Legal page */
+.phero--small{min-height:46vh}
+.legal__body{font-size:17px;color:var(--ink-2)}
+.legal__body h2{font-size:26px;margin:40px 0 12px;color:var(--ink)}
+.legal__body p{margin-bottom:14px}
+.legal__body ul{padding-left:20px;display:grid;gap:10px}
+.legal__body a{color:var(--blue);text-decoration:underline}

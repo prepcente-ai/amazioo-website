@@ -14,7 +14,7 @@ Placeholders inside pages:
   {{SERVICE_OPTIONS}}   <option> list for the quote form
   {{FOOTER_SERVICES}}   footer links
 """
-import html, json, pathlib, re
+import hashlib, html, json, pathlib, re
 
 ROOT = pathlib.Path(__file__).parent
 SRC = ROOT / "src"
@@ -78,6 +78,7 @@ options = '<option value="">Choose a service</option>' + "".join(
     for c in data["categories"]) + '<option value="other">Something else</option>'
 footer_services = "".join(f'<li><a href="services.html#cat-{e(c["id"])}">{e(c["title"])}</a></li>' for c in data["categories"])
 
+VER = hashlib.md5((ROOT / "css/style.css").read_bytes() + (ROOT / "js/main.js").read_bytes()).hexdigest()[:8]
 header = (SRC / "partials" / "header.html").read_text()
 footer = (SRC / "partials" / "footer.html").read_text()
 head = (SRC / "partials" / "head.html").read_text()
@@ -89,7 +90,7 @@ for page in sorted((SRC / "pages").glob("*.html")):
     out = head.replace("{{TITLE}}", e(meta["title"])).replace("{{DESCRIPTION}}", e(meta["description"])).replace("{{BODY_CLASS}}", meta.get("body", ""))
     out += header.replace(f'data-page="{page.stem}"', f'data-page="{page.stem}" aria-current="page"') + body + footer
     for k, v in {"SERVICES_HOME": home_cards, "SERVICES_ALL": services_all, "CATEGORY_NAV": cat_nav,
-                 "SERVICE_OPTIONS": options, "FOOTER_SERVICES": footer_services, "SERVICE_COUNT": str(len(all_services))}.items():
+                 "SERVICE_OPTIONS": options, "FOOTER_SERVICES": footer_services, "SERVICE_COUNT": str(len(all_services)), "VER": VER}.items():
         out = out.replace("{{" + k + "}}", v)
     (ROOT / page.name).write_text(out)
     print("built", page.name)

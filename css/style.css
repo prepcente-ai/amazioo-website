@@ -674,3 +674,4 @@ body{overflow-x:clip;max-width:100%}
 @media (max-width:1024px){.founder-spot{grid-template-columns:1fr;gap:36px}.founder-spot__photo{max-width:420px;margin:0 auto}}
 @media (max-width:640px){.depts{grid-template-columns:1fr 1fr}}
 @media (min-width:700px){.hero__title .nowrap-lg{white-space:nowrap}}
+@media (min-width:900px){.hero__inner{max-width:1240px}.hero__title{font-size:clamp(56px,7.2vw,104px)}.hero__title .grad{white-space:nowrap}}

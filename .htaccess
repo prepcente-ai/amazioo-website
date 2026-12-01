@@ -1,0 +1,6 @@
+# Hide build sources from visitors
+RedirectMatch 404 ^/(src|\.git)(/|$)
+<FilesMatch "^(build\.py|README\.md)$">
+  Require all denied
+</FilesMatch>
+ErrorDocument 404 /index.html

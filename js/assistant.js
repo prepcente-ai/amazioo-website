@@ -4,7 +4,7 @@
 (function () {
   "use strict";
   var KB = window.AMZ_KB || { services: [], faqs: [] };
-  var WA = "923026170166";
+  var WA = "13072076782";
   var root = document.getElementById("ai");
   if (!root) return;
   var launch = document.querySelector(".ai__launch");
@@ -50,8 +50,8 @@
         chips: [sp ? quoteChip(sp) : '<a href="contact.html">Get a quote</a>', waChip(q)] };
     }
     if (has(t, ["contact", "phone", "number", "call", "whatsapp", "rabta", "email", "reach", "talk"]) && !has(t, ["consultation"]))
-      return { text: "You can reach us on WhatsApp anytime, or call our US line on <b>+1 307-207-6782</b>. For a quote, the fastest way is the form on our contact page.",
-        chips: ['<a href="tel:+13072076782">Call +1 307-207-6782</a>', waChip(), '<a href="contact.html">Contact page</a>'] };
+      return { text: "You can reach us on WhatsApp or call our US line on <b>+1 307-207-6782</b>, or email <b>info@amazioo.com</b>. For a quote, the fastest way is the form on our contact page.",
+        chips: ['<a href="tel:+13072076782">Call +1 307-207-6782</a>', '<a href="mailto:info@amazioo.com">Email us</a>', waChip(), '<a href="contact.html">Contact page</a>'] };
     if (has(t, ["office", "offices", "address", "located", "location", "where", "kahan", "country", "countries"]) && !has(t, ["us address", "physical address", "3pl", "warehouse"]))
       return { text: "We have three offices:<br><b>USA</b>: 11506 W 165th Terrace, Overland Park, Kansas 66221<br><b>UK</b>: 97 Throckmorton Road, Redditch, England, B98 7RL<br><b>Pakistan</b>: Main Market, WAPDA Town, Gujranwala",
         chips: ['<a href="contact.html#offices">See offices</a>', waChip()] };

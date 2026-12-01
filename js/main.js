@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  var WA_NUMBER = "923026170166";
+  var WA_NUMBER = "13072076782";
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var DPR = Math.min(window.devicePixelRatio || 1, 2);
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -50,7 +50,6 @@
     requestAnimationFrame(function () {
       ticking = false;
       if (!mmenu.classList.contains("is-open")) nav.classList.toggle("is-solid", !overDark());
-      nav.classList.toggle("compact", window.scrollY > 80 && !mmenu.classList.contains("is-open"));
       if (statement && words.length) {
         var on = Math.round(clamp(progress(statement) * 1.25, 0, 1) * words.length);
         for (var i = 0; i < words.length; i++) words[i].classList.toggle("on", reduce || i < on);

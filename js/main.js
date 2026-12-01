@@ -80,6 +80,9 @@
       $$("[data-count]", en.target).forEach(countUp);
     });
   }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+  $$(".svc-grid").forEach(function (g) {
+    $$(".svc", g).forEach(function (c, i) { c.classList.add(["from-left", "from-bottom", "from-right"][i % 3]); });
+  });
   $$(".reveal").forEach(function (el, i) { el.style.transitionDelay = ((i % 3) * 0.08) + "s"; io.observe(el); });
   function countUp(el) {
     if (el.classList.contains("ph")) return;
@@ -165,7 +168,7 @@
       var n = Math.round(clamp(W * H / 16000, 30, 90));
       pts = [];
       for (var i = 0; i < n; i++) pts.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35,
-        t: i < tags.length && W > 640 ? tags[i] : null, sq: i >= tags.length && i % 7 === 0 });
+        t: null, sq: i % 6 === 0 });
     }
     fit(); window.addEventListener("resize", fit);
     var host = cv.parentNode;
@@ -261,6 +264,30 @@
     }
     requestAnimationFrame(draw);
   });
+
+  /* ---------- Cursor glow: follows the pointer, grows where it stops ---------- */
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches && !reduce) {
+    var glow = document.createElement("div");
+    glow.className = "cglow"; glow.setAttribute("aria-hidden", "true");
+    document.body.appendChild(glow);
+    var gx = -999, gy = -999, tx = -999, ty = -999, still = 0, last = 0, cs = 0.5;
+    document.addEventListener("pointermove", function (e) {
+      tx = e.clientX; ty = e.clientY; last = performance.now();
+      if (gx < -900) { gx = tx; gy = ty; }
+      glow.classList.add("on");
+      var el = document.elementFromPoint(tx, ty);
+      glow.classList.toggle("dark", !!(el && el.closest(".hero, .phero, .marquee, .panel, .gallery, .quote, .footer, .cta-band__inner")));
+      glow.classList.toggle("lg", !!(el && el.closest("[data-glow=lg]")));
+    }, { passive: true });
+    document.addEventListener("pointerleave", function () { glow.classList.remove("on"); });
+    (function loop(now) {
+      gx += (tx - gx) * 0.12; gy += (ty - gy) * 0.12;
+      still = now - last;
+      cs += ((still > 140 ? 1 : 0.5) - cs) * 0.06;
+      glow.style.transform = "translate3d(" + gx.toFixed(1) + "px," + gy.toFixed(1) + "px,0) scale(" + cs.toFixed(3) + ")";
+      requestAnimationFrame(loop);
+    })(0);
+  }
 
   var yr = $("#yr");
   if (yr) yr.textContent = new Date().getFullYear();

@@ -6,9 +6,44 @@
       "blurb": "Complete A to Z management of your Amazon business, whichever model you choose.",
       "icon": "amazon",
       "services": [
-        {"id": "amazon-private-label", "title": "Amazon Private Label", "desc": "Launch your own brand on Amazon: product research, supplier sourcing, branding, listing, PPC and ongoing account management.", "home": true},
-        {"id": "amazon-wholesale", "title": "Amazon Wholesale", "desc": "Sell established brands at scale. We find profitable products, open supplier accounts and manage your listings and stock.", "home": true},
-        {"id": "amazon-online-arbitrage", "title": "Amazon Online Arbitrage", "desc": "Low-risk way to start selling. We source discounted products online and resell them profitably on Amazon."}
+        {
+          "id": "amazon-private-label",
+          "title": "Amazon Private Label",
+          "desc": "Launch your own brand on Amazon: product research, supplier sourcing, branding, listing, PPC and ongoing account management.",
+          "home": true,
+          "kw": [
+            "private label",
+            "own brand",
+            "pl",
+            "fba",
+            "amazon brand",
+            "launch product",
+            "product research"
+          ]
+        },
+        {
+          "id": "amazon-wholesale",
+          "title": "Amazon Wholesale",
+          "desc": "Sell established brands at scale. We find profitable products, open supplier accounts and manage your listings and stock.",
+          "home": true,
+          "kw": [
+            "wholesale",
+            "distributor",
+            "supplier",
+            "bulk"
+          ]
+        },
+        {
+          "id": "amazon-online-arbitrage",
+          "title": "Amazon Online Arbitrage",
+          "desc": "Low-risk way to start selling. We source discounted products online and resell them profitably on Amazon.",
+          "kw": [
+            "arbitrage",
+            "oa",
+            "online arbitrage",
+            "resell"
+          ]
+        }
       ]
     },
     {
@@ -17,9 +52,48 @@
       "blurb": "Get approved for restricted brands and keep your account healthy.",
       "icon": "shield",
       "services": [
-        {"id": "brand-approval", "title": "Brand Approval", "desc": "Ungating for restricted brands, followed by product sourcing and listing, so you start selling straight away.", "home": true},
-        {"id": "account-reinstatement", "title": "Amazon Account Reinstatement", "desc": "A clear, well-written plan of action to get a suspended or deactivated account back online.", "home": true},
-        {"id": "section-3", "title": "Section 3 Resolution", "desc": "Expert handling of Section 3 deactivations, from reviewing the notice to submitting a strong appeal."}
+        {
+          "id": "brand-approval",
+          "title": "Brand Approval",
+          "desc": "Ungating for restricted brands, followed by product sourcing and listing, so you start selling straight away.",
+          "home": true,
+          "kw": [
+            "approval",
+            "ungate",
+            "ungating",
+            "restricted",
+            "gated",
+            "brand approval"
+          ]
+        },
+        {
+          "id": "account-reinstatement",
+          "title": "Amazon Account Reinstatement",
+          "desc": "A clear, well-written plan of action to get a suspended or deactivated account back online.",
+          "home": true,
+          "kw": [
+            "suspend",
+            "suspended",
+            "suspension",
+            "deactivated",
+            "reinstate",
+            "reinstatement",
+            "banned",
+            "band",
+            "appeal",
+            "poa"
+          ]
+        },
+        {
+          "id": "section-3",
+          "title": "Section 3 Resolution",
+          "desc": "Expert handling of Section 3 deactivations, from reviewing the notice to submitting a strong appeal.",
+          "kw": [
+            "section 3",
+            "section3",
+            "sec 3"
+          ]
+        }
       ]
     },
     {
@@ -28,12 +102,65 @@
       "blurb": "Sell wherever your customers shop. We set up and manage each store for you.",
       "icon": "store",
       "services": [
-        {"id": "ebay", "title": "eBay Store Management", "desc": "Store setup, optimised listings, pricing and order management on eBay."},
-        {"id": "etsy", "title": "Etsy Shop Management", "desc": "Shop setup, SEO-friendly listings and promotion for handmade, vintage and print-on-demand products."},
-        {"id": "walmart", "title": "Walmart Marketplace", "desc": "Seller approval, catalogue setup and account management on Walmart.com.", "home": true},
-        {"id": "shopify", "title": "Shopify Store Development", "desc": "A fast, good-looking Shopify store built to convert, with apps, payments and shipping set up."},
-        {"id": "tiktok-shop", "title": "TikTok Shop", "desc": "Shop setup, product listings and creator-led selling on TikTok Shop.", "home": true},
-        {"id": "woocommerce", "title": "WordPress / WooCommerce", "desc": "Your own WooCommerce website, set up with products, payments and shipping."}
+        {
+          "id": "ebay",
+          "title": "eBay Store Management",
+          "desc": "Store setup, optimised listings, pricing and order management on eBay.",
+          "kw": [
+            "ebay"
+          ]
+        },
+        {
+          "id": "etsy",
+          "title": "Etsy Shop Management",
+          "desc": "Shop setup, SEO-friendly listings and promotion for handmade, vintage and print-on-demand products.",
+          "kw": [
+            "etsy",
+            "handmade",
+            "print on demand",
+            "pod"
+          ]
+        },
+        {
+          "id": "walmart",
+          "title": "Walmart Marketplace",
+          "desc": "Seller approval, catalogue setup and account management on Walmart.com.",
+          "home": true,
+          "kw": [
+            "walmart"
+          ]
+        },
+        {
+          "id": "shopify",
+          "title": "Shopify Store Development",
+          "desc": "A fast, good-looking Shopify store built to convert, with apps, payments and shipping set up.",
+          "kw": [
+            "shopify",
+            "store",
+            "website",
+            "online store"
+          ]
+        },
+        {
+          "id": "tiktok-shop",
+          "title": "TikTok Shop",
+          "desc": "Shop setup, product listings and creator-led selling on TikTok Shop.",
+          "home": true,
+          "kw": [
+            "tiktok shop",
+            "tiktok"
+          ]
+        },
+        {
+          "id": "woocommerce",
+          "title": "WordPress / WooCommerce",
+          "desc": "Your own WooCommerce website, set up with products, payments and shipping.",
+          "kw": [
+            "woocommerce",
+            "wordpress",
+            "woo"
+          ]
+        }
       ]
     },
     {
@@ -42,8 +169,30 @@
       "blurb": "Protect your brand and unlock brand-only tools.",
       "icon": "badge",
       "services": [
-        {"id": "trademark-registration", "title": "Trademark Registration", "desc": "File your trademark in the right class and market, handled from search to submission.", "home": true},
-        {"id": "brand-registration", "title": "Brand Registration", "desc": "Enrol in brand registry to protect your listings from hijackers and unlock A+ content and stores."}
+        {
+          "id": "trademark-registration",
+          "title": "Trademark Registration",
+          "desc": "File your trademark in the right class and market, handled from search to submission.",
+          "home": true,
+          "kw": [
+            "trademark",
+            "tm",
+            "uspto",
+            "ipo"
+          ]
+        },
+        {
+          "id": "brand-registration",
+          "title": "Brand Registration",
+          "desc": "Enrol in brand registry to protect your listings from hijackers and unlock A+ content and stores.",
+          "kw": [
+            "brand registry",
+            "brand registration",
+            "hijack",
+            "hijacker",
+            "a+"
+          ]
+        }
       ]
     },
     {
@@ -52,10 +201,47 @@
       "blurb": "Campaigns that bring buyers to your store.",
       "icon": "megaphone",
       "services": [
-        {"id": "facebook-ads", "title": "Facebook Marketing", "desc": "Targeted Facebook ad campaigns with creatives, audiences and reporting handled for you."},
-        {"id": "instagram-marketing", "title": "Instagram Marketing", "desc": "Content, ads and growth on Instagram to build your brand and drive sales."},
-        {"id": "tiktok-marketing", "title": "TikTok Marketing", "desc": "Short-form video content and TikTok ads that turn views into customers."},
-        {"id": "shopify-ads", "title": "Shopify Ads", "desc": "Paid campaigns that drive traffic and sales to your Shopify store."}
+        {
+          "id": "facebook-ads",
+          "title": "Facebook Marketing",
+          "desc": "Targeted Facebook ad campaigns with creatives, audiences and reporting handled for you.",
+          "kw": [
+            "facebook",
+            "fb",
+            "meta ads"
+          ]
+        },
+        {
+          "id": "instagram-marketing",
+          "title": "Instagram Marketing",
+          "desc": "Content, ads and growth on Instagram to build your brand and drive sales.",
+          "kw": [
+            "instagram",
+            "insta",
+            "ig"
+          ]
+        },
+        {
+          "id": "tiktok-marketing",
+          "title": "TikTok Marketing",
+          "desc": "Short-form video content and TikTok ads that turn views into customers.",
+          "kw": [
+            "tiktok ads",
+            "tiktok marketing"
+          ]
+        },
+        {
+          "id": "shopify-ads",
+          "title": "Shopify Ads",
+          "desc": "Paid campaigns that drive traffic and sales to your Shopify store.",
+          "kw": [
+            "shopify ads",
+            "ads",
+            "advertising",
+            "marketing",
+            "ppc"
+          ]
+        }
       ]
     },
     {
@@ -64,8 +250,31 @@
       "blurb": "Look as good as your products.",
       "icon": "pen",
       "services": [
-        {"id": "graphic-design", "title": "Graphic Designing", "desc": "Product images, A+ content, infographics, packaging and social media designs."},
-        {"id": "personal-branding", "title": "Personal Branding / Branding", "desc": "Logo, brand identity and a personal brand that makes people trust and remember you."}
+        {
+          "id": "graphic-design",
+          "title": "Graphic Designing",
+          "desc": "Product images, A+ content, infographics, packaging and social media designs.",
+          "kw": [
+            "design",
+            "designer",
+            "graphic",
+            "images",
+            "photos",
+            "a+ content",
+            "infographic",
+            "logo"
+          ]
+        },
+        {
+          "id": "personal-branding",
+          "title": "Personal Branding / Branding",
+          "desc": "Logo, brand identity and a personal brand that makes people trust and remember you.",
+          "kw": [
+            "branding",
+            "personal brand",
+            "brand identity"
+          ]
+        }
       ]
     },
     {
@@ -74,11 +283,60 @@
       "blurb": "Set up your business properly to sell internationally.",
       "icon": "building",
       "services": [
-        {"id": "us-llc", "title": "US LLC Registration", "desc": "Form your US LLC with the right state, registered agent and EIN.", "home": true},
-        {"id": "uk-ltd", "title": "UK LTD Registration", "desc": "Register your UK limited company with Companies House, ready for marketplaces and banking."},
-        {"id": "bank-account", "title": "Bank Account Creation", "desc": "Open online business bank accounts to receive marketplace payouts."},
-        {"id": "physical-bank-account", "title": "Physical Bank Accounts", "desc": "Help opening traditional physical business bank accounts."},
-        {"id": "paypal", "title": "PayPal Account Setup", "desc": "Business PayPal account setup and verification for selling and receiving payments."}
+        {
+          "id": "us-llc",
+          "title": "US LLC Registration",
+          "desc": "Form your US LLC with the right state, registered agent and EIN.",
+          "home": true,
+          "kw": [
+            "llc",
+            "us company",
+            "usa company",
+            "america company",
+            "ein",
+            "register company"
+          ]
+        },
+        {
+          "id": "uk-ltd",
+          "title": "UK LTD Registration",
+          "desc": "Register your UK limited company with Companies House, ready for marketplaces and banking.",
+          "kw": [
+            "ltd",
+            "uk company",
+            "limited company",
+            "companies house"
+          ]
+        },
+        {
+          "id": "bank-account",
+          "title": "Bank Account Creation",
+          "desc": "Open online business bank accounts to receive marketplace payouts.",
+          "kw": [
+            "bank",
+            "bank account",
+            "payoneer",
+            "wise",
+            "account open"
+          ]
+        },
+        {
+          "id": "physical-bank-account",
+          "title": "Physical Bank Accounts",
+          "desc": "Help opening traditional physical business bank accounts.",
+          "kw": [
+            "physical bank",
+            "bank branch"
+          ]
+        },
+        {
+          "id": "paypal",
+          "title": "PayPal Account Setup",
+          "desc": "Business PayPal account setup and verification for selling and receiving payments.",
+          "kw": [
+            "paypal"
+          ]
+        }
       ]
     },
     {
@@ -87,10 +345,47 @@
       "blurb": "Stay compliant in the US and the UK.",
       "icon": "receipt",
       "services": [
-        {"id": "irs-tax-filing", "title": "US IRS Tax Filing", "desc": "Annual IRS filings for your US company, done correctly and on time."},
-        {"id": "sales-tax", "title": "US Sales Tax Filing", "desc": "Sales tax registration and filing across the states where you have obligations."},
-        {"id": "uk-vat", "title": "UK VAT Registration", "desc": "VAT registration with HMRC so you can sell compliantly in the UK."},
-        {"id": "company-id-verification", "title": "UK Company ID Verification", "desc": "Identity verification for directors and people with significant control at Companies House."}
+        {
+          "id": "irs-tax-filing",
+          "title": "US IRS Tax Filing",
+          "desc": "Annual IRS filings for your US company, done correctly and on time.",
+          "kw": [
+            "irs",
+            "tax return",
+            "us tax",
+            "5472",
+            "1120"
+          ]
+        },
+        {
+          "id": "sales-tax",
+          "title": "US Sales Tax Filing",
+          "desc": "Sales tax registration and filing across the states where you have obligations.",
+          "kw": [
+            "sales tax",
+            "nexus"
+          ]
+        },
+        {
+          "id": "uk-vat",
+          "title": "UK VAT Registration",
+          "desc": "VAT registration with HMRC so you can sell compliantly in the UK.",
+          "kw": [
+            "vat",
+            "hmrc"
+          ]
+        },
+        {
+          "id": "company-id-verification",
+          "title": "UK Company ID Verification",
+          "desc": "Identity verification for directors and people with significant control at Companies House.",
+          "kw": [
+            "id verification",
+            "identity verification",
+            "companies house verification",
+            "psc"
+          ]
+        }
       ]
     },
     {
@@ -99,8 +394,40 @@
       "blurb": "Get your stock where it needs to be.",
       "icon": "truck",
       "services": [
-        {"id": "3pl", "title": "3PL Services", "desc": "Prep, storage and fulfilment in the UK, USA, UAE and Germany, for Amazon FBA and direct orders.", "home": true, "chips": ["UK", "USA", "UAE", "Germany"]},
-        {"id": "us-address", "title": "US Physical Address", "desc": "A physical US address for business registration, banking and marketplace verification."}
+        {
+          "id": "3pl",
+          "title": "3PL Services",
+          "desc": "Prep, storage and fulfilment in the UK, USA, UAE and Germany, for Amazon FBA and direct orders.",
+          "home": true,
+          "chips": [
+            "UK",
+            "USA",
+            "UAE",
+            "Germany"
+          ],
+          "kw": [
+            "3pl",
+            "warehouse",
+            "fulfilment",
+            "fulfillment",
+            "prep",
+            "prep center",
+            "shipping",
+            "storage",
+            "logistics"
+          ]
+        },
+        {
+          "id": "us-address",
+          "title": "US Physical Address",
+          "desc": "A physical US address for business registration, banking and marketplace verification.",
+          "kw": [
+            "address",
+            "us address",
+            "physical address",
+            "virtual address"
+          ]
+        }
       ]
     },
     {
@@ -109,7 +436,20 @@
       "blurb": "Talk to an expert before you spend.",
       "icon": "phone",
       "services": [
-        {"id": "one-to-one-call", "title": "One-to-One Call", "desc": "Not sure where to start? Book a personal call and get honest advice on anything you need."}
+        {
+          "id": "one-to-one-call",
+          "title": "One-to-One Call",
+          "desc": "Not sure where to start? Book a personal call and get honest advice on anything you need.",
+          "kw": [
+            "call",
+            "consultation",
+            "meeting",
+            "advice",
+            "guide",
+            "help me start",
+            "talk"
+          ]
+        }
       ]
     }
   ]

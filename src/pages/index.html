@@ -16,19 +16,29 @@
   <div class="hero__scroll" aria-hidden="true"><span></span></div>
 </section>
 
-<section class="marquee" aria-label="Platforms we work with">
-  <div class="marquee__track">
-    <span>Amazon</span><span>Walmart</span><span>eBay</span><span>Etsy</span><span>Shopify</span><span>TikTok Shop</span><span>WooCommerce</span><span>Facebook</span><span>Instagram</span><span>PayPal</span>
-    <span>Amazon</span><span>Walmart</span><span>eBay</span><span>Etsy</span><span>Shopify</span><span>TikTok Shop</span><span>WooCommerce</span><span>Facebook</span><span>Instagram</span><span>PayPal</span>
-  </div>
+<section class="marquee" aria-label="Platforms we sell on">
+  <p class="marquee__label">We grow brands on</p>
+  <div class="marquee__track">{{LOGOS}}</div>
 </section>
 
-<!-- Statement: words light up on scroll -->
-<section class="statement" id="statement" aria-label="About Amazioo">
-  <div class="statement__sticky">
-    <div class="wrap">
-      <span class="eyebrow">Who we are</span>
-      <p class="statement__text" id="stmt">Amazioo is the team behind your store. We manage Amazon accounts, open new marketplaces, register companies, file taxes and ship your stock, so you can stop juggling and start growing.</p>
+<!-- Orbit: one team, every marketplace -->
+<section class="section orbit-sec" aria-label="Every marketplace, one team">
+  <div class="wrap orbit-wrap">
+    <div class="orbit-copy">
+      <span class="eyebrow reveal from-left">One team. Every channel.</span>
+      <h2 class="reveal from-left">Your brand at the centre. Every marketplace connected.</h2>
+      <p class="reveal from-left">We plug your products into Amazon, Walmart, eBay, Etsy, Shopify and TikTok Shop, and run the company, tax and logistics work behind them, so everything moves together.</p>
+      <ul class="orbit-points">
+        <li class="reveal from-left"><b>One point of contact</b><span>for every store, every account, every country</span></li>
+        <li class="reveal from-left"><b>One plan</b><span>that ties listings, ads, stock and taxes together</span></li>
+        <li class="reveal from-left"><b>One team</b><span>in the USA, the UK and Pakistan, on WhatsApp when you need us</span></li>
+      </ul>
+    </div>
+    <div class="orbit reveal from-right" aria-hidden="true">
+      <div class="orbit__ring orbit__ring--outer">{{ORBIT_OUTER}}</div>
+      <div class="orbit__ring orbit__ring--inner">{{ORBIT_INNER}}</div>
+      <div class="orbit__pulse"></div>
+      <div class="orbit__core"><img src="assets/logo-icon.png" alt=""></div>
     </div>
   </div>
 </section>
@@ -41,28 +51,31 @@
       <h2>Real sellers. Real growth.<br>One team behind it.</h2>
     </div>
     <div class="bento">
-      <div class="bento__a reveal">
-        <b class="ph" data-count="0" data-suffix="+">00+</b>
-        <p>Happy clients across the USA, the UK and Pakistan</p>
+      <div class="bento__a reveal from-left">
+        <span class="bento__label bento__label--light">Happy clients</span>
+        <b data-count="500" data-suffix="+">0</b>
+        <p>Sellers in the USA, the UK and Pakistan who trust us with their business</p>
         <div class="bento__stars" aria-hidden="true">★★★★★</div>
       </div>
       <div class="bento__b reveal">
-        <span class="bento__label">Accounts managed</span>
-        <b class="ph" data-count="0" data-suffix="+">00+</b>
-        <p>Amazon and marketplace accounts we run every day</p>
-      </div>
-      <div class="bento__c reveal">
         <span class="bento__label">Years of experience</span>
-        <b class="ph" data-count="0" data-suffix="+">0+</b>
+        <b data-count="6" data-suffix="+">0</b>
+        <p>Selling, managing and growing ecommerce businesses</p>
       </div>
-      <div class="bento__d reveal">
-        <span class="bento__label">Under one roof</span>
-        <b data-count="{{SERVICE_COUNT}}">0</b>
-        <p>Services, from Amazon to taxation</p>
+      <div class="bento__c reveal from-right">
+        <span class="bento__label">Platforms</span>
+        <b data-count="7" data-suffix="+">0</b>
+        <p>Marketplaces and stores we set up and manage</p>
       </div>
-      <div class="bento__e reveal">
-        <p class="bento__quote">"Add a short client review here. A real quote from a happy client builds more trust than any number."</p>
-        <span class="bento__who">Client name · Business</span>
+      <div class="bento__d reveal from-left">
+        <span class="bento__label">3PL countries</span>
+        <b data-count="4">0</b>
+        <p>UK, USA, UAE and Germany</p>
+      </div>
+      <div class="bento__e reveal from-right">
+        <span class="bento__label">Our promise</span>
+        <p class="bento__quote">Honest advice, a clear price for every service, and a team that actually answers when you message.</p>
+        <span class="bento__who">Umar Farooq · Founder, Amazioo Limited</span>
       </div>
     </div>
   </div>
@@ -109,7 +122,7 @@
       <h2>Most agencies do one thing. We cover the whole journey.</h2>
     </div>
     <div class="why__grid">
-      <article class="wcard reveal">
+      <article class="wcard reveal from-left">
         <div class="wcard__vis">
           <div class="health">
             <div class="health__top"><span>Account health</span><b>Healthy</b></div>
@@ -124,7 +137,7 @@
         <h3>Your account, looked after daily</h3>
         <p>We watch account health, listings and ads every day, and fix problems before they turn into suspensions.</p>
       </article>
-      <article class="wcard reveal">
+      <article class="wcard reveal from-bottom">
         <div class="wcard__vis">
           <ul class="checks">
             <li>LLC registered</li><li>Bank account opened</li><li>Brand approved</li><li>Listings live</li>
@@ -133,7 +146,7 @@
         <h3>Setup done right, first time</h3>
         <p>Company, banking, tax and approvals in the right order, so you don't lose weeks to rejections.</p>
       </article>
-      <article class="wcard reveal">
+      <article class="wcard reveal from-right">
         <div class="wcard__vis"><canvas class="globe" aria-label="Globe showing our offices and 3PL locations"></canvas></div>
         <h3>Local teams, global reach</h3>
         <p>Offices in the USA, the UK and Pakistan, with 3PL in four countries for fast delivery.</p>
@@ -164,12 +177,16 @@
 <!-- Calculator -->
 <section class="section calc" id="calculator">
   <div class="wrap calc__wrap">
-    <div class="calc__intro reveal">
-      <span class="eyebrow">Profit calculator</span>
-      <h2>Run your numbers before you buy stock.</h2>
-      <p>A quick estimate of what one product could earn on Amazon each month. Use it as a starting point; we'll give you exact fees on a call.</p>
+    <div class="calc__intro">
+      <span class="eyebrow reveal from-left">Profit calculator</span>
+      <h2 class="reveal from-left">Run your numbers before you buy stock.</h2>
+      <p class="reveal from-left">A quick estimate of what one product could earn on Amazon each month. Use it as a starting point; we'll give you exact fees on a call.</p>
+      <div class="calc__chart reveal from-left" aria-hidden="true">
+        <i style="--h:34%"></i><i style="--h:48%"></i><i style="--h:41%"></i><i style="--h:62%"></i><i style="--h:57%"></i><i style="--h:78%"></i><i style="--h:92%"></i>
+        <span class="calc__chip">Profit ↑</span>
+      </div>
     </div>
-    <div class="calc__box reveal">
+    <div class="calc__box reveal from-right">
       <div class="calc__inputs">
         <label>Selling price <output id="o-price"></output><input type="range" id="price" min="5" max="200" step="1" value="29"></label>
         <label>Product cost (landed) <output id="o-cost"></output><input type="range" id="cost" min="1" max="150" step="1" value="8"></label>
@@ -190,28 +207,12 @@
 <section class="gallery" id="gallery" aria-label="Behind the scenes">
   <div class="gallery__sticky">
     <div class="gallery__imgs" aria-hidden="true">
-      <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=520&q=70&auto=format&fit=crop" style="--l:4%;--t:6%;--w:17vw;--s:1.3" alt="" loading="lazy">
-      <img src="https://images.unsplash.com/photo-1587293852726-70cdb56c2866?w=420&q=70&auto=format&fit=crop" style="--l:26%;--t:-4%;--w:12vw;--s:.8" alt="" loading="lazy">
-      <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=420&q=70&auto=format&fit=crop" style="--l:58%;--t:2%;--w:13vw;--s:1.1" alt="" loading="lazy">
-      <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=520&q=70&auto=format&fit=crop" style="--l:79%;--t:8%;--w:17vw;--s:1.5" alt="" loading="lazy">
-      <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=420&q=70&auto=format&fit=crop" style="--l:-2%;--t:44%;--w:14vw;--s:.9" alt="" loading="lazy">
-      <img src="https://images.unsplash.com/photo-1572021335469-31706a17aaef?w=420&q=70&auto=format&fit=crop" style="--l:15%;--t:30%;--w:11vw;--s:1.7" alt="" loading="lazy">
-      <img src="https://images.unsplash.com/photo-1770013413878-2530e2c3d82b?w=420&q=70&auto=format&fit=crop" style="--l:76%;--t:38%;--w:12vw;--s:.7" alt="" loading="lazy">
-      <img src="https://images.unsplash.com/photo-1541746972996-4e0b0f43e02a?w=520&q=70&auto=format&fit=crop" style="--l:88%;--t:52%;--w:14vw;--s:1.2" alt="" loading="lazy">
-      <img src="https://images.unsplash.com/photo-1553413077-190dd305871c?w=520&q=70&auto=format&fit=crop" style="--l:5%;--t:72%;--w:16vw;--s:1.4" alt="" loading="lazy">
-      <img src="https://images.unsplash.com/photo-1603201667230-bd139210db18?w=420&q=70&auto=format&fit=crop" style="--l:27%;--t:80%;--w:12vw;--s:.8" alt="" loading="lazy">
-      <img src="https://images.unsplash.com/photo-1586528116022-aeda1613c63d?w=420&q=70&auto=format&fit=crop" style="--l:47%;--t:88%;--w:11vw;--s:1.6" alt="" loading="lazy">
-      <img src="https://images.unsplash.com/photo-1579389083046-e3df9c2b3325?w=420&q=70&auto=format&fit=crop" style="--l:63%;--t:74%;--w:13vw;--s:1" alt="" loading="lazy">
-      <img src="https://images.unsplash.com/photo-1760565030243-c92ed557e8da?w=420&q=70&auto=format&fit=crop" style="--l:82%;--t:84%;--w:11vw;--s:1.3" alt="" loading="lazy">
-      <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=420&q=70&auto=format&fit=crop" style="--l:40%;--t:-12%;--w:10vw;--s:1.8" alt="" loading="lazy">
-      <img src="https://images.unsplash.com/photo-1589792923962-537704632910?w=420&q=70&auto=format&fit=crop" style="--l:66%;--t:-14%;--w:10vw;--s:.6" alt="" loading="lazy">
-      <img src="https://images.unsplash.com/photo-1612103198005-b238154f4590?w=420&q=70&auto=format&fit=crop" style="--l:14%;--t:104%;--w:10vw;--s:1.9" alt="" loading="lazy">
-      <img src="https://images.unsplash.com/photo-1627309366653-2dedc084cdf1?w=420&q=70&auto=format&fit=crop" style="--l:70%;--t:106%;--w:10vw;--s:1.5" alt="" loading="lazy">
-      <img src="https://images.unsplash.com/photo-1553028826-f4804a6dba3b?w=420&q=70&auto=format&fit=crop" style="--l:92%;--t:24%;--w:9vw;--s:2" alt="" loading="lazy">
+{{GALLERY}}
     </div>
     <div class="gallery__center">
       <span class="eyebrow eyebrow--dark">Behind the scenes</span>
-      <h2>It starts with people who treat your store like their own.</h2>
+      <h2>A team that works like it's part of yours.</h2>
+      <p>Planning, sourcing, designing and solving problems together. This is where your store gets built.</p>
       <a href="#people" class="btn btn--light">Meet our team</a>
     </div>
   </div>
@@ -240,9 +241,9 @@
       <h2>Three offices. One team.</h2>
     </div>
     <div class="offices__grid">
-      <article class="office reveal"><span class="flag">US</span><h3>United States</h3><p>11506 W 165th Terrace,<br>Overland Park, Kansas 66221, USA</p><a href="tel:+13072076782">+1 307-207-6782</a></article>
-      <article class="office reveal"><span class="flag">UK</span><h3>United Kingdom</h3><p>97 Throckmorton Road,<br>Redditch, England, B98 7RL</p><a href="contact.html">Send us a message</a></article>
-      <article class="office reveal"><span class="flag">PK</span><h3>Pakistan</h3><p>Main Market, WAPDA Town,<br>Gujranwala, Pakistan</p><a href="tel:+923026170166">+92 302 6170166</a></article>
+      <article class="office reveal from-left"><span class="flag">US</span><h3>United States</h3><p>11506 W 165th Terrace,<br>Overland Park, Kansas 66221, USA</p><a href="tel:+13072076782">+1 307-207-6782</a></article>
+      <article class="office reveal from-bottom"><span class="flag">UK</span><h3>United Kingdom</h3><p>97 Throckmorton Road,<br>Redditch, England, B98 7RL</p><a href="contact.html">Send us a message</a></article>
+      <article class="office reveal from-right"><span class="flag">PK</span><h3>Pakistan</h3><p>Main Market, WAPDA Town,<br>Gujranwala, Pakistan</p><a href="https://wa.me/923026170166" target="_blank" rel="noopener">Message us on WhatsApp</a></article>
     </div>
     <a class="sister reveal" href="https://prepcenters.co.uk" target="_blank" rel="noopener">
       <div>
@@ -256,22 +257,16 @@
 </section>
 
 <!-- FAQ -->
-<section class="section faq" id="faq">
+<section class="section faq" id="faq" data-glow="lg">
   <div class="wrap wrap--narrow">
     <div class="sec-head reveal">
       <span class="eyebrow">FAQ</span>
       <h2>Frequently asked questions</h2>
     </div>
-    <div class="faq__list">
-      <details class="reveal"><summary>Do you work with sellers outside Pakistan?</summary><p>Yes. We have offices in the USA, the UK and Pakistan, and we work with sellers worldwide on Amazon US, UK and EU and other marketplaces.</p></details>
-      <details class="reveal"><summary>Can you help if my Amazon account is suspended?</summary><p>Yes. Account reinstatement and Section 3 resolution are both part of our account services. Share your notice with us and we'll review it on a call.</p></details>
-      <details class="reveal"><summary>I'm just starting. Where do I begin?</summary><p>Book a one-to-one call. Most new sellers start with company formation (US LLC or UK LTD), banking, then Amazon account setup and their first product.</p></details>
-      <details class="reveal"><summary>Do you offer Private Label, Wholesale and Online Arbitrage?</summary><p>Yes, all three are part of our complete A to Z Amazon account management. We'll recommend the model that fits your budget and goals.</p></details>
-      <details class="reveal"><summary>Where are your 3PL warehouses?</summary><p>We offer 3PL services in the UK, USA, UAE and Germany. In the UK we also work with our sister company, Prep Centers.</p></details>
-      <details class="reveal"><summary>How much do your services cost?</summary><p>Each service is priced separately. Press "Get quote" on any service and we'll send you a clear price.</p></details>
-    </div>
+    <div class="faq__list">{{FAQ_ITEMS}}</div>
   </div>
 </section>
+<script type="application/ld+json">{{FAQ_SCHEMA}}</script>
 
 <!-- Quote -->
 <section class="section quote" id="quote">

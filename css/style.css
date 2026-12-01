@@ -582,3 +582,18 @@ body{overflow-x:clip;max-width:100%}
   .orb-chip{width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:16px}
   .orb-chip img{width:24px;height:24px}
 }
+/* Touch: same effects as hover */
+.svc.is-active,.svc.is-tap{transform:translateY(-6px);box-shadow:0 28px 60px rgba(11,13,23,.1);border-color:rgba(46,111,192,.25)}
+.svc.is-active::before,.svc.is-tap::before{opacity:1;transform:scale(1)}
+.svc.is-active .svc__icon,.svc.is-tap .svc__icon{background:var(--blue);color:#fff}
+.svc.is-active .arrow,.svc.is-tap .arrow,.arrow.is-tap{color:#fff;border-color:var(--blue)}
+.svc.is-active .arrow::before,.svc.is-tap .arrow::before,.arrow.is-tap::before{transform:translateY(0) scale(1)}
+.svc.is-active .arrow::after,.svc.is-tap .arrow::after,.arrow.is-tap::after{opacity:1;animation:spin 1.2s linear infinite}
+.svc.is-active .arrow svg:first-child,.svc.is-tap .arrow svg:first-child,.arrow.is-tap svg:first-child{transform:translate(150%,-150%)}
+.svc.is-active .arrow svg:last-child,.svc.is-tap .arrow svg:last-child,.arrow.is-tap svg:last-child{transform:translate(0,0)}
+.office.is-active,.office.is-tap,.value.is-active,.value.is-tap{transform:translateY(-6px);box-shadow:0 28px 60px rgba(11,13,23,.1)}
+.orbit-points li,.about-home__mv div,.mv__card,.wcard{transition:transform .4s,box-shadow .4s,border-color .4s}
+.orbit-points li.is-active,.about-home__mv div.is-active,.mv__card.is-active{transform:translateY(-4px);box-shadow:0 22px 44px rgba(46,111,192,.14);border-color:rgba(46,111,192,.3)}
+.wcard.is-active{border-color:rgba(91,184,232,.35);transform:translateY(-4px)}
+.btn.is-tap{transform:scale(.96)}
+.logo.is-tap img{opacity:1;transform:translateY(-3px)}

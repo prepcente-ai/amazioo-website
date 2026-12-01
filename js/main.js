@@ -187,6 +187,14 @@
     var host = cv.parentNode;
     host.addEventListener("mousemove", function (e) { var r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
     host.addEventListener("mouseleave", function () { mouse.x = mouse.y = -9999; });
+    var touchT;
+    var onTouch = function (e) {
+      var p = e.touches[0]; if (!p) return;
+      var r = cv.getBoundingClientRect(); mouse.x = p.clientX - r.left; mouse.y = p.clientY - r.top;
+      clearTimeout(touchT); touchT = setTimeout(function () { mouse.x = mouse.y = -9999; }, 1800);
+    };
+    host.addEventListener("touchstart", onTouch, { passive: true });
+    host.addEventListener("touchmove", onTouch, { passive: true });
     new IntersectionObserver(function (en) { var was = visible; visible = en[0].isIntersecting; if (visible && !was) requestAnimationFrame(draw); }).observe(cv);
     function orb(cx, cy, r, c) { var g = x.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, c); g.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = g; x.fillRect(0, 0, W, H); }
     var LINK = 115, PULL = 170;
@@ -279,22 +287,25 @@
   });
 
   /* ---------- Background bubbles: rise from behind the page where the pointer goes ---------- */
-  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches && !reduce) {
+  if (!reduce) {
     var fx = document.createElement("canvas");
     fx.className = "bgfx"; fx.setAttribute("aria-hidden", "true");
     document.body.insertBefore(fx, document.body.firstChild);
     var fc = fx.getContext("2d"), FW, FH, bubbles = [], lx = null, ly = null, running = false;
     var fitFx = function () { FW = innerWidth; FH = innerHeight; fx.width = FW * DPR; fx.height = FH * DPR; fc.setTransform(DPR, 0, 0, DPR, 0, 0); };
     fitFx(); window.addEventListener("resize", fitFx);
-    document.addEventListener("pointermove", function (e) {
-      if (lx === null || Math.hypot(e.clientX - lx, e.clientY - ly) > 46) {
-        lx = e.clientX; ly = e.clientY;
+    function spawnAt(cx, cy, force) {
+      if (force || lx === null || Math.hypot(cx - lx, cy - ly) > 46) {
+        lx = cx; ly = cy;
         bubbles.push({ x: lx + (Math.random() - .5) * 30, y: ly + 50 + Math.random() * 30, r: 30 + Math.random() * 25,
           R: 110 + Math.random() * 90, life: 0, max: 1500 + Math.random() * 700, drift: (Math.random() - .5) * 20 });
         if (bubbles.length > 40) bubbles.shift();
         if (!running) { running = true; requestAnimationFrame(tick); }
       }
-    }, { passive: true });
+    }
+    document.addEventListener("pointermove", function (e) { if (e.pointerType === "mouse") spawnAt(e.clientX, e.clientY); }, { passive: true });
+    document.addEventListener("touchstart", function (e) { var p = e.touches[0]; if (p) { spawnAt(p.clientX, p.clientY, true); spawnAt(p.clientX + 20, p.clientY - 10, true); } }, { passive: true });
+    document.addEventListener("touchmove", function (e) { var p = e.touches[0]; if (p) spawnAt(p.clientX, p.clientY); }, { passive: true });
     var prev = 0;
     function tick(ts) {
       var dt = prev ? Math.min(50, ts - prev) : 16; prev = ts;
@@ -312,6 +323,21 @@
       });
       if (bubbles.length) requestAnimationFrame(tick); else { running = false; prev = 0; }
     }
+  }
+
+  /* ---------- Touch screens: hover effects while scrolling or tapping ---------- */
+  if (!window.matchMedia("(hover: hover)").matches) {
+    var hoverables = $$(".svc, .office, .value, .orbit-points li, .about-home__mv div, .mv__card, .stat, .wcard");
+    var mid = new IntersectionObserver(function (en) {
+      en.forEach(function (x) { x.target.classList.toggle("is-active", x.isIntersecting); });
+    }, { rootMargin: "-42% 0px -42% 0px" });
+    hoverables.forEach(function (el) { mid.observe(el); });
+    document.addEventListener("touchstart", function (e) {
+      var el = e.target.closest(".svc, .office, .value, .arrow, .btn, .logo");
+      if (!el) return;
+      el.classList.add("is-tap");
+      setTimeout(function () { el.classList.remove("is-tap"); }, 900);
+    }, { passive: true });
   }
 
   var yr = $("#yr");

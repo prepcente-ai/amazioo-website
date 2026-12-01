@@ -18,6 +18,12 @@
       </div>
       <label>Email<input type="email" name="email" autocomplete="email" placeholder="you@company.com"></label>
       <label>Service<select name="service">{{SERVICE_OPTIONS}}</select></label>
+      <label>Investment budget<select name="investment">
+        <option value="">Select your budget</option>
+        <option>Under $1,000</option><option>$1,000 – $5,000</option><option>$5,000 – $10,000</option>
+        <option>$10,000 – $25,000</option><option>$25,000 – $50,000</option><option>$50,000+</option><option>Not sure yet, I'd like advice</option>
+      </select></label>
+      <label class="qform__check"><input type="checkbox" name="consult" value="yes" checked> I'd like a consultation on how to invest it</label>
       <label>Message<textarea name="message" rows="5" placeholder="Tell us about your business and what you need help with"></textarea></label>
       <p class="qform__err" role="alert"></p>
       <button class="btn btn--dark btn--block" type="submit">Send on WhatsApp</button>

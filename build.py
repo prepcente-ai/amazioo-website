@@ -30,6 +30,7 @@ ICONS = {
     "building": '<path d="M4 21V5l8-2v18"/><path d="M12 9h8v12"/><path d="M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2"/>',
     "receipt": '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>',
     "truck": '<path d="M3 6h11v10H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
+    "cpu": '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 9h6v6H9z"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
     "phone": '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
 }
 ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -49,11 +50,11 @@ def card(svc, cat, num):
     return f'''<article class="svc reveal" id="{e(svc["id"])}">
   <div class="svc__top"><span class="svc__icon">{icon(cat["icon"])}</span><span class="svc__num">{num:02d}</span></div>
   <span class="svc__cat">{e(cat["title"])}</span>
-  <h3>{e(svc["title"])}</h3>
+  <h3><a href="services/{e(svc["id"])}.html" class="svc__link">{e(svc["title"])}</a></h3>
   <p class="svc__desc">{e(svc["desc"])}</p>{chips}
   <div class="svc__foot">
     <a href="contact.html?service={e(svc["id"])}" class="btn btn--dark btn--sm">Get quote</a>
-    <a href="services.html#{e(svc["id"])}" class="arrow" aria-label="More about {e(svc["title"])}">{ARROW}{ARROW}</a>
+    <a href="services/{e(svc["id"])}.html" class="arrow" aria-label="Read more about {e(svc["title"])}">{ARROW}{ARROW}</a>
   </div>
 </article>'''
 
@@ -127,5 +128,121 @@ for page in sorted((SRC / "pages").glob("*.html")):
                  "SERVICE_OPTIONS": options, "FOOTER_SERVICES": footer_services, "SERVICE_COUNT": str(len(all_services)), "VER": VER, "FAQ_ITEMS": faq_items, "FAQ_SCHEMA": faq_schema, "LOGOS": logos,
                  "ORBIT_INNER": orbit_inner, "ORBIT_OUTER": orbit_outer, "GALLERY": gallery, "KB_JSON": kb_json}.items():
         out = out.replace("{{" + k + "}}", v)
+    out = out.replace("{{ROOT}}", "")
     (ROOT / page.name).write_text(out)
     print("built", page.name)
+
+# ---------- One page per service ----------
+import importlib.util, re as _re
+spec = importlib.util.spec_from_file_location("details", SRC / "details.py"); details = importlib.util.module_from_spec(spec); spec.loader.exec_module(details)
+CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+(ROOT / "services").mkdir(exist_ok=True)
+def to_sub(html_text):
+    return _re.sub(r'(href|src)="(?!https?:|mailto:|tel:|#|/|data:)', r'\1="../', html_text)
+num_of = {s["id"]: i + 1 for i, (s, c) in enumerate(all_services)}
+missing = []
+for s, c in all_services:
+    d = details.D.get(s["id"])
+    if not d:
+        missing.append(s["id"]); continue
+    steps = details.STEPS.get(c["id"], details.STEPS["consultation"])
+    related = [x for x in c["services"] if x["id"] != s["id"]][:3]
+    if len(related) < 3:
+        related += [x for x, cc in all_services if x.get("home") and x["id"] != s["id"] and x not in related][:3 - len(related)]
+    rel_cards = "".join(card(x, next(cc for xx, cc in all_services if xx is x), num_of[x["id"]]) for x in related)
+    body = f'''
+<section class="phero phero--svc">
+  <canvas class="net" aria-hidden="true"></canvas>
+  <div class="phero__inner">
+    <nav class="crumbs reveal" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="services.html">Services</a><span>/</span><a href="services.html#cat-{e(c["id"])}">{e(c["title"])}</a></nav>
+    <span class="eyebrow eyebrow--dark reveal">{e(c["title"])}</span>
+    <h1 class="reveal">{e(s["title"])}</h1>
+    <p class="reveal">{e(s["desc"])}</p>
+    <div class="hero__ctas reveal">
+      <a href="contact.html?service={e(s["id"])}" class="btn btn--light">Get a quote</a>
+      <a href="https://wa.me/13072076782?text={e("Hi Amazioo, I'm interested in " + s["title"])}" target="_blank" rel="noopener" class="btn btn--outline-light">Ask on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<section class="section sd-overview">
+  <div class="wrap sd-overview__wrap">
+    <div class="sd-overview__copy">
+      <span class="eyebrow reveal from-left">Overview</span>
+      <h2 class="reveal from-left">What is {e(s["title"])}?</h2>
+      {"".join(f'<p class="reveal from-left">{e(pp)}</p>' for pp in d["intro"])}
+    </div>
+    <aside class="sd-card reveal from-right">
+      <span class="svc__icon">{icon(c["icon"])}</span>
+      <h3>Get a quote for {e(s["title"])}</h3>
+      <p>Free consultation. Tell us your budget and goals and we'll reply with a plan and a clear price.</p>
+      <a href="contact.html?service={e(s["id"])}" class="btn btn--dark btn--block">Get a quote</a>
+      <a href="https://wa.me/13072076782?text={e("Hi Amazioo, I'm interested in " + s["title"])}" target="_blank" rel="noopener" class="btn btn--ghost btn--block">WhatsApp us</a>
+      <a href="mailto:info@amazioo.com?subject={e("Quote: " + s["title"])}" class="sd-card__mail">info@amazioo.com</a>
+    </aside>
+  </div>
+</section>
+
+<section class="section sd-included">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">What's included</span>
+      <h2>We handle it A to Z.</h2>
+      <p>Everything below is part of our {e(s["title"])} service. Need something extra? Just ask.</p>
+    </div>
+    <ul class="sd-list">{"".join(f'<li class="reveal {["from-left","from-bottom","from-right"][i % 3]}"><span>{CHECK}</span>{e(it)}</li>' for i, it in enumerate(d["included"]))}</ul>
+  </div>
+</section>
+
+<section class="section stack-sec">
+  <div class="wrap stack">
+    <div class="stack__head">
+      <span class="eyebrow">How it works</span>
+      <h2>Four clear steps.</h2>
+      <p>No confusion and no surprises. Here's how {e(s["title"])} works with Amazioo.</p>
+      <a href="contact.html?service={e(s["id"])}" class="btn btn--dark">Start with a free call</a>
+    </div>
+    <ol class="stack__list">{"".join(f'<li class="stack__item"><div class="scard"><span class="scard__n">Step {i+1:02d}</span><h3>{e(t)}</h3><p>{e(x)}</p></div></li>' for i, (t, x) in enumerate(steps))}</ol>
+  </div>
+</section>
+
+<section class="section sd-who">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="eyebrow">Who it's for</span><h2>Is this right for you?</h2></div>
+    <div class="sd-who__grid">{"".join(f'<div class="value reveal {["from-left","from-bottom","from-right"][i % 3]}"><b>{e(w)}</b></div>' for i, w in enumerate(d["who"]))}</div>
+  </div>
+</section>
+
+<section class="section faq" data-glow="lg">
+  <div class="wrap wrap--narrow">
+    <div class="sec-head reveal"><span class="eyebrow">FAQ</span><h2>Questions about {e(s["title"])}</h2></div>
+    <div class="faq__list">{"".join(f'<details class="reveal"><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in d["faqs"])}</div>
+  </div>
+</section>
+
+<section class="section services sd-related">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="eyebrow">Related services</span><h2>You might also need</h2></div>
+    <div class="svc-grid">{rel_cards}</div>
+    <div class="center-cta reveal"><a href="services.html" class="btn btn--dark">View all {len(all_services)} services</a></div>
+  </div>
+</section>
+
+<section class="section cta-band">
+  <div class="wrap cta-band__inner reveal">
+    <div><span class="eyebrow eyebrow--dark">Ready to start?</span><h2>Let's talk about {e(s["title"])}.</h2><p>Free consultation, honest advice and a clear price.</p></div>
+    <a href="contact.html?service={e(s["id"])}" class="btn btn--light">Get a quote</a>
+  </div>
+</section>
+<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "Service", "name": s["title"], "description": s["desc"], "serviceType": c["title"], "provider": {"@type": "Organization", "name": "Amazioo Limited", "email": "info@amazioo.com"}})}</script>
+<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in d["faqs"]]})}</script>
+'''
+    title = f'{s["title"]} | Amazioo Limited'
+    desc = (s["desc"] + " " + d["intro"][0])[:155].rsplit(" ", 1)[0] + "…"
+    out = head.replace("{{TITLE}}", e(title)).replace("{{DESCRIPTION}}", e(desc)).replace("{{BODY_CLASS}}", "page-service")
+    out += header.replace('data-page="services"', 'data-page="services" aria-current="page"') + body + footer
+    for k, v in {"FOOTER_SERVICES": footer_services, "VER": VER, "KB_JSON": kb_json}.items():
+        out = out.replace("{{" + k + "}}", v)
+    out = to_sub(out).replace("{{ROOT}}", "../")
+    (ROOT / "services" / f'{s["id"]}.html').write_text(out)
+print("service pages:", len(all_services) - len(missing), "missing details:", missing)

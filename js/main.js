@@ -128,6 +128,8 @@
       var svcText = sel && sel.value ? sel.options[sel.selectedIndex].text : "Not sure yet";
       var msg = ["Hi Amazioo, I'd like a quote.", "Name: " + name, "Phone: " + phone,
         d.get("email") ? "Email: " + d.get("email") : "", "Service: " + svcText,
+        d.get("investment") ? "Investment budget: " + d.get("investment") : "",
+        d.get("consult") ? "Wants a consultation on how to invest: Yes" : "",
         d.get("message") ? "Message: " + d.get("message") : ""].filter(Boolean).join("\n");
       window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
     });

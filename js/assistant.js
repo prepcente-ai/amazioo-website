@@ -5,6 +5,7 @@
   "use strict";
   var KB = window.AMZ_KB || { services: [], faqs: [] };
   var WA = "13072076782";
+  var R = window.AMZ_ROOT || "";
   var root = document.getElementById("ai");
   if (!root) return;
   var launch = document.querySelector(".ai__launch");
@@ -23,7 +24,7 @@
 
   function waLink(text) { return "https://wa.me/" + WA + "?text=" + encodeURIComponent(text || "Hi Amazioo, I have a question."); }
   function chips(list) { return '<div class="ai__chips">' + list.join("") + "</div>"; }
-  function quoteChip(s) { return '<a href="contact.html?service=' + encodeURIComponent(s.id) + '">Get quote: ' + esc(s.title) + "</a>"; }
+  function quoteChip(s) { return '<a href="' + R + 'contact.html?service=' + encodeURIComponent(s.id) + '">Get quote: ' + esc(s.title) + "</a>"; }
   function waChip(q) { return '<a class="wa" href="' + waLink(q ? "Hi Amazioo, " + q : "") + '" target="_blank" rel="noopener">Chat on WhatsApp</a>'; }
   function ask(label, q) { return '<button type="button" data-q="' + esc(q || label) + '">' + esc(label) + "</button>"; }
 
@@ -47,22 +48,22 @@
     if (has(t, ["price", "prices", "pricing", "cost", "costs", "fee", "fees", "charges", "charge", "kitna", "kitne", "qeemat", "rate", "rates", "package", "packages"])) {
       var sp = rank(t)[0];
       return { text: "Every service is priced separately, so you only pay for what you need." + (sp ? " Tell us a little about your business and we'll send a clear price for <b>" + esc(sp.title) + "</b>." : " Pick a service and we'll send you a clear price, usually the same day on WhatsApp."),
-        chips: [sp ? quoteChip(sp) : '<a href="contact.html">Get a quote</a>', waChip(q)] };
+        chips: [sp ? quoteChip(sp) : '<a href="' + R + 'contact.html">Get a quote</a>', waChip(q)] };
     }
     if (has(t, ["contact", "phone", "number", "call", "whatsapp", "rabta", "email", "reach", "talk"]) && !has(t, ["consultation"]))
       return { text: "You can reach us on WhatsApp or call our US line on <b>+1 307-207-6782</b>, or email <b>info@amazioo.com</b>. For a quote, the fastest way is the form on our contact page.",
-        chips: ['<a href="tel:+13072076782">Call +1 307-207-6782</a>', '<a href="mailto:info@amazioo.com">Email us</a>', waChip(), '<a href="contact.html">Contact page</a>'] };
+        chips: ['<a href="tel:+13072076782">Call +1 307-207-6782</a>', '<a href="mailto:info@amazioo.com">Email us</a>', waChip(), '<a href="' + R + 'contact.html">Contact page</a>'] };
     if (has(t, ["office", "offices", "address", "located", "location", "where", "kahan", "country", "countries"]) && !has(t, ["us address", "physical address", "3pl", "warehouse"]))
       return { text: "We have three offices:<br><b>USA</b>: 11506 W 165th Terrace, Overland Park, Kansas 66221<br><b>UK</b>: 97 Throckmorton Road, Redditch, England, B98 7RL<br><b>Pakistan</b>: Main Market, WAPDA Town, Gujranwala",
-        chips: ['<a href="contact.html#offices">See offices</a>', waChip()] };
+        chips: ['<a href="' + R + 'contact.html#offices">See offices</a>', waChip()] };
     if (has(t, ["services", "service", "offer", "provide", "what do you do", "kya karte", "help with"]) && rank(t).length === 0) {
       var cats = []; KB.services.forEach(function (s) { if (cats.indexOf(s.cat) < 0) cats.push(s.cat); });
       return { text: "We offer " + KB.services.length + " services in " + cats.length + " areas: " + cats.map(esc).join(", ") + ". Each has its own quote.",
-        chips: ['<a href="services.html">See all services</a>', ask("Amazon account management"), ask("LLC and bank account"), ask("3PL warehouses")] };
+        chips: ['<a href="' + R + 'services.html">See all services</a>', ask("Amazon account management"), ask("LLC and bank account"), ask("3PL warehouses")] };
     }
     if (has(t, ["who are you", "about", "amazioo", "company", "owner", "founder", "umar"]))
       return { text: "Amazioo Limited helps ecommerce sellers grow: Amazon account management, other marketplaces, brand approvals and reinstatement, US LLC and UK LTD, banking, tax and 3PL. Founded by Umar Farooq, with offices in the USA, the UK and Pakistan. Grow better, grow together.",
-        chips: ['<a href="services.html">Our services</a>', waChip()] };
+        chips: ['<a href="' + R + 'services.html">Our services</a>', waChip()] };
     if (has(t, ["start", "begin", "beginner", "new seller", "shuru", "newbie", "first time"]) && !has(t, ["llc", "ltd"]))
       return { text: "Great, most sellers start like this: 1) register a company (US LLC or UK LTD), 2) open a bank account, 3) set up your Amazon account, 4) pick your model: Private Label, Wholesale or Online Arbitrage. A free one-to-one call is the best first step.",
         chips: [quoteChip(find("one-to-one-call")), quoteChip(find("us-llc")), waChip(q)].filter(Boolean) };
@@ -78,11 +79,11 @@
       c.push(waChip(q));
       return { text: text, chips: c };
     }
-    if (faq && faq.s >= 0.34) return { text: esc(faq.f.a), chips: ['<a href="contact.html">Get a quote</a>', waChip(q)] };
+    if (faq && faq.s >= 0.34) return { text: esc(faq.f.a), chips: ['<a href="' + R + 'contact.html">Get a quote</a>', waChip(q)] };
     if (has(t, ["thanks", "thank", "shukriya", "ok", "okay", "great"]))
       return { text: "You're welcome! If you need anything else, I'm here, or message the team on WhatsApp.", chips: [waChip()] };
     return { text: "I'm not sure about that one. Our team can answer it properly on WhatsApp, usually quickly.",
-      chips: [waChip(q), '<a href="services.html">Browse services</a>'] };
+      chips: [waChip(q), '<a href="' + R + 'services.html">Browse services</a>'] };
   }
   function find(id) { for (var i = 0; i < KB.services.length; i++) if (KB.services[i].id === id) return KB.services[i]; return null; }
   function rank(t) {

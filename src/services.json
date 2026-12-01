@@ -43,6 +43,39 @@
             "online arbitrage",
             "resell"
           ]
+        },
+        {
+          "id": "amazon-ppc",
+          "title": "Amazon PPC Management",
+          "desc": "Sponsored Products, Brands and Display campaigns built and optimised daily to grow sales while keeping ad costs under control.",
+          "home": true,
+          "kw": [
+            "ppc",
+            "sponsored",
+            "ads",
+            "acos",
+            "tacos",
+            "advertising",
+            "amazon ads",
+            "campaign"
+          ]
+        },
+        {
+          "id": "listing-optimization",
+          "title": "Listing Optimization & A+ Content",
+          "desc": "Keyword-rich titles, bullets and descriptions, plus A+ content that ranks higher and converts more visitors into buyers.",
+          "kw": [
+            "listing",
+            "seo",
+            "keywords",
+            "a+",
+            "a plus",
+            "title",
+            "bullets",
+            "optimization",
+            "optimisation",
+            "conversion"
+          ]
         }
       ]
     },
@@ -426,6 +459,106 @@
             "us address",
             "physical address",
             "virtual address"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tech",
+      "title": "Tech & AI Automation",
+      "blurb": "Apps, software, websites and AI that work for your business around the clock.",
+      "icon": "cpu",
+      "services": [
+        {
+          "id": "ai-agents",
+          "title": "AI Automation & AI Agents",
+          "desc": "Custom AI agents that handle real work for you: answering customers, processing orders, writing listings, reporting and more.",
+          "home": true,
+          "kw": [
+            "ai",
+            "agent",
+            "agents",
+            "agentic",
+            "automation",
+            "automate",
+            "gpt",
+            "claude",
+            "llm",
+            "artificial intelligence"
+          ]
+        },
+        {
+          "id": "n8n-automation",
+          "title": "n8n Automation",
+          "desc": "Automated workflows in n8n that connect your stores, CRM, email, sheets and AI, so repetitive tasks run on their own.",
+          "home": true,
+          "kw": [
+            "n8n",
+            "workflow",
+            "workflows",
+            "zapier",
+            "make",
+            "integromat",
+            "integration",
+            "automate"
+          ]
+        },
+        {
+          "id": "ai-chatbots",
+          "title": "AI Customer Support Chatbots",
+          "desc": "AI chat assistants for your website, WhatsApp or store that answer customers instantly, day and night.",
+          "kw": [
+            "chatbot",
+            "chat bot",
+            "bot",
+            "customer support",
+            "whatsapp bot",
+            "live chat"
+          ]
+        },
+        {
+          "id": "app-development",
+          "title": "App Development",
+          "desc": "Mobile apps for iOS and Android, designed and built around your business, from idea to app store launch.",
+          "kw": [
+            "app",
+            "apps",
+            "mobile app",
+            "android",
+            "ios",
+            "iphone",
+            "flutter",
+            "react native"
+          ]
+        },
+        {
+          "id": "software-development",
+          "title": "Software Development",
+          "desc": "Custom software, dashboards and internal tools built to fit exactly how your business works.",
+          "kw": [
+            "software",
+            "saas",
+            "custom software",
+            "dashboard",
+            "crm",
+            "erp",
+            "portal",
+            "system",
+            "tool"
+          ]
+        },
+        {
+          "id": "website-development",
+          "title": "Website Development",
+          "desc": "Fast, modern business websites that look great, rank on Google and turn visitors into customers.",
+          "kw": [
+            "website",
+            "web development",
+            "web site",
+            "landing page",
+            "wordpress site",
+            "web design",
+            "seo website"
           ]
         }
       ]

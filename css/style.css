@@ -444,3 +444,11 @@ p{margin:0}
   .ai__launch{left:12px;bottom:14px}
 }
 @media (prefers-reduced-motion:reduce){.orbit__ring,.orb-chip img{animation:none!important}}
+@media (max-width:1024px){
+  .orbit-wrap{grid-template-columns:1fr;gap:40px}
+  .orbit{--size:min(460px,80vw)}
+}
+@media (max-width:900px){
+  .ai{left:12px;transform:none;width:calc(100% - 100px)}
+  .ai__panel{position:fixed;left:12px;right:12px;bottom:84px;max-height:70vh}
+}

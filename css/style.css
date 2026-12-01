@@ -669,6 +669,7 @@ body{overflow-x:clip;max-width:100%}
 .dept__ic svg{width:20px;height:20px}
 .dept b{font-size:15px}
 .dept small{font-size:12px;color:var(--ink-3)}
-.founder__img{width:clamp(160px,20vw,260px);aspect-ratio:4/5;object-fit:cover;border-radius:28px}
+.founder__img{display:block;width:clamp(200px,24vw,320px);height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 30%;border-radius:28px;box-shadow:0 24px 50px rgba(0,0,0,.35);align-self:center}
+@media (max-width:900px){.founder__img{width:min(100%,320px);margin:0 auto}}
 @media (max-width:1024px){.founder-spot{grid-template-columns:1fr;gap:36px}.founder-spot__photo{max-width:420px;margin:0 auto}}
 @media (max-width:640px){.depts{grid-template-columns:1fr 1fr}}

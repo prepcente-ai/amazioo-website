@@ -706,3 +706,6 @@ body{overflow-x:clip;max-width:100%}
 .guide-card__meta{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
 .guide-card__go{color:var(--blue);font-weight:700;font-size:14px}
 @media (max-width:640px){.prose{font-size:16.5px;border-radius:22px}}
+/* LCP: the main heading paints immediately; it only slides in */
+@keyframes heroTitleIn{from{transform:translateY(18px)}to{transform:none}}
+.hero .hero__title.reveal,.phero h1.reveal{animation:heroTitleIn .8s cubic-bezier(.2,.7,.2,1) both}

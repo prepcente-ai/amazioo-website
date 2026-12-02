@@ -1,0 +1,34 @@
+# Guide topics backlog
+
+Pick the first row with status `todo`, write it, then change its status to `done YYYY-MM-DD`.
+Add new rows at the end when research (Google "People also ask", competitor sitemaps, Search Console queries) finds a good topic.
+Each slug becomes src/guides/<slug>.md. Services must be ids from src/services.json.
+
+| # | Slug | Target keyword | Services to link | Status |
+|---|------|----------------|------------------|--------|
+| 1 | amazon-account-suspended-what-to-do | amazon seller account suspended | account-reinstatement, section-3, brand-approval | done 2026-12-02 |
+| 2 | us-llc-for-non-residents | us llc for non residents | us-llc, bank-account, irs-tax-filing | todo |
+| 3 | amazon-brand-approval-ungating-guide | amazon ungating / brand approval | brand-approval, amazon-wholesale | todo |
+| 4 | uk-vat-registration-amazon-sellers | uk vat registration for amazon sellers | uk-vat, uk-ltd, 3pl | todo |
+| 5 | amazon-private-label-vs-wholesale | private label vs wholesale amazon | amazon-private-label, amazon-wholesale, amazon-online-arbitrage | todo |
+| 6 | amazon-section-3-deactivation | amazon section 3 deactivation | section-3, account-reinstatement | todo |
+| 7 | uk-ltd-company-for-non-residents | uk ltd company for non residents | uk-ltd, company-id-verification, bank-account | todo |
+| 8 | amazon-fba-prep-center-uk | amazon fba prep center uk | 3pl | todo |
+| 9 | how-to-sell-on-walmart-marketplace | how to sell on walmart marketplace | walmart, us-llc | todo |
+| 10 | tiktok-shop-seller-guide | how to sell on tiktok shop | tiktok-shop, tiktok-marketing | todo |
+| 11 | amazon-ppc-acos-guide | lower amazon acos | amazon-ppc, listing-optimization | todo |
+| 12 | us-sales-tax-for-amazon-sellers | sales tax for amazon sellers | sales-tax, irs-tax-filing | todo |
+| 13 | amazon-brand-registry-trademark | amazon brand registry trademark | trademark-registration, brand-registration | todo |
+| 14 | amazon-listing-optimization-checklist | amazon listing optimization | listing-optimization, graphic-design | todo |
+| 15 | us-bank-account-for-non-residents | us business bank account non resident | bank-account, physical-bank-account, us-llc | todo |
+| 16 | paypal-business-account-pakistan | paypal business account pakistan | paypal, us-llc, uk-ltd | todo |
+| 17 | amazon-online-arbitrage-beginners | amazon online arbitrage for beginners | amazon-online-arbitrage, brand-approval | todo |
+| 18 | shopify-store-setup-guide | shopify store setup | shopify, shopify-ads | todo |
+| 19 | ebay-store-for-beginners | how to start an ebay store | ebay | todo |
+| 20 | etsy-shop-setup-guide | how to open an etsy shop | etsy, graphic-design | todo |
+| 21 | ai-customer-service-for-ecommerce | ai chatbot for ecommerce | ai-chatbots, ai-agents | todo |
+| 22 | n8n-automation-for-ecommerce | n8n automation ecommerce | n8n-automation, ai-agents | todo |
+| 23 | irs-form-5472-foreign-owned-llc | form 5472 foreign owned llc | irs-tax-filing, us-llc | todo |
+| 24 | us-physical-address-for-amazon | us address for amazon seller | us-address, us-llc | todo |
+| 25 | uk-companies-house-id-verification | companies house identity verification | company-id-verification, uk-ltd | todo |
+| 26 | amazon-account-health-rating | amazon account health rating | account-reinstatement, amazon-private-label | todo |

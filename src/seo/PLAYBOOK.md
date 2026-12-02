@@ -1,0 +1,54 @@
+# Amazioo SEO playbook (for the daily scheduled run)
+
+Site: https://amazioo.com (Amazioo Limited, founder Umar Farooq). Static site in this repo, built by `python3 build.py`, auto-deployed to Hostinger on every push to `main`.
+Markets: USA, UK, Pakistan. Audience: ecommerce sellers (Amazon, Walmart, Shopify, TikTok Shop) and people who need a US LLC / UK LTD, tax, banking or 3PL.
+The owner writes in Roman Urdu; reports to him must be short and in Roman Urdu.
+
+## Rules that never change
+- Guides live in `src/guides/<slug>.md` and publish to `/guides/<slug>.html`. They are NOT linked from the header or footer (owner's decision). They are linked only from the service pages they list in `services`, from other guides, and from the sitemap.
+- Never touch the header/footer navigation, the design, prices, contact details, or the Google verification file `googlea2139d74bd8ea1f8.html`.
+- Never invent facts, statistics, client results, reviews or quotes. No fake testimonials. If unsure about a rule, fee or law, look it up (official sources first: Amazon Seller Central help, IRS, GOV.UK, Companies House, HMRC) or leave it out.
+- Never promise outcomes ("guaranteed reinstatement", "rank #1").
+- One guide per run at most. Quality over quantity.
+- Always run `python3 build.py && python3 seo_check.py` before committing. Do not push if seo_check reports errors.
+- Commit messages end with the attribution lines the session asks for.
+
+## Weekly schedule (Asia/Karachi)
+- **Monday, Wednesday, Friday: write one guide.**
+- **Tuesday, Thursday, Saturday: site health + improvement.**
+- **Sunday: weekly research + report.**
+
+## Writing a guide (Mon/Wed/Fri)
+1. Open `src/seo/TOPICS.md`, take the first `todo` row.
+2. Research with WebSearch: who ranks top 5 for the keyword, what they cover, "People also ask" questions, and the current official rules. Do not copy text; write original content.
+3. Create `src/guides/<slug>.md`. First line is a JSON comment:
+   `<!--{"title": "...", "description": "...", "date": "YYYY-MM-DD", "keyword": "...", "services": ["id", ...], "faqs": [["Q", "A"], ...]}-->`
+   - title 30-65 characters, contains the keyword naturally
+   - description 70-160 characters
+   - services: 1-3 ids from `src/services.json`
+   - faqs: 3-5 real questions people ask, short honest answers
+4. Body in Markdown, 900-1600 words, written for a seller who is stressed or confused:
+   - short intro that states the problem and promises the answer
+   - `##` sections that follow the reader's real steps; tables or checklists where useful
+   - practical, specific, honest; plain English; no fluff, no keyword stuffing
+   - link to the matching service pages with root-relative links like `[US LLC registration](services/us-llc.html)` and to `contact.html?service=<id>`; optionally link one or two older guides as `guides/<slug>.html`
+   - end with a short "When to get help" section that points to Amazioo's service
+5. Mark the topic `done YYYY-MM-DD` in TOPICS.md, append a line to `src/seo/LOG.md`, build, check, commit, push.
+6. After the push, open https://amazioo.com/guides/<slug>.html (WebFetch) to confirm it is live.
+
+## Health + improvement days (Tue/Thu/Sat)
+1. `python3 build.py && python3 seo_check.py` and fix every error and as many warnings as possible.
+2. Pick ONE service page (rotate through `src/services.json`, note which in LOG.md) and improve it in `src/details.py`: clearer intro with the main keyword, better FAQs based on real questions found by WebSearch, no invented facts.
+3. Check the live site responds (WebFetch https://amazioo.com/ and /sitemap.xml).
+4. Commit, push, log.
+
+## Sunday: research + report
+1. For 3-4 core keywords (rotate: amazon account reinstatement, us llc for non residents, uk vat registration amazon, amazon ungating service, amazon prep center uk, amazon account management services), search Google and record which domains rank top 5 and what topics they cover that we don't.
+2. Read 1-2 competitor sitemaps (WebFetch https://competitor/sitemap.xml) to find guide topics; add the best new ideas as `todo` rows in TOPICS.md (with keyword and services).
+3. Write the weekly summary into LOG.md.
+
+## Report (every run)
+Finish with a SendUserMessage / final message in Roman Urdu, 3-6 lines: what was done today, the live link if a guide was published, any problem found, and what is next. If something needs the owner (login, decision), say it clearly in one line.
+
+## What the scheduled run cannot do (needs the owner's laptop/browser)
+Google Search Console data, Bing Webmaster, Google Business Profile, directory profiles. List these as "laptop par karne wale kaam" in the Sunday report when relevant.

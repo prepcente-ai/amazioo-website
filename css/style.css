@@ -1,5 +1,5 @@
 :root{
-  --ink:#0b0d17; --ink-2:#3b3f4e; --ink-3:#6b7080;
+  --ink:#0b0d17; --ink-2:#3b3f4e; --ink-3:#5c6170;
   --bg:#eef0f3; --white:#fff; --line:rgba(11,13,23,.08);
   --sky:#5BB8E8; --blue:#2E6FC0; --deep:#1E3A8A; --indigo:#3D4FC4; --night:#07070f;
   --radius:22px; --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
@@ -22,7 +22,7 @@ p{margin:0}
 .sec-head{max-width:760px;margin:0 auto 56px;text-align:center}
 .sec-head p{color:var(--ink-3);margin-top:16px;font-size:17px}
 .sec-head--dark h2{color:#fff}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:18px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#2763ad;margin-bottom:18px}
 .eyebrow::before{content:"";width:8px;height:8px;border-radius:2px;background:currentColor}
 .eyebrow--dark{color:var(--sky)}
 .grad{background:linear-gradient(90deg,#9fd8ff,var(--sky) 40%,#8a8cff);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -291,7 +291,7 @@ p{margin:0}
 .footer__grid{display:grid;grid-template-columns:1.2fr 1.6fr 1fr;gap:40px}
 .footer__brand .nav__logo{color:#fff}
 .footer__brand p{margin:14px 0 22px}
-.footer h4{color:#fff;margin:0 0 16px;font-size:13px;font-family:var(--mono);font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.footer h4,.footer .footer__h{color:#fff;margin:0 0 16px;font-size:13px;font-family:var(--mono);font-weight:500;letter-spacing:.08em;text-transform:uppercase}
 .footer ul{list-style:none;padding:0;margin:0;display:grid;gap:9px;font-size:14px}
 .footer ul a:hover{color:#fff}
 .footer__svc{grid-template-columns:1fr 1fr;column-gap:20px}

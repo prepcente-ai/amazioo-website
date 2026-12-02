@@ -709,3 +709,18 @@ body{overflow-x:clip;max-width:100%}
 /* LCP: the main heading paints immediately; it only slides in */
 @keyframes heroTitleIn{from{transform:translateY(18px)}to{transform:none}}
 .hero .hero__title.reveal,.phero h1.reveal{animation:heroTitleIn .8s cubic-bezier(.2,.7,.2,1) both}
+/* ---------- AI bar: Gemini / Apple-style flowing colour ring ---------- */
+@property --ai-a{syntax:"<angle>";inherits:false;initial-value:0deg}
+.ai__bar{position:relative;isolation:isolate}
+.ai__bar::before,.ai__bar::after{content:"";position:absolute;pointer-events:none;border-radius:inherit;
+  background:conic-gradient(from var(--ai-a),#4f8cff,#8b5cf6,#ec4899,#f59e0b,#22c3ee,#4f8cff);
+  animation:aiSpin 4s linear infinite}
+.ai__bar::before{inset:-1.5px;padding:1.5px;z-index:1;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.ai__bar::after{inset:-3px;z-index:-1;filter:blur(14px);opacity:.45;transition:opacity .3s}
+.ai__bar:hover::after,.ai__bar:focus-within::after{opacity:.75}
+.ai__bar:focus-within::before{animation-duration:2.2s}
+@keyframes aiSpin{to{--ai-a:360deg}}
+.ai__bar:focus-within{box-shadow:none}
+@media (prefers-reduced-motion:reduce){.ai__bar::before,.ai__bar::after{animation:none}}

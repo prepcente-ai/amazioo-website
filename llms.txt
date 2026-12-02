@@ -1,0 +1,75 @@
+# Amazioo Limited
+
+> Amazioo Limited helps ecommerce sellers in the USA, the UK and Pakistan: Amazon account management, brand approval and reinstatement, Walmart, Shopify, eBay, Etsy and TikTok Shop, trademark, US LLC and UK LTD formation, banking, US and UK tax, 3PL in the UK, USA, UAE and Germany, and AI automation. Founder and CEO: Umar Farooq. Contact: info@amazioo.com, +1 307-207-6782, WhatsApp https://wa.me/13072076782.
+
+## Main pages
+- [Home](https://amazioo.com/): overview of all services
+- [About](https://amazioo.com/about.html): company story, founder and values
+- [All services](https://amazioo.com/services.html): the full list of 40 services
+- [Contact and quote](https://amazioo.com/contact.html): offices and quote form
+
+## Amazon Account Management
+- [Amazon Private Label](https://amazioo.com/services/amazon-private-label.html): Launch your own brand on Amazon: product research, supplier sourcing, branding, listing, PPC and ongoing account management.
+- [Amazon Wholesale](https://amazioo.com/services/amazon-wholesale.html): Sell established brands at scale. We find profitable products, open supplier accounts and manage your listings and stock.
+- [Amazon Online Arbitrage](https://amazioo.com/services/amazon-online-arbitrage.html): Low-risk way to start selling. We source discounted products online and resell them profitably on Amazon.
+- [Amazon PPC Management](https://amazioo.com/services/amazon-ppc.html): Sponsored Products, Brands and Display campaigns built and optimised daily to grow sales while keeping ad costs under control.
+- [Listing Optimization & A+ Content](https://amazioo.com/services/listing-optimization.html): Keyword-rich titles, bullets and descriptions, plus A+ content that ranks higher and converts more visitors into buyers.
+
+## Brand Approvals & Account Services
+- [Brand Approval](https://amazioo.com/services/brand-approval.html): Ungating for restricted brands, followed by product sourcing and listing, so you start selling straight away.
+- [Amazon Account Reinstatement](https://amazioo.com/services/account-reinstatement.html): A clear, well-written plan of action to get a suspended or deactivated account back online.
+- [Section 3 Resolution](https://amazioo.com/services/section-3.html): Expert handling of Section 3 deactivations, from reviewing the notice to submitting a strong appeal.
+
+## Marketplaces & Platforms
+- [eBay Store Management](https://amazioo.com/services/ebay.html): Store setup, optimised listings, pricing and order management on eBay.
+- [Etsy Shop Management](https://amazioo.com/services/etsy.html): Shop setup, SEO-friendly listings and promotion for handmade, vintage and print-on-demand products.
+- [Walmart Marketplace](https://amazioo.com/services/walmart.html): Seller approval, catalogue setup and account management on Walmart.com.
+- [Shopify Store Development](https://amazioo.com/services/shopify.html): A fast, good-looking Shopify store built to convert, with apps, payments and shipping set up.
+- [TikTok Shop](https://amazioo.com/services/tiktok-shop.html): Shop setup, product listings and creator-led selling on TikTok Shop.
+- [WordPress / WooCommerce](https://amazioo.com/services/woocommerce.html): Your own WooCommerce website, set up with products, payments and shipping.
+
+## Trademark & Brand
+- [Trademark Registration](https://amazioo.com/services/trademark-registration.html): File your trademark in the right class and market, handled from search to submission.
+- [Brand Registration](https://amazioo.com/services/brand-registration.html): Enrol in brand registry to protect your listings from hijackers and unlock A+ content and stores.
+
+## Digital Marketing
+- [Facebook Marketing](https://amazioo.com/services/facebook-ads.html): Targeted Facebook ad campaigns with creatives, audiences and reporting handled for you.
+- [Instagram Marketing](https://amazioo.com/services/instagram-marketing.html): Content, ads and growth on Instagram to build your brand and drive sales.
+- [TikTok Marketing](https://amazioo.com/services/tiktok-marketing.html): Short-form video content and TikTok ads that turn views into customers.
+- [Shopify Ads](https://amazioo.com/services/shopify-ads.html): Paid campaigns that drive traffic and sales to your Shopify store.
+
+## Design & Branding
+- [Graphic Designing](https://amazioo.com/services/graphic-design.html): Product images, A+ content, infographics, packaging and social media designs.
+- [Personal Branding / Branding](https://amazioo.com/services/personal-branding.html): Logo, brand identity and a personal brand that makes people trust and remember you.
+
+## Company & Banking
+- [US LLC Registration](https://amazioo.com/services/us-llc.html): Form your US LLC with the right state, registered agent and EIN.
+- [UK LTD Registration](https://amazioo.com/services/uk-ltd.html): Register your UK limited company with Companies House, ready for marketplaces and banking.
+- [Bank Account Creation](https://amazioo.com/services/bank-account.html): Open online business bank accounts to receive marketplace payouts.
+- [Physical Bank Accounts](https://amazioo.com/services/physical-bank-account.html): Help opening traditional physical business bank accounts.
+- [PayPal Account Setup](https://amazioo.com/services/paypal.html): Business PayPal account setup and verification for selling and receiving payments.
+
+## Taxation
+- [US IRS Tax Filing](https://amazioo.com/services/irs-tax-filing.html): Annual IRS filings for your US company, done correctly and on time.
+- [US Sales Tax Filing](https://amazioo.com/services/sales-tax.html): Sales tax registration and filing across the states where you have obligations.
+- [UK VAT Registration](https://amazioo.com/services/uk-vat.html): VAT registration with HMRC so you can sell compliantly in the UK.
+- [UK Company ID Verification](https://amazioo.com/services/company-id-verification.html): Identity verification for directors and people with significant control at Companies House.
+
+## Logistics & Address
+- [3PL Services](https://amazioo.com/services/3pl.html): Prep, storage and fulfilment in the UK, USA, UAE and Germany, for Amazon FBA and direct orders.
+- [US Physical Address](https://amazioo.com/services/us-address.html): A physical US address for business registration, banking and marketplace verification.
+
+## Tech & AI Automation
+- [AI Automation & AI Agents](https://amazioo.com/services/ai-agents.html): Custom AI agents that handle real work for you: answering customers, processing orders, writing listings, reporting and more.
+- [n8n Automation](https://amazioo.com/services/n8n-automation.html): Automated workflows in n8n that connect your stores, CRM, email, sheets and AI, so repetitive tasks run on their own.
+- [AI Customer Support Chatbots](https://amazioo.com/services/ai-chatbots.html): AI chat assistants for your website, WhatsApp or store that answer customers instantly, day and night.
+- [App Development](https://amazioo.com/services/app-development.html): Mobile apps for iOS and Android, designed and built around your business, from idea to app store launch.
+- [Software Development](https://amazioo.com/services/software-development.html): Custom software, dashboards and internal tools built to fit exactly how your business works.
+- [Website Development](https://amazioo.com/services/website-development.html): Fast, modern business websites that look great, rank on Google and turn visitors into customers.
+
+## Consultation
+- [One-to-One Call](https://amazioo.com/services/one-to-one-call.html): Not sure where to start? Book a personal call and get honest advice on anything you need.
+
+## Guides
+- [Amazon Seller Account Suspended? What to Do Next](https://amazioo.com/guides/amazon-account-suspended-what-to-do.html): Amazon account deactivated? Find the real reason, write a plan of action Amazon accepts, and avoid the mistakes that get appeals rejected.
+- [US LLC for Non-Residents: Step-by-Step Guide](https://amazioo.com/guides/us-llc-for-non-residents.html): How a non-US resident can form a US LLC, get an EIN without an SSN, open banking and stay compliant with Form 5472. Plain steps, no jargon.

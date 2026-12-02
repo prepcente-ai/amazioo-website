@@ -271,6 +271,7 @@ for s, c in all_services:
 </section>
 <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "Service", "name": s["title"], "description": s["desc"], "serviceType": c["title"], "provider": {"@type": "Organization", "name": "Amazioo Limited", "email": "info@amazioo.com"}})}</script>
 <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in d["faqs"]]})}</script>
+<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"}, {"@type": "ListItem", "position": 2, "name": "Services", "item": BASE + "/services.html"}, {"@type": "ListItem", "position": 3, "name": s["title"], "item": f"{BASE}/services/{s['id']}.html"}]})}</script>
 '''
     title = f'{s["title"]} | Amazioo Limited'
     desc = (s["desc"] + " " + d["intro"][0])[:155].rsplit(" ", 1)[0] + "…"
@@ -345,9 +346,9 @@ if GUIDES:
   <h1 class="reveal">Ecommerce guides</h1>
   <p class="reveal">Practical answers for Amazon, marketplace, company and tax questions, from the Amazioo team.</p>
 </div></section>
-<section class="section guides-rel"><div class="wrap"><div class="guide-grid">{guide_links(GUIDES, "guides/")}</div></div></section>
+<section class="section guides-rel"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">All guides</span><h2>Answers to the questions sellers ask us most</h2><p>Each guide explains one problem step by step: what it means, what to do, and the mistakes to avoid. Written by the Amazioo team for sellers in the USA, the UK and Pakistan.</p></div><div class="guide-grid">{guide_links(GUIDES, "guides/")}</div></div></section>
 '''
-    (ROOT / "guides" / "index.html").write_text(render("Ecommerce Guides | Amazioo", "Practical guides on Amazon accounts, marketplaces, US LLC and UK LTD, tax and 3PL from the Amazioo team.", BASE + "/guides/", body, "page-guide"))
+    (ROOT / "guides" / "index.html").write_text(render("Ecommerce Guides for Amazon & Online Sellers | Amazioo", "Practical guides on Amazon accounts, marketplaces, US LLC and UK LTD, tax and 3PL from the Amazioo team.", BASE + "/guides/", body, "page-guide"))
 print("guides:", len(GUIDES))
 
 # ---------- sitemap + robots ----------
@@ -359,5 +360,17 @@ for u, pr in URLS:
     sm.append(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod><priority>{pr}</priority></url>")
 sm.append("</urlset>")
 (ROOT / "sitemap.xml").write_text("\n".join(sm) + "\n")
+llms = ["# Amazioo Limited", "", "> Amazioo Limited helps ecommerce sellers in the USA, the UK and Pakistan: Amazon account management, brand approval and reinstatement, Walmart, Shopify, eBay, Etsy and TikTok Shop, trademark, US LLC and UK LTD formation, banking, US and UK tax, 3PL in the UK, USA, UAE and Germany, and AI automation. Founder and CEO: Umar Farooq. Contact: info@amazioo.com, +1 307-207-6782, WhatsApp https://wa.me/13072076782.", "", "## Main pages", f"- [Home]({BASE}/): overview of all services", f"- [About]({BASE}/about.html): company story, founder and values", f"- [All services]({BASE}/services.html): the full list of {len(all_services)} services", f"- [Contact and quote]({BASE}/contact.html): offices and quote form", ""]
+for c in data["categories"]:
+    llms.append(f"## {c['title']}")
+    for sv in c["services"]:
+        llms.append(f"- [{sv['title']}]({BASE}/services/{sv['id']}.html): {sv['desc']}")
+    llms.append("")
+if GUIDES:
+    llms.append("## Guides")
+    for g in GUIDES:
+        llms.append(f"- [{g['title']}]({BASE}/guides/{g['slug']}.html): {g['description']}")
+    llms.append("")
+(ROOT / "llms.txt").write_text("\n".join(llms))
 (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /src/\n\nSitemap: {BASE}/sitemap.xml\n")
 print("sitemap urls:", len(URLS))

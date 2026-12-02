@@ -189,10 +189,30 @@
       W = cv.clientWidth; H = cv.clientHeight;
       cv.width = W * DPR; cv.height = H * DPR; x.setTransform(DPR, 0, 0, DPR, 0, 0);
       var n = Math.round(clamp(W * H / 10500, 45, 150)), nt = W > 900 ? tags.length : W > 600 ? 9 : 6;
-      pts = [];
-      for (var i = 0; i < n; i++) pts.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .5, vy: (Math.random() - .5) * .5,
-        t: i < nt ? tags[i] : null, sq: i >= nt && i % 6 === 0 });
+      pts = []; zoneCalc();
+      for (var i = 0; i < n; i++) { var sx, sy, tries = 0; do { sx = Math.random() * W; sy = Math.random() * H; } while (inZone(sx, sy) && ++tries < 40);
+        pts.push({ x: sx, y: sy, vx: (Math.random() - .5) * .5, vy: (Math.random() - .5) * .5,
+        t: i < nt ? tags[i] : null, sq: i >= nt && i % 6 === 0 }); }
     }
+    /* clean zone: keep dots, lines and tags away from the hero text */
+    var Z = null, inner = cv.parentNode.querySelector(".hero__inner,.phero__inner");
+    function zoneCalc() {
+      if (!inner) { Z = null; return; }
+      var c = cv.getBoundingClientRect(), l = 1e9, t = 1e9, r = -1e9, b = -1e9, kids = inner.children;
+      for (var k = 0; k < kids.length; k++) { var q = kids[k].getBoundingClientRect(); if (!q.width) continue;
+        l = Math.min(l, q.left); t = Math.min(t, q.top); r = Math.max(r, q.right); b = Math.max(b, q.bottom); }
+      if (r < l) { Z = null; return; }
+      var pad = W > 700 ? 44 : 18;
+      Z = { l: l - c.left - pad, t: t - c.top - pad, r: r - c.left + pad, b: b - c.top + pad };
+    }
+    function inZone(px, py, m) { m = m || 0; return Z && px > Z.l - m && px < Z.r + m && py > Z.t - m && py < Z.b + m; }
+    function crossZone(ax, ay, bx, by) {
+      if (!Z) return false;
+      var t0 = 0, t1 = 1, dx = bx - ax, dy = by - ay, P = [-dx, dx, -dy, dy], Q = [ax - Z.l, Z.r - ax, ay - Z.t, Z.b - ay];
+      for (var k = 0; k < 4; k++) { if (P[k] === 0) { if (Q[k] < 0) return false; } else { var u = Q[k] / P[k]; if (P[k] < 0) { if (u > t1) return false; if (u > t0) t0 = u; } else { if (u < t0) return false; if (u < t1) t1 = u; } } }
+      return true;
+    }
+    var zt = 0;
     fit(); window.addEventListener("resize", fit);
     var host = cv.parentNode;
     host.addEventListener("mousemove", function (e) { var r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
@@ -218,22 +238,29 @@
       orb(W * .5 + Math.sin(t * .25) * 90, H * .18, M * .24, "rgba(61,79,196,.32)");
       x.globalCompositeOperation = "source-over";
       var i, j, p, d;
+      if (++zt % 30 === 1) zoneCalc();
       for (i = 0; i < pts.length; i++) {
-        p = pts[i];
+        p = pts[i]; var ox = p.x, oy = p.y, m = p.t ? 50 : 4;
         if (!reduce) { p.x += p.vx; p.y += p.vy; }
         if (p.x < 0 || p.x > W) p.vx *= -1;
         if (p.y < 0 || p.y > H) p.vy *= -1;
-        if (Math.hypot(mouse.x - p.x, mouse.y - p.y) < PULL) { p.x += (mouse.x - p.x) * .012; p.y += (mouse.y - p.y) * .012; }
+        if (Math.hypot(mouse.x - p.x, mouse.y - p.y) < PULL && !inZone(mouse.x, mouse.y)) { p.x += (mouse.x - p.x) * .012; p.y += (mouse.y - p.y) * .012; }
+        if (inZone(p.x, p.y, m)) {
+          if (!inZone(ox, oy, m)) { if (!inZone(p.x, oy, m)) p.vy *= -1; else p.vx *= -1; p.x = ox; p.y = oy; }
+          else { /* already inside (e.g. after resize): drift out the nearest way */
+            var dl = p.x - Z.l, dr = Z.r - p.x, dt = p.y - Z.t, db = Z.b - p.y, mn = Math.min(dl, dr, dt, db);
+            if (mn === dl) p.x -= 2; else if (mn === dr) p.x += 2; else if (mn === dt) p.y -= 2; else p.y += 2; }
+        }
       }
       x.lineWidth = .7;
       for (i = 0; i < pts.length; i++) for (j = i + 1; j < pts.length; j++) {
         d = Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y);
-        if (d < LINK) { x.strokeStyle = "rgba(133,190,240," + ((1 - d / LINK) * .32) + ")"; x.beginPath(); x.moveTo(pts[i].x, pts[i].y); x.lineTo(pts[j].x, pts[j].y); x.stroke(); }
+        if (d < LINK && !crossZone(pts[i].x, pts[i].y, pts[j].x, pts[j].y)) { x.strokeStyle = "rgba(133,190,240," + ((1 - d / LINK) * .32) + ")"; x.beginPath(); x.moveTo(pts[i].x, pts[i].y); x.lineTo(pts[j].x, pts[j].y); x.stroke(); }
       }
       x.font = "600 11px 'Plus Jakarta Sans', sans-serif"; x.textAlign = "center";
       for (i = 0; i < pts.length; i++) {
         p = pts[i]; d = Math.hypot(mouse.x - p.x, mouse.y - p.y);
-        if (d < PULL) { x.strokeStyle = "rgba(255,255,255," + ((1 - d / PULL) * .45) + ")"; x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(mouse.x, mouse.y); x.stroke(); }
+        if (d < PULL && !inZone(mouse.x, mouse.y) && !crossZone(p.x, p.y, mouse.x, mouse.y)) { x.strokeStyle = "rgba(255,255,255," + ((1 - d / PULL) * .45) + ")"; x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(mouse.x, mouse.y); x.stroke(); }
         if (p.t) {
           var tw = x.measureText(p.t).width + 18;
           x.fillStyle = "rgba(255,255,255,.07)"; x.strokeStyle = "rgba(91,184,232,.45)";

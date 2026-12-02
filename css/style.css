@@ -675,3 +675,6 @@ body{overflow-x:clip;max-width:100%}
 @media (max-width:640px){.depts{grid-template-columns:1fr 1fr}}
 @media (min-width:700px){.hero__title .nowrap-lg{white-space:nowrap}}
 @media (min-width:900px){.hero__inner{max-width:1240px}.hero__title{font-size:clamp(56px,7.2vw,104px)}.hero__title .grad{white-space:nowrap}}
+.hero__title{font-size:clamp(38px,7vw,88px)}
+.hero__sub{font-size:clamp(15px,1.35vw,17px);max-width:600px}
+@media (min-width:900px){.hero__title{font-size:clamp(52px,6vw,86px)}}

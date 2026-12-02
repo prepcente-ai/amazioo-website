@@ -50,12 +50,15 @@ STEPS = {
 
 D = {
 "amazon-private-label": dict(
-  intro=["Private Label means selling products under your own brand on Amazon. It takes the most work at the start, but it builds a real asset: a brand that you own and can grow for years.",
-         "We manage the whole journey from A to Z: finding the right product, sourcing it, building the brand and listings, launching with ads, and managing the account every day after launch."],
+  intro=["Amazon Private Label means selling products under your own brand on Amazon, usually made for you by a manufacturer and shipped to Amazon FBA. It takes the most work at the start, but it builds a real asset: a brand that you own and can grow for years.",
+         "Our Amazon private label service covers the whole journey from A to Z: finding the right product, sourcing it, building the brand and listings, launching with ads, and managing the account every day after launch."],
   included=["Product research and validation with real demand and competition data", "Supplier sourcing, samples, negotiation and quality checks", "Brand name, logo, packaging and product photography guidance", "Listing creation with keyword research, A+ content and images", "Shipment planning to Amazon FBA and inventory management", "Launch strategy and PPC campaigns", "Daily account management, customer messages and account health", "Regular reports on sales, profit and next steps"],
   who=["New sellers who want to build their own brand", "Existing sellers launching new products", "Investors who want a managed Amazon business"],
   faqs=[("How much investment do I need for Private Label?", "It depends on the product and category. Share your budget in the quote form and we'll tell you honestly what is realistic."),
-        ("Do I own the brand and the account?", "Yes. The brand, trademark and Amazon account are always yours.")]),
+        ("Do I own the brand and the account?", "Yes. The brand, trademark and Amazon account are always yours."),
+        ("Do I need a trademark to sell private label on Amazon?", "You can list your own brand without one, but Amazon Brand Registry needs an active registered trademark or a pending trademark application. Brand Registry itself is free and unlocks tools like A+ Content and Stores. We can help with the trademark filing."),
+        ("Can my brand name be printed on a sticker or label?", "For Brand Registry, Amazon asks for a product or packaging photo with the brand name permanently affixed. Stickers, labels and tags do not count, so we plan your packaging with this in mind."),
+        ("Is Private Label better than Wholesale?", "Neither is better for everyone. Private Label needs more upfront work and investment but gives you your own brand; Wholesale sells existing brands with less product risk. We'll compare both for your budget on a call.")]),
 "amazon-wholesale": dict(
   intro=["Wholesale means buying established brands' products in bulk from authorised distributors and selling them on Amazon. You sell products people already search for, so it can be a faster route to steady sales.",
          "We find profitable products, help open supplier accounts, list the products and manage stock, pricing and the Buy Box, A to Z."],

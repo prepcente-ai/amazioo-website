@@ -732,3 +732,16 @@ body{overflow-x:clip;max-width:100%}
 .ai__bar:hover::before,.ai__bar:focus-within::before{animation:aiSpin 2.2s linear infinite;opacity:1}
 .ai__bar:hover::after,.ai__bar:focus-within::after{animation:aiSpin 2.2s linear infinite;opacity:.7}
 @media (prefers-reduced-motion:reduce){.ai__bar::before,.ai__bar::after{animation:none;opacity:0}}
+/* glow only OUTSIDE the bar (outer box-shadow never paints under the bar) */
+.ai__bar::after{display:none}
+@keyframes aiGlowWave{
+  0%,45%,100%{box-shadow:0 0 0 0 rgba(79,140,255,0),0 0 0 0 rgba(236,72,153,0)}
+  8%{box-shadow:-10px 0 22px -4px rgba(79,140,255,.55),10px 0 22px -4px rgba(139,92,246,.5)}
+  20%{box-shadow:-10px 0 22px -4px rgba(236,72,153,.5),10px 0 22px -4px rgba(245,158,11,.5)}
+  32%{box-shadow:-10px 0 22px -4px rgba(34,195,238,.5),10px 0 22px -4px rgba(79,140,255,.55)}}
+@keyframes aiGlowOn{
+  0%,100%{box-shadow:-10px 0 24px -4px rgba(79,140,255,.6),10px 0 24px -4px rgba(236,72,153,.55)}
+  50%{box-shadow:-10px 0 24px -4px rgba(245,158,11,.55),10px 0 24px -4px rgba(139,92,246,.6)}}
+.ai__bar{animation:aiGlowWave 7s ease-in-out 2s infinite}
+.ai__bar:hover,.ai__bar:focus-within{animation:aiGlowOn 3s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.ai__bar{animation:none}}

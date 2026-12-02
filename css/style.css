@@ -724,3 +724,11 @@ body{overflow-x:clip;max-width:100%}
 @keyframes aiSpin{to{--ai-a:360deg}}
 .ai__bar:focus-within{box-shadow:none}
 @media (prefers-reduced-motion:reduce){.ai__bar::before,.ai__bar::after{animation:none}}
+/* colour ring appears in waves: ~2.5s of colour every 7s; always on while hovered/typing */
+@keyframes aiWave{0%,100%{opacity:0}8%,32%{opacity:1}45%{opacity:0}}
+@keyframes aiWaveGlow{0%,100%{opacity:0}8%,32%{opacity:.5}45%{opacity:0}}
+.ai__bar::before{animation:aiSpin 3s linear infinite,aiWave 7s ease-in-out 2s infinite;opacity:0}
+.ai__bar::after{animation:aiSpin 3s linear infinite,aiWaveGlow 7s ease-in-out 2s infinite;opacity:0}
+.ai__bar:hover::before,.ai__bar:focus-within::before{animation:aiSpin 2.2s linear infinite;opacity:1}
+.ai__bar:hover::after,.ai__bar:focus-within::after{animation:aiSpin 2.2s linear infinite;opacity:.7}
+@media (prefers-reduced-motion:reduce){.ai__bar::before,.ai__bar::after{animation:none;opacity:0}}

@@ -317,7 +317,7 @@ for g in GUIDES:
 <section class="phero phero--guide">
   <canvas class="net" aria-hidden="true"></canvas>
   <div class="phero__inner">
-    <nav class="crumbs reveal" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="guides/index.html">Guides</a></nav>
+    <nav class="crumbs reveal" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="guides/">Guides</a></nav>
     <h1 class="reveal">{e(g["title"])}</h1>
     <p class="reveal">{e(g["description"])}</p>
     <p class="guide-meta reveal">Amazioo team · {e(g["date"])} · {g["minutes"]} min read</p>

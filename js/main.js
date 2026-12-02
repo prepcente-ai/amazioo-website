@@ -364,7 +364,7 @@
 
   /* ---------- Touch screens: hover effects while scrolling or tapping ---------- */
   if (!window.matchMedia("(hover: hover)").matches) {
-    var hoverables = $$(".svc, .office, .value, .dept, .orbit-points li, .about-home__mv div, .mv__card, .stat, .wcard");
+    var hoverables = $$(".svc, .office, .value, .dept, .guide-card, .orbit-points li, .about-home__mv div, .mv__card, .stat, .wcard");
     var mid = new IntersectionObserver(function (en) {
       en.forEach(function (x) { x.target.classList.toggle("is-active", x.isIntersecting); });
     }, { rootMargin: "-42% 0px -42% 0px" });

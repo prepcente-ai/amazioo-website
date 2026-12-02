@@ -140,6 +140,28 @@ for page in sorted((SRC / "pages").glob("*.html")):
     (ROOT / page.name).write_text(out)
     print("built", page.name)
 
+# ---------- Guides (articles): open to Google, not shown in the header ----------
+import markdown as _md, math as _math
+GUIDES = []
+(SRC / "guides").mkdir(exist_ok=True)
+for gf in sorted((SRC / "guides").glob("*.md")):
+    graw = gf.read_text()
+    gmeta_line, gbody = graw.split("\n", 1)
+    gm = json.loads(re.sub(r"^<!--|-->$", "", gmeta_line.strip()))
+    if gm.get("draft"): continue
+    gm["slug"] = gf.stem
+    gm["html"] = _md.markdown(gbody, extensions=["tables", "sane_lists"])
+    gm["minutes"] = max(3, _math.ceil(len(re.findall(r"\w+", gbody)) / 220))
+    GUIDES.append(gm)
+GUIDES.sort(key=lambda g: g["date"], reverse=True)
+svc_by_id = {s["id"]: (s, c) for s, c in all_services}
+for g in GUIDES:
+    bad = [x for x in g.get("services", []) if x not in svc_by_id]
+    if bad: raise SystemExit(f"guide {g['slug']}: unknown service ids {bad}")
+
+def guide_links(items, prefix):
+    return "".join(f'<a class="guide-card reveal" href="{prefix}{e(g["slug"])}.html"><span class="guide-card__meta">{e(g["date"])} · {g["minutes"]} min read</span><h3>{e(g["title"])}</h3><p>{e(g["description"])}</p><span class="guide-card__go">Read guide →</span></a>' for g in items)
+
 # ---------- One page per service ----------
 import importlib.util, re as _re
 spec = importlib.util.spec_from_file_location("details", SRC / "details.py"); details = importlib.util.module_from_spec(spec); spec.loader.exec_module(details)
@@ -147,6 +169,10 @@ CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19
 (ROOT / "services").mkdir(exist_ok=True)
 def to_sub(html_text):
     return _re.sub(r'(href|src)="(?!https?:|mailto:|tel:|#|/|data:)', r'\1="../', html_text)
+def related_guides(sid):
+    gs = [g for g in GUIDES if sid in g.get("services", [])][:3]
+    if not gs: return ""
+    return f'''<section class="section guides-rel"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Related guides</span><h2>Learn more before you start</h2></div><div class="guide-grid">{guide_links(gs, "guides/")}</div></div></section>'''
 num_of = {s["id"]: i + 1 for i, (s, c) in enumerate(all_services)}
 missing = []
 for s, c in all_services:
@@ -228,6 +254,7 @@ for s, c in all_services:
   </div>
 </section>
 
+{related_guides(s["id"])}
 <section class="section services sd-related">
   <div class="wrap">
     <div class="sec-head reveal"><span class="eyebrow">Related services</span><h2>You might also need</h2></div>
@@ -256,6 +283,72 @@ for s, c in all_services:
     out = to_sub(out).replace("{{ROOT}}", "../")
     (ROOT / "services" / f'{s["id"]}.html').write_text(out)
 print("service pages:", len(all_services) - len(missing), "missing details:", missing)
+
+
+# ---------- Guide pages ----------
+(ROOT / "guides").mkdir(exist_ok=True)
+for old in (ROOT / "guides").glob("*.html"):
+    old.unlink()
+def render(title, desc, canon, body, cls):
+    out = head.replace("{{TITLE}}", e(title)).replace("{{DESCRIPTION}}", e(desc)).replace("{{BODY_CLASS}}", cls).replace("{{CANONICAL}}", canon)
+    out += header + body + footer
+    for k, v in {"FOOTER_SERVICES": footer_services, "VER": VER, "KB_JSON": kb_json, "LOG_URL": CONFIG.get("log_url", "")}.items():
+        out = out.replace("{{" + k + "}}", v)
+    return to_sub(out).replace("{{ROOT}}", "../")
+for g in GUIDES:
+    canon = f'{BASE}/guides/{g["slug"]}.html'
+    URLS.append((canon, "0.6"))
+    svc_cards = "".join(card(svc_by_id[x][0], svc_by_id[x][1], num_of[x]) for x in g.get("services", []))
+    more = [x for x in GUIDES if x is not g][:3]
+    faqs_g = g.get("faqs", [])
+    faq_html = (f'<section class="section faq"><div class="wrap wrap--narrow"><div class="sec-head reveal"><span class="eyebrow">FAQ</span><h2>Common questions</h2></div><div class="faq__list">'
+                + "".join(f'<details class="reveal"><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faqs_g) + '</div></div></section>') if faqs_g else ""
+    schema = [{"@context": "https://schema.org", "@type": "Article", "headline": g["title"], "description": g["description"], "datePublished": g["date"], "dateModified": g.get("updated", g["date"]),
+               "author": {"@type": "Organization", "name": "Amazioo Limited", "url": BASE + "/"}, "publisher": {"@type": "Organization", "name": "Amazioo Limited", "logo": {"@type": "ImageObject", "url": BASE + "/assets/favicon-512.png"}},
+               "mainEntityOfPage": canon, "inLanguage": "en"},
+              {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                  {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"},
+                  {"@type": "ListItem", "position": 2, "name": "Guides", "item": BASE + "/guides/"},
+                  {"@type": "ListItem", "position": 3, "name": g["title"], "item": canon}]}]
+    if faqs_g:
+        schema.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs_g]})
+    body = f'''
+<section class="phero phero--guide">
+  <canvas class="net" aria-hidden="true"></canvas>
+  <div class="phero__inner">
+    <nav class="crumbs reveal" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="guides/index.html">Guides</a></nav>
+    <h1 class="reveal">{e(g["title"])}</h1>
+    <p class="reveal">{e(g["description"])}</p>
+    <p class="guide-meta reveal">Amazioo team · {e(g["date"])} · {g["minutes"]} min read</p>
+  </div>
+</section>
+<section class="section guide-body">
+  <article class="wrap wrap--narrow prose">{g["html"]}</article>
+</section>
+{faq_html}
+{f'<section class="section services sd-related"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">How we can help</span><h2>Let us handle it for you</h2></div><div class="svc-grid">{svc_cards}</div></div></section>' if svc_cards else ""}
+{f'<section class="section guides-rel"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">More guides</span><h2>Keep reading</h2></div><div class="guide-grid">{guide_links(more, "guides/")}</div></div></section>' if more else ""}
+<section class="section cta-band">
+  <div class="wrap cta-band__inner reveal">
+    <div><span class="eyebrow eyebrow--dark">Need a hand?</span><h2>Talk to Amazioo for free.</h2><p>Tell us where you are stuck. We'll reply with honest advice and a clear price.</p></div>
+    <a href="contact.html" class="btn btn--light">Get a free quote</a>
+  </div>
+</section>
+{"".join(f'<script type="application/ld+json">{json.dumps(x)}</script>' for x in schema)}
+'''
+    (ROOT / "guides" / f'{g["slug"]}.html').write_text(render(g["title"] + " | Amazioo", g["description"], canon, body, "page-guide"))
+if GUIDES:
+    URLS.append((BASE + "/guides/", "0.5"))
+    body = f'''
+<section class="phero"><canvas class="net" aria-hidden="true"></canvas><div class="phero__inner">
+  <nav class="crumbs reveal" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Guides</span></nav>
+  <h1 class="reveal">Ecommerce guides</h1>
+  <p class="reveal">Practical answers for Amazon, marketplace, company and tax questions, from the Amazioo team.</p>
+</div></section>
+<section class="section guides-rel"><div class="wrap"><div class="guide-grid">{guide_links(GUIDES, "guides/")}</div></div></section>
+'''
+    (ROOT / "guides" / "index.html").write_text(render("Ecommerce Guides | Amazioo", "Practical guides on Amazon accounts, marketplaces, US LLC and UK LTD, tax and 3PL from the Amazioo team.", BASE + "/guides/", body, "page-guide"))
+print("guides:", len(GUIDES))
 
 # ---------- sitemap + robots ----------
 import datetime

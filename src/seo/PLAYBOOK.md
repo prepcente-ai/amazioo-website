@@ -38,14 +38,15 @@ The owner writes in Roman Urdu; reports to him must be short and in Roman Urdu.
 
 ## Health + improvement days (Tue/Thu/Sat)
 1. `python3 build.py && python3 seo_check.py` and fix every error and as many warnings as possible.
-2. Pick ONE service page (rotate through `src/services.json`, note which in LOG.md) and improve it in `src/details.py`: clearer intro with the main keyword, better FAQs based on real questions found by WebSearch, no invented facts.
+2. Pick ONE service page that has no entry in `src/details_extra.py` yet (rotate through `src/services.json`, note which in LOG.md) and improve it: add an entry in `src/details_extra.py` with `need`, `more` and extra `faqs` (same style as the existing entries), and sharpen its intro in `src/details.py`: clearer intro with the main keyword, better FAQs based on real questions found by WebSearch, no invented facts.
 3. Check the live site responds (WebFetch https://amazioo.com/ and /sitemap.xml).
 4. Commit, push, log.
 
 ## Sunday: research + report
 1. For 3-4 core keywords (rotate: amazon account reinstatement, us llc for non residents, uk vat registration amazon, amazon ungating service, amazon prep center uk, amazon account management services), search Google and record which domains rank top 5 and what topics they cover that we don't.
 2. Read 1-2 competitor sitemaps (WebFetch https://competitor/sitemap.xml) to find guide topics; add the best new ideas as `todo` rows in TOPICS.md (with keyword and services).
-3. Write the weekly summary into LOG.md.
+3. Update src/seo/COMPETITORS.md (who ranks, what changed, new gaps) and src/seo/BACKLINKS.md (mark anything that went live; check with WebSearch/WebFetch that listed links exist).
+4. Write the weekly summary into LOG.md, including which BACKLINKS.md items still need the owner.
 
 ## Report (every run)
 Finish with a SendUserMessage / final message in Roman Urdu, 3-6 lines: what was done today, the live link if a guide was published, any problem found, and what is next. If something needs the owner (login, decision), say it clearly in one line.

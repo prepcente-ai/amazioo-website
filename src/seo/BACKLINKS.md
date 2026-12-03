@@ -20,7 +20,7 @@ Status key: [ ] todo, [~] in progress, [x] live (add date and URL)
 
 ## 2b. Competitor link sources (found 2026-12-04: places where our competitors are listed, so we should be too)
 - [x] Clutch free profile created 2026-12-04 (HQ Overland Park, locations verified by Clutch in 7-10 days; logo still to upload). Competitors there: (EcomParagon, Fast Prep Center UK have profiles; Clutch has Amazon agency and UK Amazon fulfilment lists)
-- [ ] GoodFirms profile (Revscale Services, EcomParagon listed)
+- [~] GoodFirms free listing submitted 2026-12-04, status PENDING review (HQ Overland Park + UK + PK locations). Fix company name typo "Amzioo" → "Amazioo". Next: portfolio + first review.
 - [ ] ecommerceguide.com Amazon agencies directory (171 agencies listed; agencies are found via Google and business listings)
 - [ ] Trustpilot (1Stop Formation ~70 reviews, Mas Formation, Fast Prep Center UK, Express Prep, The AMZ Research)
 - [ ] Semrush Agency Partners directory (agencies.semrush.com)

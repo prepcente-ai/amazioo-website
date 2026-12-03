@@ -18,6 +18,16 @@ Status key: [ ] todo, [~] in progress, [x] live (add date and URL)
 - [ ] fulfill.com 3PL directory (with Prep Centers UK)
 - [ ] Upwork agency profile / Fiverr Pro (link in portfolio where allowed)
 
+## 2b. Competitor link sources (found 2026-12-04: places where our competitors are listed, so we should be too)
+- [ ] Clutch.co profile (EcomParagon, Fast Prep Center UK have profiles; Clutch has Amazon agency and UK Amazon fulfilment lists)
+- [ ] GoodFirms profile (Revscale Services, EcomParagon listed)
+- [ ] ecommerceguide.com Amazon agencies directory (171 agencies listed; agencies are found via Google and business listings)
+- [ ] Trustpilot (1Stop Formation ~70 reviews, Mas Formation, Fast Prep Center UK, Express Prep, The AMZ Research)
+- [ ] Semrush Agency Partners directory (agencies.semrush.com)
+- [ ] Upwork agency profile (ThriveBizz, EcoWebSolution)
+- [ ] Prep Centers UK: fulfill.com FBA Prep Finder, sellerassistant.app UK prep centre directory, Clutch UK Amazon fulfilment list
+- [ ] "Best prep centres UK" round-up posts (amzprep, redstagfulfillment, ainfluencer, efulfillmentservice): email the authors with Prep Centers UK details for inclusion
+
 ## 3. Content-based links (ongoing)
 - [ ] Answer seller questions on Reddit (r/FulfillmentByAmazon, r/AmazonSeller) and Quora with real help; link a guide only when it truly answers the question
 - [ ] Guest articles on ecommerce blogs (topics: US LLC for non-residents, Section 3, UK VAT for overseas sellers)

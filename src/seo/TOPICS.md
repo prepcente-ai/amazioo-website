@@ -32,3 +32,5 @@ Each slug becomes src/guides/<slug>.md. Services must be ids from src/services.j
 | 24 | us-physical-address-for-amazon | us address for amazon seller | us-address, us-llc | todo |
 | 25 | uk-companies-house-id-verification | companies house identity verification | company-id-verification, uk-ltd | todo |
 | 26 | amazon-account-health-rating | amazon account health rating | account-reinstatement, amazon-private-label | todo |
+| 27 | amazon-fba-prep-after-amazon-ended-prep-service | amazon fba prep service ended 2026 | 3pl | todo |
+| 28 | amazon-ungating-category-brand-asin | category vs brand approval amazon | brand-approval | todo |

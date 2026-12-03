@@ -745,3 +745,8 @@ body{overflow-x:clip;max-width:100%}
 .ai__bar{animation:aiGlowWave 7s ease-in-out 2s infinite}
 .ai__bar:hover,.ai__bar:focus-within{animation:aiGlowOn 3s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.ai__bar{animation:none}}
+/* service page: "good to know" blocks */
+.sd-more__item{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px 26px;margin-bottom:14px;box-shadow:var(--shadow)}
+.sd-more__item h3{font-size:19px;letter-spacing:-.02em;margin-bottom:8px}
+.sd-more__item p{color:var(--ink-2);line-height:1.7}
+.sd-need{padding-top:0}

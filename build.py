@@ -165,10 +165,23 @@ def guide_links(items, prefix):
 # ---------- One page per service ----------
 import importlib.util, re as _re
 spec = importlib.util.spec_from_file_location("details", SRC / "details.py"); details = importlib.util.module_from_spec(spec); spec.loader.exec_module(details)
+_sx = importlib.util.spec_from_file_location("details_extra", SRC / "details_extra.py"); _dx = importlib.util.module_from_spec(_sx); _sx.loader.exec_module(_dx)
+for _k, _v in _dx.X.items():
+    _d = details.D[_k]
+    _d["need"] = _v.get("need", []); _d["more"] = _v.get("more", [])
+    _d["faqs"] = list(_d["faqs"]) + [f for f in _v.get("faqs", []) if f not in _d["faqs"]]
 CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 (ROOT / "services").mkdir(exist_ok=True)
 def to_sub(html_text):
     return _re.sub(r'(href|src)="(?!https?:|mailto:|tel:|#|/|data:)', r'\1="../', html_text)
+def need_html(d):
+    if not d.get("need"): return ""
+    items = "".join(f'<li class="reveal {["from-left","from-bottom","from-right"][i % 3]}"><span>{CHECK}</span>{e(it)}</li>' for i, it in enumerate(d["need"]))
+    return f'''<section class="section sd-included sd-need"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">What we need from you</span><h2>Have these ready and we can start straight away.</h2></div><ul class="sd-list">{items}</ul></div></section>'''
+def more_html(d, s):
+    if not d.get("more"): return ""
+    blocks = "".join(f'<div class="sd-more__item reveal"><h3>{e(h)}</h3><p>{e(t)}</p></div>' for h, t in d["more"])
+    return f'''<section class="section sd-more"><div class="wrap wrap--narrow"><div class="sec-head reveal"><span class="eyebrow">Good to know</span><h2>{e(s["title"])}: the details that matter</h2></div>{blocks}</div></section>'''
 def related_guides(sid):
     gs = [g for g in GUIDES if sid in g.get("services", [])][:3]
     if not gs: return ""
@@ -228,6 +241,8 @@ for s, c in all_services:
   </div>
 </section>
 
+{need_html(d)}
+{more_html(d, s)}
 <section class="section stack-sec">
   <div class="wrap stack">
     <div class="stack__head">

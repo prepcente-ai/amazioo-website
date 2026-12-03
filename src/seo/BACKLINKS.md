@@ -11,7 +11,7 @@ Status key: [ ] todo, [~] in progress, [x] live (add date and URL)
 - [ ] Umar Farooq personal LinkedIn: current position Founder & CEO at Amazioo Limited + link
 
 ## 2. Business directories and review sites
-- [ ] Trustpilot (business profile, then invite real clients)
+- [x] Trustpilot profile live 2026-12-04: https://www.trustpilot.com/review/amazioo.com (description, category e-Commerce Agency, US contact). TODO: logo upload, invite real clients for reviews
 - [ ] Clutch.co, GoodFirms, DesignRush, Sortlist (agency directories)
 - [ ] Bing Places for Business, Apple Business Connect
 - [ ] Crunchbase company profile

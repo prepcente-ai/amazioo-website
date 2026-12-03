@@ -41,3 +41,4 @@ Long:
 Amazioo Limited is an ecommerce growth company founded by Umar Farooq. We give online sellers one team for everything: Amazon account management (private label, wholesale, PPC), brand approvals and account reinstatement, Walmart, Shopify, eBay, Etsy and TikTok Shop, trademark and Brand Registry, US LLC and UK LTD formation, business banking, US and UK tax, and 3PL in the UK, USA, UAE and Germany. Our team works from offices in Overland Park (USA), Redditch (UK) and Gujranwala (Pakistan). Website: https://amazioo.com · Email: info@amazioo.com · WhatsApp: +1 307-207-6782
 
 Services list (for directory categories): Amazon Marketing Services, Ecommerce Development, Ecommerce Consulting, Business Formation, Tax Services, Fulfilment / 3PL, AI Automation.
+- [x] LinkedIn personal profile (Umar Farooq) created 2026-12-04: headline, About, website amazioo.com. Company page blocked until the account has more connections; retry later. Photo still to add.

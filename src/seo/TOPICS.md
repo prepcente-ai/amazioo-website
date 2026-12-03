@@ -8,7 +8,7 @@ Each slug becomes src/guides/<slug>.md. Services must be ids from src/services.j
 |---|------|----------------|------------------|--------|
 | 1 | amazon-account-suspended-what-to-do | amazon seller account suspended | account-reinstatement, section-3, brand-approval | done 2026-12-02 |
 | 2 | us-llc-for-non-residents | us llc for non residents | us-llc, bank-account, irs-tax-filing | done 2026-12-02 |
-| 3 | amazon-brand-approval-ungating-guide | amazon ungating / brand approval | brand-approval, amazon-wholesale | todo |
+| 3 | amazon-brand-approval-ungating-guide | amazon ungating / brand approval | brand-approval, amazon-wholesale | done 2026-12-04 |
 | 4 | uk-vat-registration-amazon-sellers | uk vat registration for amazon sellers | uk-vat, uk-ltd, 3pl | todo |
 | 5 | amazon-private-label-vs-wholesale | private label vs wholesale amazon | amazon-private-label, amazon-wholesale, amazon-online-arbitrage | todo |
 | 6 | amazon-section-3-deactivation | amazon section 3 deactivation | section-3, account-reinstatement | todo |

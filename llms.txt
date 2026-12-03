@@ -71,5 +71,6 @@
 - [One-to-One Call](https://amazioo.com/services/one-to-one-call.html): Not sure where to start? Book a personal call and get honest advice on anything you need.
 
 ## Guides
+- [Amazon Ungating Guide: How Brand Approval Works](https://amazioo.com/guides/amazon-brand-approval-ungating-guide.html): Restricted brand or category on Amazon? Learn how ungating works, what invoices Amazon expects, and the mistakes that get brand approval requests denied.
 - [Amazon Seller Account Suspended? What to Do Next](https://amazioo.com/guides/amazon-account-suspended-what-to-do.html): Amazon account deactivated? Find the real reason, write a plan of action Amazon accepts, and avoid the mistakes that get appeals rejected.
 - [US LLC for Non-Residents: Step-by-Step Guide](https://amazioo.com/guides/us-llc-for-non-residents.html): How a non-US resident can form a US LLC, get an EIN without an SSN, open banking and stay compliant with Form 5472. Plain steps, no jargon.

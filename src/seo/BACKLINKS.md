@@ -19,7 +19,7 @@ Status key: [ ] todo, [~] in progress, [x] live (add date and URL)
 - [ ] Upwork agency profile / Fiverr Pro (link in portfolio where allowed)
 
 ## 2b. Competitor link sources (found 2026-12-04: places where our competitors are listed, so we should be too)
-- [ ] Clutch.co profile (EcomParagon, Fast Prep Center UK have profiles; Clutch has Amazon agency and UK Amazon fulfilment lists)
+- [x] Clutch free profile created 2026-12-04 (HQ Overland Park, locations verified by Clutch in 7-10 days; logo still to upload). Competitors there: (EcomParagon, Fast Prep Center UK have profiles; Clutch has Amazon agency and UK Amazon fulfilment lists)
 - [ ] GoodFirms profile (Revscale Services, EcomParagon listed)
 - [ ] ecommerceguide.com Amazon agencies directory (171 agencies listed; agencies are found via Google and business listings)
 - [ ] Trustpilot (1Stop Formation ~70 reviews, Mas Formation, Fast Prep Center UK, Express Prep, The AMZ Research)

@@ -131,7 +131,7 @@ for page in sorted((SRC / "pages").glob("*.html")):
     out += header.replace(f'data-page="{page.stem}"', f'data-page="{page.stem}" aria-current="page"') + body + footer
     for k, v in {"SERVICES_HOME": home_cards, "SERVICES_ALL": services_all, "CATEGORY_NAV": cat_nav,
                  "SERVICE_OPTIONS": options, "FOOTER_SERVICES": footer_services, "SERVICE_COUNT": str(len(all_services)), "VER": VER, "FAQ_ITEMS": faq_items, "FAQ_SCHEMA": faq_schema, "LOGOS": logos,
-                 "ORBIT_INNER": orbit_inner, "ORBIT_OUTER": orbit_outer, "GALLERY": gallery, "KB_JSON": kb_json, "LOG_URL": CONFIG.get("log_url", "")}.items():
+                 "ORBIT_INNER": orbit_inner, "ORBIT_OUTER": orbit_outer, "GALLERY": gallery, "KB_JSON": kb_json, "LOG_URL": CONFIG.get("log_url", ""), "GA_ID": CONFIG.get("ga_id", "")}.items():
         out = out.replace("{{" + k + "}}", v)
     out = out.replace("{{ROOT}}", "")
     if page.stem == "404":
@@ -294,7 +294,7 @@ for s, c in all_services:
     URLS.append((canon, "0.7"))
     out = head.replace("{{TITLE}}", e(title)).replace("{{DESCRIPTION}}", e(desc)).replace("{{BODY_CLASS}}", "page-service").replace("{{CANONICAL}}", canon)
     out += header.replace('data-page="services"', 'data-page="services" aria-current="page"') + body + footer
-    for k, v in {"FOOTER_SERVICES": footer_services, "VER": VER, "KB_JSON": kb_json, "LOG_URL": CONFIG.get("log_url", "")}.items():
+    for k, v in {"FOOTER_SERVICES": footer_services, "VER": VER, "KB_JSON": kb_json, "LOG_URL": CONFIG.get("log_url", ""), "GA_ID": CONFIG.get("ga_id", "")}.items():
         out = out.replace("{{" + k + "}}", v)
     out = to_sub(out).replace("{{ROOT}}", "../")
     (ROOT / "services" / f'{s["id"]}.html').write_text(out)
@@ -308,7 +308,7 @@ for old in (ROOT / "guides").glob("*.html"):
 def render(title, desc, canon, body, cls):
     out = head.replace("{{TITLE}}", e(title)).replace("{{DESCRIPTION}}", e(desc)).replace("{{BODY_CLASS}}", cls).replace("{{CANONICAL}}", canon)
     out += header + body + footer
-    for k, v in {"FOOTER_SERVICES": footer_services, "VER": VER, "KB_JSON": kb_json, "LOG_URL": CONFIG.get("log_url", "")}.items():
+    for k, v in {"FOOTER_SERVICES": footer_services, "VER": VER, "KB_JSON": kb_json, "LOG_URL": CONFIG.get("log_url", ""), "GA_ID": CONFIG.get("ga_id", "")}.items():
         out = out.replace("{{" + k + "}}", v)
     return to_sub(out).replace("{{ROOT}}", "../")
 for g in GUIDES:

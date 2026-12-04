@@ -750,3 +750,12 @@ body{overflow-x:clip;max-width:100%}
 .sd-more__item h3{font-size:19px;letter-spacing:-.02em;margin-bottom:8px}
 .sd-more__item p{color:var(--ink-2);line-height:1.7}
 .sd-need{padding-top:0}
+/* cookie consent */
+.ck{position:fixed;left:16px;right:16px;bottom:96px;z-index:80;max-width:420px;padding:16px 18px;border-radius:16px;background:rgba(20,22,32,.96);color:#fff;border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 50px rgba(7,7,15,.4);font-size:14px;line-height:1.5}
+.ck p{margin:0 0 12px}
+.ck a{color:var(--sky);text-decoration:underline}
+.ck__btns{display:flex;gap:10px;justify-content:flex-end}
+.ck button{font:inherit;font-weight:600;font-size:14px;padding:9px 18px;border-radius:999px;cursor:pointer;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff}
+.ck .ck__yes{background:var(--blue);border-color:var(--blue)}
+.ck button:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+@media(min-width:700px){.ck{right:auto;bottom:24px}}

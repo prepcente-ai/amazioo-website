@@ -42,3 +42,4 @@ Amazioo Limited is an ecommerce growth company founded by Umar Farooq. We give o
 
 Services list (for directory categories): Amazon Marketing Services, Ecommerce Development, Ecommerce Consulting, Business Formation, Tax Services, Fulfilment / 3PL, AI Automation.
 - [x] LinkedIn personal profile (Umar Farooq) created 2026-12-04: headline, About, website amazioo.com. Company page blocked until the account has more connections; retry later. Photo still to add.
+- [x] Crunchbase organization live 2026-12-04: https://www.crunchbase.com/organization/amazioo-limited (founded 2020, HQ Redditch UK, founder Umar Farooq). Added to Organization sameAs with Clutch.

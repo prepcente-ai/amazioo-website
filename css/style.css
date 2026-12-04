@@ -759,3 +759,21 @@ body{overflow-x:clip;max-width:100%}
 .ck .ck__yes{background:var(--blue);border-color:var(--blue)}
 .ck button:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
 @media(min-width:700px){.ck{right:auto;bottom:24px}}
+/* ---------- 404 page ---------- */
+.nf .phero__inner{padding-top:40px;padding-bottom:40px}
+.nf__code{display:block;font-weight:800;letter-spacing:-.06em;line-height:.9;font-size:clamp(96px,18vw,200px);background:linear-gradient(120deg,#5BB8E8,#8b5cf6 55%,#ec4899);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:10px}
+.nf__more .eyebrow{display:inline-block;margin-bottom:10px}
+.nf__h{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.03em;margin:0 0 28px}
+.nf__gap{margin-top:70px}
+.nf__more .guide-card h3{font-size:19px;margin:0}
+.nf__more .guide-card p{margin:0;color:var(--ink-3)}
+.nf__note{margin-top:44px;color:var(--ink-3)}
+.nf__note a{color:var(--blue);text-decoration:underline}
+
+/* ---------- Rounder header and Ask Amazioo bar ---------- */
+.nav__pill{border-radius:999px;padding:8px 8px 8px 22px}
+.nav .btn--pill{border-radius:999px}
+.nav__burger{border-radius:999px}
+.ai__bar{border-radius:999px;padding:8px 8px 8px 20px}
+.ai__send,.ai__min{border-radius:999px}
+.ai__launch{border-radius:999px}

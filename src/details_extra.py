@@ -89,6 +89,25 @@ X = {
             ("Is a UK LTD good for selling on Amazon UK?", "It is a common choice for sellers who want a UK presence, a UK business bank account and simpler dealings with UK suppliers. We help you decide between a UK LTD and other options."),
         ],
     },
+    "amazon-online-arbitrage": {
+        "need": [
+            "Your Amazon seller account and marketplace (Amazon.com, Amazon.co.uk and so on)",
+            "Your monthly buying budget and how much risk you are comfortable with",
+            "A card or payment method for buying stock from online retailers",
+            "Where your stock will go before Amazon: your own address or a prep centre",
+            "Brands or categories you are already approved for, if any",
+        ],
+        "more": [
+            ("How Amazon online arbitrage works", "You buy discounted, genuine products from online retailers, have them delivered to you or a prep centre, then send them to Amazon FBA and sell them on existing listings. The profit is the gap between your buy price and the Amazon sale price after Amazon fees, prep and shipping."),
+            ("Receipts are weaker than supplier invoices", "If a brand or customer complains about authenticity, Amazon usually wants invoices from a supplier or distributor. Retail order receipts are often not accepted for this, and they normally cannot be used for brand approvals either. That is why we check every product for brand complaint and IP risk before you buy."),
+            ("No retailer-to-customer shipping", "Buying an item from another online store and having that store ship it straight to your Amazon customer is not allowed under Amazon's drop shipping policy. With online arbitrage, the stock comes to you or your prep centre first and is sold through FBA or shipped by you."),
+        ],
+        "faqs": [
+            ("Can I use retail receipts if Amazon asks for invoices?", "Often not. Amazon generally asks for invoices from suppliers for authenticity and approval checks, and many sellers report that retail receipts are rejected. This is the main risk of online arbitrage, so we avoid brands that are known to complain about resellers."),
+            ("Can I drop ship from another website to my Amazon buyer?", "No. Amazon's drop shipping policy does not allow buying from another online retailer and having that retailer ship directly to your customer. Products should come to you or your prep centre first."),
+            ("Is online arbitrage a good way to move into wholesale later?", "It can be. Online arbitrage helps you learn how FBA, fees and pricing work with a smaller budget. Once you have steady sales and a company, wholesale from authorised suppliers gives you stronger invoices and repeatable stock."),
+        ],
+    },
     "amazon-wholesale": {
         "need": [
             "Your Amazon seller account and marketplace",

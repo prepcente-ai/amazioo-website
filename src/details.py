@@ -67,8 +67,8 @@ D = {
   faqs=[("Is wholesale safer than Private Label?", "It usually has lower product risk because demand already exists, but margins can be smaller. We'll help you compare on a call."),
         ("Do you provide supplier contacts?", "We help you find and apply to authorised suppliers that fit your budget and categories.")]),
 "amazon-online-arbitrage": dict(
-  intro=["Online Arbitrage means buying discounted products from online retailers and reselling them on Amazon for a profit. It's a practical way to start selling with a smaller budget.",
-         "We find profitable deals, check restrictions and risk, and help you list, prep and ship the products, with full account management."],
+  intro=["Amazon online arbitrage means buying genuine, discounted products from online retailers and reselling them on Amazon for a profit. It's a practical way to start selling on Amazon with a smaller budget than wholesale or private label.",
+         "Our team finds profitable deals, checks restrictions, brand complaint risk and Amazon fees before you buy, then helps you prep, ship to FBA and manage the account."],
   included=["Daily deal sourcing with profit and sales-rank checks", "Restriction and IP-risk checks before you buy", "Ordering guidance and prep-centre coordination", "Listing and FBA shipment creation", "Pricing and inventory management", "Account health monitoring"],
   who=["Beginners with a smaller budget", "Sellers building account history before Private Label", "Side-income sellers"],
   faqs=[("How fast can I start?", "Once your Amazon account is ready, sourcing can begin straight away."),

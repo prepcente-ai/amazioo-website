@@ -53,3 +53,6 @@ Finish with a SendUserMessage / final message in Roman Urdu, 3-6 lines: what was
 
 ## What the scheduled run cannot do (needs the owner's laptop/browser)
 Google Search Console data, Bing Webmaster, Google Business Profile, directory profiles. List these as "laptop par karne wale kaam" in the Sunday report when relevant.
+
+## Deploy check
+After pushing, fetch a changed file from https://amazioo.com with a cache-busting query. If the change is not live after ~3 minutes, Hostinger missed the push: push an empty commit ("Trigger deploy") and check again.

@@ -19,3 +19,17 @@ Method: Google/web search for core service keywords, free tools only. Update eve
 - [ ] Directory listings (backlinks + trust): GoodFirms, Clutch, Trustpilot, DesignRush, fulfill.com (for 3PL/prep). NEEDS OWNER sign-ups; profile text is ready in BACKLINKS.md.
 - [ ] Case studies: real anonymised client stories (only with real data from the owner).
 - [ ] Guides on topics competitors rank with: ungating (category vs brand vs ASIN), POA how-to, Form 5472, UK VAT for overseas sellers (already in TOPICS.md).
+
+## Weekly review 2026-12-06 (Sun)
+Keywords checked (web search, free): uk vat registration amazon, amazon account management services, amazon account reinstatement, us llc for non residents (+ amazon prep center uk news).
+| Keyword | Top results now | What they cover that we don't (yet) |
+|---|---|---|
+| uk vat registration amazon (overseas) | GOV.UK (overseas sellers on marketplaces, NETP manual VATREG37210), sell.amazon.com EU VAT blog, Seller Central forums, Avalara, zmartly.co.uk | Marketplace "deemed supplier" rules, NETP = no threshold, how to register from abroad. Our guide #4 is next in queue: base it on GOV.UK pages. |
+| amazon account management services | WebFX, SellerApp (listicle + service page), data4amazon, Be Bold Digital, Clutch/G2 profiles, Fiverr | Listicles "best agencies", clear deliverables, retention/case data. Gap: honest "how to choose an agency" guide (#33). Prices/reviews still NEED OWNER. |
+| amazon account reinstatement / POA | Almost all Fiverr gigs, Seller Central forums, GoDaddy article | Fiverr owns this SERP; a real POA how-to guide (#29) is our best chance. |
+| us llc for non residents (amazon) | Fiverr gigs, globalsolo.global, globalfy, Tailor Brands, Jungle Scout, nvinc, onlinetaxman, taxesforexpats, Wise (EIN guide) | Very specific tax-form topics: W-8BEN vs W-9 for foreign LLC, EIN for non-US Amazon sellers, account-linking risk. Added #31, #32. |
+| amazon prep center uk / prep ended | Amazon SP-API changelog (US FBA prep & labelling ended 1 Jan 2026), Pattern, Supply Chain Dive, AMZ Prep | Topic #27 already queued (US change; check if UK/EU affected before writing). |
+
+New gaps: Seller verification video call is a frequent forum question (UK/EU) with no good guide -> #30.
+Note: competitor sitemaps (globalsolo.global, onlinetaxman.com) could not be fetched from the scheduled run (fetch permission not answered); used site searches instead.
+Brand check: a web search for "amazioo" does not yet show amazioo.com or our directory profiles; brand signals still weak.

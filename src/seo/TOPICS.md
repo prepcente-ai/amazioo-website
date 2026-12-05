@@ -34,3 +34,8 @@ Each slug becomes src/guides/<slug>.md. Services must be ids from src/services.j
 | 26 | amazon-account-health-rating | amazon account health rating | account-reinstatement, amazon-private-label | todo |
 | 27 | amazon-fba-prep-after-amazon-ended-prep-service | amazon fba prep service ended 2026 | 3pl | todo |
 | 28 | amazon-ungating-category-brand-asin | category vs brand approval amazon | brand-approval | todo |
+| 29 | amazon-plan-of-action-how-to-write | amazon plan of action | account-reinstatement, section-3 | todo |
+| 30 | amazon-seller-verification-video-call | amazon seller verification video call | account-reinstatement, us-llc, uk-ltd | todo |
+| 31 | amazon-tax-interview-w8ben-foreign-llc | amazon tax interview w-8ben foreign owned llc | irs-tax-filing, us-llc | todo |
+| 32 | ein-for-non-us-amazon-sellers | ein for non us resident amazon seller | us-llc, irs-tax-filing, bank-account | todo |
+| 33 | how-to-choose-amazon-account-management-agency | amazon account management services | amazon-private-label, amazon-wholesale, amazon-ppc | todo |

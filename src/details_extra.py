@@ -183,4 +183,25 @@ X = {
             ("Can I sell on Walmart from outside the USA?", "Walmart accepts some international sellers, but the requirements depend on your country and business. We check your eligibility on the first call."),
         ],
     },
+    "listing-optimization": {
+        "need": [
+            "The ASINs or listing links you want improved and the marketplace (Amazon.com, Amazon.co.uk and so on)",
+            "Your Brand Registry status, if you have one (needed for A+ Content on branded products)",
+            "Product facts we can trust: size, materials, what is in the box, certifications and care instructions",
+            "Your current product photos and any brand guidelines",
+            "Sessions and conversion data from Business Reports, if you can share it",
+        ],
+        "more": [
+            ("Traffic problem or conversion problem?", "Low sales usually come from one of two places: not enough people see the listing, or people see it and do not buy. Search terms and the title help with the first; images, bullet points, A+ Content and reviews help with the second. We check your numbers first so the work goes where it matters."),
+            ("Titles: clear beats long", "Amazon allows up to 200 characters in most categories but recommends keeping titles to about 80 characters or fewer. Shoppers on mobile see only the start, so we lead with what the product is and the details buyers filter by, not a pile of repeated keywords."),
+            ("A+ Content eligibility", "Amazon says A+ Content needs a Professional selling account and a Brand Representative or Reseller role on a brand enrolled in Brand Registry (or generic products in your catalogue). It is free for eligible sellers. If you are not eligible yet, we can help with trademark and Brand Registry first."),
+            ("Honest copy only", "We never add claims you cannot back up, such as medical benefits, fake certifications or 'best seller' wording. Claims like these can get a listing suppressed or removed, so every statement must match the real product."),
+        ],
+        "faqs": [
+            ("What is Amazon listing optimization?", "It is improving the title, bullet points, description, backend search terms, images and A+ Content of a product page so it shows up for the right searches and turns more visitors into buyers."),
+            ("Will optimization guarantee more sales?", "No. Price, reviews, stock and competition also matter. Optimization removes the problems on the page itself, and we track sessions and conversion before and after so you can see what changed."),
+            ("I resell other brands' products. Can I still change the listing?", "Usually only the brand owner controls most of the listing content. Resellers can suggest changes, but Amazon may not accept them. We tell you upfront what you can and cannot change on each ASIN."),
+            ("Do you copy competitors' listings?", "No. We study competitors to find gaps and keywords, but write original content. Amazon also advises writing original descriptions rather than copying manufacturer text."),
+        ],
+    },
 }

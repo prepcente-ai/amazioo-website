@@ -81,8 +81,8 @@ D = {
   faqs=[("What ad budget do I need?", "It depends on your category and goals. We'll recommend a starting budget after an audit."),
         ("How soon will I see results?", "Campaign data builds over the first few weeks; we optimise continuously as it comes in.")]),
 "listing-optimization": dict(
-  intro=["Your listing is your sales page. Better titles, bullets, images and A+ content mean more people find your product and more of them buy.",
-         "We rewrite and redesign your listings using keyword research and what converts in your category."],
+  intro=["Amazon listing optimization turns your product page into a better sales page. Clear titles, useful bullet points, strong images and A+ content help more shoppers find your product and more of them buy.",
+         "We find out whether your listing has a traffic problem or a conversion problem, then rewrite and redesign it using keyword research and what works in your category."],
   included=["Keyword research for your product and competitors", "Title, bullet points, description and backend search terms", "A+ / Enhanced Brand Content design", "Image and infographic recommendations", "Competitor comparison", "Before-and-after tracking"],
   who=["Listings with traffic but low sales", "New products before launch", "Brands with brand registry"],
   faqs=[("Do I need brand registry for A+ content?", "Yes, A+ content needs brand registry. We can help with that too."),

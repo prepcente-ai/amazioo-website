@@ -204,4 +204,24 @@ X = {
             ("Do you copy competitors' listings?", "No. We study competitors to find gaps and keywords, but write original content. Amazon also advises writing original descriptions rather than copying manufacturer text."),
         ],
     },
+    "amazon-private-label": {
+        "need": [
+            "Your budget for the first stock order, samples, branding and ads",
+            "The marketplace you want to sell on (Amazon.com, Amazon.co.uk and so on) and your seller account status",
+            "Any product ideas, categories or suppliers you already have in mind",
+            "Your brand name idea and whether a trademark has been filed",
+            "How involved you want to be day to day: fully managed or working alongside our team",
+        ],
+        "more": [
+            ("Your brand, your trademark, your account", "Everything we build is in your name: the Amazon account, the brand, the trademark and the supplier relationships. If you ever stop working with us, the business stays with you."),
+            ("Trademark and Brand Registry come early", "Amazon Brand Registry needs a registered trademark or a pending application from an approved office, and the brand name must be permanently on the product or packaging. Planning this before the first production run avoids reprinting packaging later."),
+            ("Barcodes: buy them from GS1", "Amazon checks product UPCs against the GS1 database, so barcodes bought from cheap resellers can be rejected. If your own-brand product has no barcode, Amazon lets sellers apply for a GTIN exemption instead. FBA units also need the right Amazon or manufacturer barcode label."),
+            ("Samples and quality checks before bulk orders", "We always get samples and agree clear specifications with the supplier before a bulk order. Poor quality leads to returns and bad reviews, which are much harder to fix after launch than before it."),
+        ],
+        "faqs": [
+            ("How long does it take to launch a private label product?", "It depends on product research, supplier samples, production and shipping times, so there is no fixed timeline. We give you a realistic plan for your product once the supplier quotes and lead times are known."),
+            ("Can you guarantee my product will sell?", "No. Nobody can honestly guarantee sales. We reduce the risk with demand and competition research, sample checks and a planned launch, and we tell you if the numbers do not make sense before you buy stock."),
+            ("Do I need a UK or US company to sell private label?", "Not always, but many sellers use a US LLC or UK LTD for banking, payments and taxes. We can help you choose and set up the right one for your marketplace."),
+        ],
+    },
 }

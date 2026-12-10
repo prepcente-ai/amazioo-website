@@ -11,7 +11,7 @@ Each slug becomes src/guides/<slug>.md. Services must be ids from src/services.j
 | 3 | amazon-brand-approval-ungating-guide | amazon ungating / brand approval | brand-approval, amazon-wholesale | done 2026-12-04 |
 | 4 | uk-vat-registration-amazon-sellers | uk vat registration for amazon sellers | uk-vat, uk-ltd, 3pl | done 2026-12-07 |
 | 5 | amazon-private-label-vs-wholesale | private label vs wholesale amazon | amazon-private-label, amazon-wholesale, amazon-online-arbitrage | done 2026-12-09 |
-| 6 | amazon-section-3-deactivation | amazon section 3 deactivation | section-3, account-reinstatement | todo |
+| 6 | amazon-section-3-deactivation | amazon section 3 deactivation | section-3, account-reinstatement | done 2026-12-11 |
 | 7 | uk-ltd-company-for-non-residents | uk ltd company for non residents | uk-ltd, company-id-verification, bank-account | todo |
 | 8 | amazon-fba-prep-center-uk | amazon fba prep center uk | 3pl | todo |
 | 9 | how-to-sell-on-walmart-marketplace | how to sell on walmart marketplace | walmart, us-llc | todo |

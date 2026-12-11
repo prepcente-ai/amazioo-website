@@ -224,4 +224,25 @@ X = {
             ("Do I need a UK or US company to sell private label?", "Not always, but many sellers use a US LLC or UK LTD for banking, payments and taxes. We can help you choose and set up the right one for your marketplace."),
         ],
     },
+    "brand-registration": {
+        "need": [
+            "Your trademark registration or application number, and the trademark office it was filed with",
+            "Who owns the trademark (person or company), so the application is made by the right owner",
+            "Your Seller Central or Vendor Central login access, or permission to be added as a user",
+            "A clear logo image and real photos of the product or packaging showing the brand name",
+            "The product categories you sell in and the marketplaces where you want protection",
+        ],
+        "more": [
+            ("The trademark comes first", "Amazon asks for an active registered trademark or a pending application from an approved government trademark office, as a word mark or a design mark with words, letters or numbers. The brand name you enrol must match the trademark exactly. If you have no trademark yet, we can help with trademark registration first."),
+            ("The brand must be on the product", "Amazon says the brand name must be permanently affixed to the product or its packaging. Stickers, labels and tags do not count, and mockups or edited images are not accepted. Check this before your production run so you do not have to reprint packaging."),
+            ("Only the trademark owner can enrol", "Amazon requires the trademark owner to submit the application. If an agency like ours helps you, the owner enrols the brand and then adds us as a user. The brand and the account always stay in your name."),
+            ("The verification step", "After you apply, Amazon contacts the trademark correspondent listed with the trademark office (often the attorney who filed it) to confirm the application. Amazon's guidance says this must be confirmed within 7 days or the application is declined and has to be sent again, so tell your attorney to expect it."),
+        ],
+        "faqs": [
+            ("Does Amazon Brand Registry cost money?", "Amazon says there is no cost to enrol. You may still pay for the trademark itself, and some tools such as Sponsored Brands ads have their own costs."),
+            ("How long does Brand Registry approval take?", "There is no fixed time. Amazon says approval can take several weeks or longer if you already have a trademark, and longer if your trademark is still pending. A complete, accurate application avoids extra delays."),
+            ("Can I enrol with a pending trademark?", "In many cases, yes. Amazon accepts pending applications from approved trademark offices, and its IP Accelerator program lets brands enrol once an application is filed through one of its listed law firms."),
+            ("Do I need a seller account to enrol?", "No. Amazon allows brands to enrol even if they do not sell on Amazon, but features such as A+ Content and Brand Stores need a selling account."),
+        ],
+    },
 }

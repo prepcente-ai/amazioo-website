@@ -158,8 +158,8 @@ D = {
   faqs=[("Which countries can you file in?", "We can advise on the US, UK and other markets depending on where you sell."),
         ("Can I apply for brand registry before the trademark is registered?", "In many cases, Amazon accepts a pending application. We'll check your case.")]),
 "brand-registration": dict(
-  intro=["Amazon Brand Registry protects your listings from hijackers and unlocks brand-only tools like A+ content, Stores and Sponsored Brands.",
-         "We prepare and submit your brand registry application and set up the tools once you're approved."],
+  intro=["Amazon Brand Registry is Amazon's free program for brand owners. It gives you more control over your brand's listings, tools to report counterfeits and hijackers, and brand-only features like A+ Content, Brand Stores and Sponsored Brands.",
+         "We check your eligibility, prepare and submit your Amazon Brand Registry application in your name, help with the verification step and set up the tools once you're approved."],
   included=["Eligibility check", "Brand Registry application", "Brand verification support", "A+ content and Brand Store setup", "Listing protection guidance", "Reporting hijackers and violations"],
   who=["Private Label brands", "Sellers facing hijackers", "Brands wanting A+ content and Stores"],
   faqs=[("Do I need a trademark first?", "Yes, a registered or pending trademark is usually required."),

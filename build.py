@@ -81,13 +81,14 @@ options = '<option value="">Choose a service</option>' + "".join(
     for c in data["categories"]) + '<option value="other">Something else</option>'
 footer_services = "".join(f'<li><a href="services.html#cat-{e(c["id"])}">{e(c["title"])}</a></li>' for c in data["categories"])
 # Blog link: set "blog_url" in src/config.json (e.g. https://blog.amazioo.com/) once the subdomain is live; until then the on-site blog is used.
-BLOG_URL = json.loads((SRC / "config.json").read_text()).get("blog_url", "").strip() or "guides/index.html"
+BLOG_BASE = (json.loads((SRC / "config.json").read_text()).get("blog_url", "").strip() or "https://blog.amazioo.com").rstrip("/")
+BLOG_URL = BLOG_BASE + "/"
 _fb = []
 for _gf in (SRC / "guides").glob("*.md"):
     _m = json.loads(re.sub(r"^<!--|-->$", "", _gf.read_text().split("\n", 1)[0].strip()))
     if not _m.get("draft"): _fb.append((_m["date"], _gf.stem, _m["title"]))
 _fb.sort(reverse=True)
-footer_blog = "".join(f'<li><a href="guides/{e(sl)}.html">{e(t.split(":")[0].split("?")[0])}</a></li>' for d, sl, t in _fb[:5]) + f'<li><a href="{e(BLOG_URL)}" class="footer__all">All blog posts →</a></li>'
+footer_blog = "".join(f'<li><a href="{BLOG_BASE}/{e(sl)}.html">{e(t.split(":")[0].split("?")[0])}</a></li>' for d, sl, t in _fb[:5]) + f'<li><a href="{e(BLOG_URL)}" class="footer__all">All blog posts →</a></li>'
 
 VER = hashlib.md5((ROOT / "css/style.css").read_bytes() + (ROOT / "js/main.js").read_bytes() + (ROOT / "js/assistant.js").read_bytes()).hexdigest()[:8]
 faqs = json.loads((SRC / "faqs.json").read_text())
@@ -168,6 +169,7 @@ svc_by_id = {s["id"]: (s, c) for s, c in all_services}
 for g in GUIDES:
     bad = [x for x in g.get("services", []) if x not in svc_by_id]
     if bad: raise SystemExit(f"guide {g['slug']}: unknown service ids {bad}")
+exec((SRC / "blog_build.py").read_text())
 
 def guide_links(items, prefix):
     return "".join(f'<a class="guide-card reveal" href="{prefix}{e(g["slug"])}.html"><span class="guide-card__meta">{e(g["date"])} · {g["minutes"]} min read</span><h3>{e(g["title"])}</h3><p>{e(g["description"])}</p><span class="guide-card__go">Read guide →</span></a>' for g in items)
@@ -196,7 +198,7 @@ def related_guides(sid):
     rel = [g for g in GUIDES if sid in g.get("services", [])]
     gs = (rel + [g for g in GUIDES if g not in rel])[:6]
     if not gs: return ""
-    return f'''<section class="section guides-rel"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">From our blog</span><h2>Learn more before you start</h2></div><div class="guide-grid">{guide_links(gs, "guides/")}</div><div class="blog-cta reveal"><a href="{e(BLOG_URL)}" class="btn btn--dark blog-cta__btn">Read more on the Amazioo blog →</a></div></div></section>'''
+    return f'''<section class="section guides-rel"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">From our blog</span><h2>Learn more before you start</h2></div><div class="bgrid">{blog_cards(gs)}</div><div class="blog-cta reveal"><a href="{e(BLOG_URL)}" class="btn btn--dark blog-cta__btn">Read more on the Amazioo blog →</a></div></div></section>'''
 num_of = {s["id"]: i + 1 for i, (s, c) in enumerate(all_services)}
 missing = []
 for s, c in all_services:
@@ -314,69 +316,8 @@ for s, c in all_services:
 print("service pages:", len(all_services) - len(missing), "missing details:", missing)
 
 
-# ---------- Guide pages ----------
-(ROOT / "guides").mkdir(exist_ok=True)
-for old in (ROOT / "guides").glob("*.html"):
-    old.unlink()
-def render(title, desc, canon, body, cls):
-    out = head.replace("{{TITLE}}", e(title)).replace("{{DESCRIPTION}}", e(desc)).replace("{{BODY_CLASS}}", cls).replace("{{CANONICAL}}", canon)
-    out += header + body + footer
-    for k, v in {"FOOTER_SERVICES": footer_services, "FOOTER_BLOG": footer_blog, "VER": VER, "KB_JSON": kb_json, "LOG_URL": CONFIG.get("log_url", ""), "GA_ID": CONFIG.get("ga_id", "")}.items():
-        out = out.replace("{{" + k + "}}", v)
-    return to_sub(out).replace("{{ROOT}}", "../")
-for g in GUIDES:
-    canon = f'{BASE}/guides/{g["slug"]}.html'
-    URLS.append((canon, "0.6"))
-    svc_cards = "".join(card(svc_by_id[x][0], svc_by_id[x][1], num_of[x]) for x in g.get("services", []))
-    more = [x for x in GUIDES if x is not g][:3]
-    faqs_g = g.get("faqs", [])
-    faq_html = (f'<section class="section faq"><div class="wrap wrap--narrow"><div class="sec-head reveal"><span class="eyebrow">FAQ</span><h2>Common questions</h2></div><div class="faq__list">'
-                + "".join(f'<details class="reveal"><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faqs_g) + '</div></div></section>') if faqs_g else ""
-    schema = [{"@context": "https://schema.org", "@type": "Article", "headline": g["title"], "description": g["description"], "datePublished": g["date"], "dateModified": g.get("updated", g["date"]),
-               "author": {"@type": "Organization", "name": "Amazioo Limited", "url": BASE + "/"}, "publisher": {"@type": "Organization", "name": "Amazioo Limited", "logo": {"@type": "ImageObject", "url": BASE + "/assets/favicon-512.png"}},
-               "mainEntityOfPage": canon, "inLanguage": "en"},
-              {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-                  {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"},
-                  {"@type": "ListItem", "position": 2, "name": "Guides", "item": BASE + "/guides/"},
-                  {"@type": "ListItem", "position": 3, "name": g["title"], "item": canon}]}]
-    if faqs_g:
-        schema.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs_g]})
-    body = f'''
-<section class="phero phero--guide">
-  <canvas class="net" aria-hidden="true"></canvas>
-  <div class="phero__inner">
-    <nav class="crumbs reveal" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="guides/">Guides</a></nav>
-    <h1 class="reveal">{e(g["title"])}</h1>
-    <p class="reveal">{e(g["description"])}</p>
-    <p class="guide-meta reveal">Amazioo team · {e(g["date"])} · {g["minutes"]} min read</p>
-  </div>
-</section>
-<section class="section guide-body">
-  <article class="wrap wrap--narrow prose">{g["html"]}</article>
-</section>
-{faq_html}
-{f'<section class="section services sd-related"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">How we can help</span><h2>Let us handle it for you</h2></div><div class="svc-grid">{svc_cards}</div></div></section>' if svc_cards else ""}
-{f'<section class="section guides-rel"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">More guides</span><h2>Keep reading</h2></div><div class="guide-grid">{guide_links(more, "guides/")}</div></div></section>' if more else ""}
-<section class="section cta-band">
-  <div class="wrap cta-band__inner reveal">
-    <div><span class="eyebrow eyebrow--dark">Need a hand?</span><h2>Talk to Amazioo for free.</h2><p>Tell us where you are stuck. We'll reply with honest advice and a clear price.</p></div>
-    <a href="contact.html" class="btn btn--light">Get a free quote</a>
-  </div>
-</section>
-{"".join(f'<script type="application/ld+json">{json.dumps(x)}</script>' for x in schema)}
-'''
-    (ROOT / "guides" / f'{g["slug"]}.html').write_text(render(g["title"] + " | Amazioo", g["description"], canon, body, "page-guide"))
-if GUIDES:
-    URLS.append((BASE + "/guides/", "0.5"))
-    body = f'''
-<section class="phero"><canvas class="net" aria-hidden="true"></canvas><div class="phero__inner">
-  <nav class="crumbs reveal" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Guides</span></nav>
-  <h1 class="reveal">Ecommerce guides</h1>
-  <p class="reveal">Practical answers for Amazon, marketplace, company and tax questions, from the Amazioo team.</p>
-</div></section>
-<section class="section guides-rel"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">All guides</span><h2>Answers to the questions sellers ask us most</h2><p>Each guide explains one problem step by step: what it means, what to do, and the mistakes to avoid. Written by the Amazioo team for sellers in the USA, the UK and Pakistan.</p></div><div class="guide-grid">{guide_links(GUIDES, "guides/")}</div></div></section>
-'''
-    (ROOT / "guides" / "index.html").write_text(render("Ecommerce Guides for Amazon & Online Sellers | Amazioo", "Practical guides on Amazon accounts, marketplaces, US LLC and UK LTD, tax and 3PL from the Amazioo team.", BASE + "/guides/", body, "page-guide"))
+# ---------- Blog (blog.amazioo.com) ----------
+build_blog_pages()
 print("guides:", len(GUIDES))
 
 # ---------- sitemap + robots ----------
@@ -397,8 +338,32 @@ for c in data["categories"]:
 if GUIDES:
     llms.append("## Guides")
     for g in GUIDES:
-        llms.append(f"- [{g['title']}]({BASE}/guides/{g['slug']}.html): {g['description']}")
+        llms.append(f"- [{g['title']}]({BLOG_BASE}/{g['slug']}.html): {g['description']}")
     llms.append("")
 (ROOT / "llms.txt").write_text("\n".join(llms))
 (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /src/\n\nSitemap: {BASE}/sitemap.xml\n")
-print("sitemap urls:", len(URLS))
+bsm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'] + [f"  <url><loc>{u}</loc><lastmod>{today}</lastmod><priority>{pr}</priority></url>" for u, pr in BLOG_URLS] + ["</urlset>"]
+(BLOG_DIR / "sitemap.xml").write_text("\n".join(bsm) + "\n")
+(BLOG_DIR / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BLOG_URL}sitemap.xml\n")
+(BLOG_DIR / "googlea2139d74bd8ea1f8.html").write_text((ROOT / "googlea2139d74bd8ea1f8.html").read_text())
+(BLOG_DIR / ".htaccess").write_text("""RewriteEngine On
+# This folder is blog.amazioo.com. Requests for amazioo.com/blog/... go to the subdomain.
+RewriteCond %{HTTP_HOST} ^(www\\.)?amazioo\\.com$ [NC]
+RewriteRule ^(.*)$ https://blog.amazioo.com/$1 [L,R=301]
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\\. [NC]
+RewriteRule ^ https://blog.amazioo.com%{REQUEST_URI} [L,R=301]
+RewriteCond %{THE_REQUEST} \\s/index\\.html[\\s?] [NC]
+RewriteRule ^ / [L,R=301]
+ErrorDocument 404 /404.html
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+""")
+print("sitemap urls:", len(URLS), "blog urls:", len(BLOG_URLS))

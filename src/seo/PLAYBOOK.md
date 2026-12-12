@@ -5,7 +5,7 @@ Markets: USA, UK, Pakistan. Audience: ecommerce sellers (Amazon, Walmart, Shopif
 The owner writes in Roman Urdu; reports to him must be short and in Roman Urdu.
 
 ## Rules that never change
-- Guides live in `src/guides/<slug>.md` and publish to `/guides/<slug>.html`. The guides index is linked as "Blog" in the header (owner, 2026-12-12). Individual guides are linked from the service pages they list in `services`, from other guides, and from the sitemap.
+- Guides live in `src/guides/<slug>.md` and publish to the blog subdomain: `https://blog.amazioo.com/<slug>.html` (files in `/blog/`, which Hostinger serves as blog.amazioo.com). Old `/guides/...` URLs 301 to the blog. The blog is built by `src/blog_build.py` (home, topic pages under /topics/, posts, its own sitemap.xml and robots.txt). Each post gets a topic from its first service (or an optional `"topic"` key: amazon-account, selling-on-amazon, company-formation, tax, trademark, marketplaces) and an optional `"glyph"` (2-4 letters shown on the cover). Every service page shows up to 6 blog posts and a button to the blog; the header, mobile menu and footer link to the blog. Links inside a guide to `services/...`, `contact.html` or `guides/<slug>.html` are rewritten automatically.
 - Never touch the header/footer navigation, the design, prices, contact details, or the Google verification file `googlea2139d74bd8ea1f8.html`.
 - Never invent facts, statistics, client results, reviews or quotes. No fake testimonials. If unsure about a rule, fee or law, look it up (official sources first: Amazon Seller Central help, IRS, GOV.UK, Companies House, HMRC) or leave it out.
 - Never promise outcomes ("guaranteed reinstatement", "rank #1").

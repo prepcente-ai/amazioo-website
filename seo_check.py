@@ -41,6 +41,17 @@ class Page(html.parser.HTMLParser):
 
 pages = [p for p in ROOT.rglob("*.html") if not (set(p.relative_to(ROOT).parts) & SKIP_DIRS) and not p.name.startswith("google")]
 sitemap = set(re.findall(r"<loc>(.*?)</loc>", (ROOT / "sitemap.xml").read_text()))
+BLOG = "https://blog.amazioo.com"
+if (ROOT / "blog" / "sitemap.xml").exists():
+    sitemap |= set(re.findall(r"<loc>(.*?)</loc>", (ROOT / "blog" / "sitemap.xml").read_text()))
+def local_path(u):
+    """Map an absolute amazioo.com or blog URL to a file in the repo (None for other sites)."""
+    for base, folder in ((BLOG, "blog/"), (BASE, "")):
+        if u.startswith(base + "/") or u == base:
+            path = urllib.parse.urlsplit(u).path.lstrip("/")
+            path = folder + (path or "index.html")
+            return path + "index.html" if path.endswith("/") else path
+    return None
 errors, warns, titles, descs = [], [], {}, {}
 
 for p in sorted(pages):
@@ -59,6 +70,10 @@ for p in sorted(pages):
         titles.setdefault(t, []).append(rel); descs.setdefault(d, []).append(rel)
     if pg.imgs_no_alt: warns.append(f"{rel}: {pg.imgs_no_alt} image(s) without alt")
     for href in pg.links:
+        lp = local_path(href) if href.startswith("http") else None
+        if lp:
+            if not (ROOT / lp).exists(): errors.append(f"{rel}: broken link -> {href}")
+            continue
         if re.match(r"^(https?:|mailto:|tel:|#|javascript:)", href): continue
         path = urllib.parse.urlsplit(href).path
         if not path: continue
@@ -71,8 +86,7 @@ for t, ps in titles.items():
 for d, ps in descs.items():
     if len(ps) > 1 and d: warns.append(f"duplicate description on {', '.join(ps)}")
 for u in sitemap:
-    path = u.replace(BASE, "").lstrip("/") or "index.html"
-    if path.endswith("/"): path += "index.html"
+    path = local_path(u) or ""
     if not (ROOT / path).exists(): errors.append(f"sitemap URL has no file: {u}")
 
 print(f"Checked {len(pages)} pages, {len(sitemap)} sitemap URLs")

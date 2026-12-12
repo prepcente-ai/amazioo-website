@@ -5,7 +5,7 @@ Markets: USA, UK, Pakistan. Audience: ecommerce sellers (Amazon, Walmart, Shopif
 The owner writes in Roman Urdu; reports to him must be short and in Roman Urdu.
 
 ## Rules that never change
-- Guides live in `src/guides/<slug>.md` and publish to `/guides/<slug>.html`. They are NOT linked from the header or footer (owner's decision). They are linked only from the service pages they list in `services`, from other guides, and from the sitemap.
+- Guides live in `src/guides/<slug>.md` and publish to `/guides/<slug>.html`. The guides index is linked as "Blog" in the header (owner, 2026-12-12). Individual guides are linked from the service pages they list in `services`, from other guides, and from the sitemap.
 - Never touch the header/footer navigation, the design, prices, contact details, or the Google verification file `googlea2139d74bd8ea1f8.html`.
 - Never invent facts, statistics, client results, reviews or quotes. No fake testimonials. If unsure about a rule, fee or law, look it up (official sources first: Amazon Seller Central help, IRS, GOV.UK, Companies House, HMRC) or leave it out.
 - Never promise outcomes ("guaranteed reinstatement", "rank #1").

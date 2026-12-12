@@ -117,3 +117,54 @@ def steps_svg(title, steps, color):
     parts.append(f'<text x="{w - 40}" y="{h - 18}" text-anchor="end" font-family="Plus Jakarta Sans,Inter,Arial,sans-serif" font-weight="800" font-size="16" fill="#fff" fill-opacity=".6">amazioo<tspan fill="#5BB8E8">.</tspan> blog</text>')
     parts.append("</svg>")
     return "\n".join(parts)
+
+def make_service_card(root, out_rel, title, label, glyph, color, points):
+    """1200x720 WebP visual for a service page: title, up to 4 included points, outlined glyph."""
+    key = hashlib.sha1(json.dumps(["card", title, label, glyph, color, points, 2]).encode()).hexdigest()
+    out = root / out_rel
+    if _cache.get(out_rel) == key and out.exists(): return out_rel
+    CW, CH = 1200, 720
+    col = _hex(color)
+    glow = Image.new("RGB", (CW, CH), NIGHT)
+    gd = ImageDraw.Draw(glow)
+    gd.ellipse((CW - 560, -320, CW + 260, 440), fill=tuple(int(c * .55) for c in col))
+    gd.ellipse((-300, CH - 180, 420, CH + 380), fill=tuple(int(c * .25) for c in col))
+    img = glow.filter(ImageFilter.GaussianBlur(150)).convert("RGBA")
+    layer = Image.new("RGBA", (CW, CH), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    for x in range(0, CW, 40): d.line([(x, 0), (x, CH)], fill=(255, 255, 255, 12))
+    for y in range(0, CH, 40): d.line([(0, y), (CW, y)], fill=(255, 255, 255, 12))
+    gsize = 250 if len(glyph) <= 3 else 200
+    gf = ImageFont.truetype(F_BOLD, gsize)
+    gw = d.textlength(glyph, font=gf)
+    d.text((CW - gw - 50, CH - gsize - 40), glyph, font=gf, fill=(0, 0, 0, 0), stroke_width=3, stroke_fill=col + (150,))
+    mf = ImageFont.truetype(F_MONO, 22)
+    lab = label.upper()
+    lw = d.textlength(lab, font=mf)
+    d.rounded_rectangle((64, 60, 64 + lw + 40, 106), radius=23, fill=(255, 255, 255, 14), outline=col + (200,), width=2)
+    d.text((84, 71), lab, font=mf, fill=(255, 255, 255, 235))
+    tf = ImageFont.truetype(F_BOLD, 60)
+    tl = _wrap(d, title, tf, CW - 128)[:2]
+    y = 140
+    for ln in tl:
+        d.text((64, y), ln, font=tf, fill=(255, 255, 255, 255)); y += 68
+    pf = ImageFont.truetype(F_MED, 30)
+    y += 34
+    for pt in points[:4]:
+        lines = _wrap(d, pt, pf, CW - 64 - 70 - 260)[:2]
+        d.ellipse((64, y + 2, 64 + 36, y + 38), outline=col + (255,), width=3)
+        d.line([(74, y + 21), (80, y + 28), (92, y + 13)], fill=col + (255,), width=4)
+        for ln in lines:
+            d.text((120, y), ln, font=pf, fill=(255, 255, 255, 225)); y += 38
+        y += 22
+    logo = _get_logo(root).resize((44, 44), Image.LANCZOS)
+    bf = ImageFont.truetype(F_BOLD, 32)
+    d.text((118, CH - 60 - 40), "amazioo", font=bf, fill=(255, 255, 255, 255))
+    dx = 118 + d.textlength("amazioo", font=bf)
+    d.text((dx, CH - 60 - 40), ".", font=bf, fill=SKY + (255,))
+    img = Image.alpha_composite(img, layer)
+    img.alpha_composite(logo, (64, CH - 60 - 44))
+    out.parent.mkdir(parents=True, exist_ok=True)
+    img.convert("RGB").save(out, "WEBP", quality=80, method=4)
+    _cache[out_rel] = key
+    return out_rel

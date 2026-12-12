@@ -74,3 +74,6 @@ Lead tracking events in GA4 (only for visitors who Accept cookies): generate_lea
 - Share images (Open Graph 1200x630) are made automatically by `src/og.py` for the home, about, services and contact pages, every service page (`assets/og/`) and every blog post, topic page and the blog home (`blog/og/`). Nothing to do by hand.
 - Step diagrams: if a guide's H2 headings are numbered steps ("1. ..." or "Step 1: ..."), and there are 3 or more, the build draws a "steps at a glance" diagram (`blog/img/<slug>-steps.svg`) and puts it before the first H2. Use numbered step headings for how-to guides so they get a diagram.
 - Never use stock photos of people, fake screenshots or images of other companies. Real team or office photos only come from the owner.
+- Every service page has a visual (`assets/svc/<id>.webp`, made from its "included" list) under the overview. The main money services also have a "process at a glance" diagram from `src/service_process.py`; keep those steps short and factual.
+- Team: `src/team.json` drives the team section on the About page. Add only real people the owner names, with a real photo in `assets/team/`. Never invent team members.
+- The home page "Behind the scenes" gallery still uses stock photos; replace them with the owner's real photos when he sends them.

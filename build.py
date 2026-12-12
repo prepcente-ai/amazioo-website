@@ -19,6 +19,7 @@ import hashlib, html, json, pathlib, re
 import sys as _sys; _sys.path.insert(0, str(__import__('pathlib').Path(__file__).parent / 'src'))
 from service_seo import SEO as SERVICE_SEO
 import og as OG
+from service_process import PROCESS
 OG_DEFAULT = 'content="https://amazioo.com/assets/og-logo.jpg"'
 SVC_GLYPH = {'uk-ltd': 'LTD', 'bank-account': 'BANK', 'physical-bank-account': 'BANK', 'paypal': 'PAY', 'company-id-verification': 'ID', 'irs-tax-filing': 'IRS', 'sales-tax': 'TAX', 'uk-vat': 'VAT', 'us-address': 'USA', 'ebay': 'EBAY', 'etsy': 'ETSY', 'shopify': 'SHOP', 'tiktok-shop': 'TTS', 'woocommerce': 'WOO', 'amazon-ppc': 'PPC', 'listing-optimization': 'A+', 'brand-registration': 'BR', 'section-3': 'S3', 'facebook-ads': 'META', 'tiktok-marketing': 'TIK', 'shopify-ads': 'ADS', 'n8n-automation': 'n8n', 'ai-chatbots': 'BOT', 'app-development': 'APP', 'software-development': 'DEV', 'website-development': 'WEB'}
 CAT_ART = {'amazon': ('AMZ', '#5BB8E8'), 'account-services': ('POA', '#7B86F0'), 'marketplaces': ('WMT', '#E0A458'), 'trademark': ('TM', '#9A8CFF'), 'marketing': ('ADS', '#E06AA0'), 'design': ('UX', '#E06AA0'), 'company': ('LLC', '#4C8FE0'), 'taxation': ('TAX', '#38B2A6'), 'logistics': ('3PL', '#5BB8E8'), 'tech': ('AI', '#9A8CFF'), 'consultation': ('1:1', '#5BB8E8')}
@@ -83,6 +84,20 @@ cat_nav = "".join(f'<a href="#cat-{e(c["id"])}">{e(c["title"])}</a>' for c in da
 options = '<option value="">Choose a service</option>' + "".join(
     f'<optgroup label="{e(c["title"])}">' + "".join(f'<option value="{e(s["id"])}">{e(s["title"])}</option>' for s in c["services"]) + "</optgroup>"
     for c in data["categories"]) + '<option value="other">Something else</option>'
+TEAM = json.loads((SRC / "team.json").read_text())["members"]
+def team_html():
+    ms = [m for m in TEAM if m.get("photo") and (ROOT / m["photo"]).exists()]
+    cards = "".join(f'''<figure class="tmember reveal"><img src="{e(m["photo"])}" alt="{e(m["name"] + ", " + m["role"] + " at Amazioo")}" width="600" height="600" loading="lazy" decoding="async"><figcaption><b>{e(m["name"])}</b><span>{e(m["role"])}</span>{f'<a href="{e(m["linkedin"])}" target="_blank" rel="noopener">LinkedIn</a>' if m.get("linkedin") else ""}</figcaption></figure>''' for m in ms)
+    depts = [("Amazon team", "Account management, PPC, listings, reinstatement"), ("Marketplaces", "Walmart, eBay, Etsy, Shopify, TikTok Shop"), ("Company and tax", "US LLC, UK LTD, banking, VAT, IRS filings"),
+             ("Trademark and brand", "Trademarks, Brand Registry, design"), ("AI and tech", "AI agents, n8n, apps and websites"), ("Logistics", "3PL in the UK, USA, UAE and Germany")]
+    dcards = "".join(f'<div class="tdept reveal"><b>{e(a)}</b><small>{e(b)}</small></div>' for a, b in depts)
+    offices = [("US", "Overland Park, USA"), ("UK", "Redditch, United Kingdom"), ("PK", "Gujranwala, Pakistan")]
+    ocards = "".join(f'<div class="toffice reveal"><span class="flag">{c}</span>{e(t)}</div>' for c, t in offices)
+    return f'''<section class="section team" id="team"><div class="wrap">
+<div class="sec-head reveal"><span class="eyebrow">Our team</span><h2>The people who handle your work</h2><p>Specialist teams across three offices, each focused on one part of your business, with Umar Farooq overseeing every account.</p></div>
+<div class="team__grid">{cards}<div class="team__depts">{dcards}</div></div>
+<div class="team__offices">{ocards}</div>
+</div></section>'''
 footer_services = "".join(f'<li><a href="services.html#cat-{e(c["id"])}">{e(c["title"])}</a></li>' for c in data["categories"])
 # Blog link: set "blog_url" in src/config.json (e.g. https://blog.amazioo.com/) once the subdomain is live; until then the on-site blog is used.
 BLOG_BASE = (json.loads((SRC / "config.json").read_text()).get("blog_url", "").strip() or "https://blog.amazioo.com").rstrip("/")
@@ -146,7 +161,7 @@ for page in sorted((SRC / "pages").glob("*.html")):
     out += header.replace(f'data-page="{page.stem}"', f'data-page="{page.stem}" aria-current="page"') + body + footer
     for k, v in {"SERVICES_HOME": home_cards, "SERVICES_ALL": services_all, "CATEGORY_NAV": cat_nav,
                  "SERVICE_OPTIONS": options, "FOOTER_SERVICES": footer_services, "FOOTER_BLOG_COL": "", "SERVICE_COUNT": str(len(all_services)), "VER": VER, "FAQ_ITEMS": faq_items, "FAQ_SCHEMA": faq_schema, "LOGOS": logos,
-                 "ORBIT_INNER": orbit_inner, "ORBIT_OUTER": orbit_outer, "GALLERY": gallery, "KB_JSON": kb_json, "LOG_URL": CONFIG.get("log_url", ""), "GA_ID": CONFIG.get("ga_id", "")}.items():
+                 "ORBIT_INNER": orbit_inner, "TEAM": team_html(), "ORBIT_OUTER": orbit_outer, "GALLERY": gallery, "KB_JSON": kb_json, "LOG_URL": CONFIG.get("log_url", ""), "GA_ID": CONFIG.get("ga_id", "")}.items():
         out = out.replace("{{" + k + "}}", v)
     out = out.replace("{{ROOT}}", "")
     if page.stem in ("index", "about", "services", "contact"):
@@ -194,6 +209,15 @@ CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19
 (ROOT / "services").mkdir(exist_ok=True)
 def to_sub(html_text):
     return _re.sub(r'(href|src)="(?!https?:|mailto:|tel:|#|/|data:)', r'\1="../', html_text)
+def process_html(s):
+    if s["id"] not in PROCESS: return ""
+    head_t, steps = PROCESS[s["id"]]
+    _c = CAT_ART.get(svc_by_id[s["id"]][1]["id"], ("", "#5BB8E8"))[1]
+    (ROOT / "assets" / "svc").mkdir(parents=True, exist_ok=True)
+    (ROOT / "assets" / "svc" / f'{s["id"]}-process.svg').write_text(OG.steps_svg(head_t, steps, _c).replace("THE STEPS AT A GLANCE", "THE PROCESS AT A GLANCE").replace("</tspan> blog</text>", "</tspan></text>"))
+    alt = head_t + ": " + "; ".join(f"{i+1}. {x}" for i, x in enumerate(steps))
+    return f'''<section class="section sd-process"><div class="wrap wrap--narrow"><div class="sec-head reveal"><span class="eyebrow">The process</span><h2>{e(head_t)}</h2></div>
+<figure class="bfig reveal"><img src="assets/svc/{e(s["id"])}-process.svg" alt="{e(alt)}" width="760" height="{92 + 78 * len(steps) + 40}" loading="lazy" decoding="async"></figure></div></section>'''
 def need_html(d):
     if not d.get("need"): return ""
     items = "".join(f'<li class="reveal {["from-left","from-bottom","from-right"][i % 3]}"><span>{CHECK}</span>{e(it)}</li>' for i, it in enumerate(d["need"]))
@@ -239,6 +263,7 @@ for s, c in all_services:
       <span class="eyebrow reveal from-left">Overview</span>
       <h2 class="reveal from-left">What is {e(s["title"])}?</h2>
       {"".join(f'<p class="reveal from-left">{e(pp)}</p>' for pp in d["intro"])}
+      <figure class="sd-visual reveal from-left"><img src="assets/svc/{e(s["id"])}.webp" alt="{e(s["title"] + " by Amazioo: " + "; ".join(d["included"][:4]))}" width="1200" height="720" loading="lazy" decoding="async"></figure>
     </div>
     <aside class="sd-card reveal from-right">
       <span class="svc__icon">{icon(c["icon"])}</span>
@@ -262,6 +287,7 @@ for s, c in all_services:
   </div>
 </section>
 
+{process_html(s)}
 {need_html(d)}
 {more_html(d, s)}
 <section class="section stack-sec">
@@ -316,6 +342,7 @@ for s, c in all_services:
     canon = f'{BASE}/services/{s["id"]}.html'
     URLS.append((canon, "0.7"))
     _g, _col = CAT_ART.get(c["id"], ("AMZ", "#5BB8E8"))
+    OG.make_service_card(ROOT, f'assets/svc/{s["id"]}.webp', s["title"], c["title"], SVC_GLYPH.get(s["id"], _g), _col, d["included"])
     _rel = OG.make_og(ROOT, f'assets/og/svc-{s["id"]}.jpg', s["title"], c["title"], SVC_GLYPH.get(s["id"], _g), _col)
     out = head.replace("{{TITLE}}", e(title)).replace("{{DESCRIPTION}}", e(desc)).replace("{{BODY_CLASS}}", "page-service").replace("{{CANONICAL}}", canon).replace(OG_DEFAULT, f'content="{BASE}/{_rel}"')
     out += header.replace('data-page="services"', 'data-page="services" aria-current="page"') + body + footer

@@ -1,0 +1,6 @@
+{
+  "_note": "Real people only. Add a member with name, role and a real photo saved in assets/team/ (square, 600x600 or bigger). Members without a photo are not shown.",
+  "members": [
+    {"name": "Umar Farooq", "role": "Founder & CEO", "team": "Leadership", "photo": "assets/umar-farooq-2-sq.jpg", "linkedin": "https://www.linkedin.com/in/umar-farooq-685153454/"}
+  ]
+}

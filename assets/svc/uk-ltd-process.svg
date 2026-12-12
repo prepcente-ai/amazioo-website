@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 522" width="760" height="522" role="img" aria-labelledby="t">
+<title id="t">How we register your UK LTD</title>
+<rect width="760" height="522" rx="28" fill="#07070f"/>
+<defs><radialGradient id="g" cx="90%" cy="0%" r="70%"><stop offset="0" stop-color="#4C8FE0" stop-opacity=".45"/><stop offset="1" stop-color="#4C8FE0" stop-opacity="0"/></radialGradient><pattern id="p" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#fff" stroke-opacity=".05"/></pattern></defs>
+<rect width="760" height="522" rx="28" fill="url(#p)"/><rect width="760" height="522" rx="28" fill="url(#g)"/>
+<text x="40" y="52" font-family="JetBrains Mono,DejaVu Sans Mono,monospace" font-size="14" letter-spacing="2" fill="#4C8FE0">THE PROCESS AT A GLANCE</text>
+<line x1="64" y1="114" x2="64" y2="426" stroke="#4C8FE0" stroke-opacity=".5" stroke-width="2" stroke-dasharray="4 6"/>
+<rect x="96" y="84" width="624" height="60" rx="16" fill="#ffffff" fill-opacity=".06" stroke="#ffffff" stroke-opacity=".12"/>
+<circle cx="64" cy="114" r="20" fill="#07070f" stroke="#4C8FE0" stroke-width="2"/>
+<text x="64" y="120" text-anchor="middle" font-family="Plus Jakarta Sans,Inter,Arial,sans-serif" font-weight="800" font-size="16" fill="#fff">1</text>
+<text x="120" y="120" font-family="Plus Jakarta Sans,Inter,Arial,sans-serif" font-weight="700" font-size="19" fill="#fff">Choose the company name and business activity (SIC)</text>
+<rect x="96" y="162" width="624" height="60" rx="16" fill="#ffffff" fill-opacity=".06" stroke="#ffffff" stroke-opacity=".12"/>
+<circle cx="64" cy="192" r="20" fill="#07070f" stroke="#4C8FE0" stroke-width="2"/>
+<text x="64" y="198" text-anchor="middle" font-family="Plus Jakarta Sans,Inter,Arial,sans-serif" font-weight="800" font-size="16" fill="#fff">2</text>
+<text x="120" y="198" font-family="Plus Jakarta Sans,Inter,Arial,sans-serif" font-weight="700" font-size="19" fill="#fff">Identity verification for directors and owners</text>
+<rect x="96" y="240" width="624" height="60" rx="16" fill="#ffffff" fill-opacity=".06" stroke="#ffffff" stroke-opacity=".12"/>
+<circle cx="64" cy="270" r="20" fill="#07070f" stroke="#4C8FE0" stroke-width="2"/>
+<text x="64" y="276" text-anchor="middle" font-family="Plus Jakarta Sans,Inter,Arial,sans-serif" font-weight="800" font-size="16" fill="#fff">3</text>
+<text x="120" y="276" font-family="Plus Jakarta Sans,Inter,Arial,sans-serif" font-weight="700" font-size="19" fill="#fff">File the incorporation with Companies House</text>
+<rect x="96" y="318" width="624" height="60" rx="16" fill="#ffffff" fill-opacity=".06" stroke="#ffffff" stroke-opacity=".12"/>
+<circle cx="64" cy="348" r="20" fill="#07070f" stroke="#4C8FE0" stroke-width="2"/>
+<text x="64" y="354" text-anchor="middle" font-family="Plus Jakarta Sans,Inter,Arial,sans-serif" font-weight="800" font-size="16" fill="#fff">4</text>
+<text x="120" y="354" font-family="Plus Jakarta Sans,Inter,Arial,sans-serif" font-weight="700" font-size="19" fill="#fff">Certificate of incorporation and company details</text>
+<rect x="96" y="396" width="624" height="60" rx="16" fill="#ffffff" fill-opacity=".06" stroke="#ffffff" stroke-opacity=".12"/>
+<circle cx="64" cy="426" r="20" fill="#07070f" stroke="#4C8FE0" stroke-width="2"/>
+<text x="64" y="432" text-anchor="middle" font-family="Plus Jakarta Sans,Inter,Arial,sans-serif" font-weight="800" font-size="16" fill="#fff">5</text>
+<text x="120" y="432" font-family="Plus Jakarta Sans,Inter,Arial,sans-serif" font-weight="700" font-size="19" fill="#fff">Yearly: confirmation statement and accounts reminders</text>
+<text x="720" y="504" text-anchor="end" font-family="Plus Jakarta Sans,Inter,Arial,sans-serif" font-weight="800" font-size="16" fill="#fff" fill-opacity=".6">amazioo<tspan fill="#5BB8E8">.</tspan></text>
+</svg>

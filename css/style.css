@@ -887,3 +887,6 @@ body{overflow-x:clip;max-width:100%}
 .bcta-btns{display:flex;gap:12px;flex-wrap:wrap}
 @media (max-width:1000px){.bpost-layout{grid-template-columns:1fr}.bside{position:static}.btoc{display:none}.bfeat{grid-template-columns:1fr}.bcover--big{min-height:220px;aspect-ratio:16/9}}
 @media (max-width:600px){.babout{flex-direction:column}.bchips{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding:4px 4% 10px;scrollbar-width:none}.bchips-wrap .wrap{width:100%}}
+.bfig{margin:2em 0}
+.bfig img{width:100%;height:auto;border-radius:22px;box-shadow:var(--shadow)}
+.bfig figcaption{font-size:13.5px;color:var(--ink-3);text-align:center;margin-top:10px}

@@ -18,6 +18,10 @@ import hashlib, html, json, pathlib, re
 
 import sys as _sys; _sys.path.insert(0, str(__import__('pathlib').Path(__file__).parent / 'src'))
 from service_seo import SEO as SERVICE_SEO
+import og as OG
+OG_DEFAULT = 'content="https://amazioo.com/assets/og-logo.jpg"'
+SVC_GLYPH = {'uk-ltd': 'LTD', 'bank-account': 'BANK', 'physical-bank-account': 'BANK', 'paypal': 'PAY', 'company-id-verification': 'ID', 'irs-tax-filing': 'IRS', 'sales-tax': 'TAX', 'uk-vat': 'VAT', 'us-address': 'USA', 'ebay': 'EBAY', 'etsy': 'ETSY', 'shopify': 'SHOP', 'tiktok-shop': 'TTS', 'woocommerce': 'WOO', 'amazon-ppc': 'PPC', 'listing-optimization': 'A+', 'brand-registration': 'BR', 'section-3': 'S3', 'facebook-ads': 'META', 'tiktok-marketing': 'TIK', 'shopify-ads': 'ADS', 'n8n-automation': 'n8n', 'ai-chatbots': 'BOT', 'app-development': 'APP', 'software-development': 'DEV', 'website-development': 'WEB'}
+CAT_ART = {'amazon': ('AMZ', '#5BB8E8'), 'account-services': ('POA', '#7B86F0'), 'marketplaces': ('WMT', '#E0A458'), 'trademark': ('TM', '#9A8CFF'), 'marketing': ('ADS', '#E06AA0'), 'design': ('UX', '#E06AA0'), 'company': ('LLC', '#4C8FE0'), 'taxation': ('TAX', '#38B2A6'), 'logistics': ('3PL', '#5BB8E8'), 'tech': ('AI', '#9A8CFF'), 'consultation': ('1:1', '#5BB8E8')}
 ROOT = pathlib.Path(__file__).parent
 SRC = ROOT / "src"
 data = json.loads((SRC / "services.json").read_text())
@@ -145,6 +149,10 @@ for page in sorted((SRC / "pages").glob("*.html")):
                  "ORBIT_INNER": orbit_inner, "ORBIT_OUTER": orbit_outer, "GALLERY": gallery, "KB_JSON": kb_json, "LOG_URL": CONFIG.get("log_url", ""), "GA_ID": CONFIG.get("ga_id", "")}.items():
         out = out.replace("{{" + k + "}}", v)
     out = out.replace("{{ROOT}}", "")
+    if page.stem in ("index", "about", "services", "contact"):
+        _t = {"index": "Ecommerce services for Amazon and online sellers", "about": "About Amazioo: the team behind your growth", "services": "40 services for ecommerce sellers, each with its own quote", "contact": "Get a free quote from Amazioo"}[page.stem]
+        _rel = OG.make_og(ROOT, f"assets/og/{page.stem}.jpg", _t, "Amazioo Limited", "AMZ" if page.stem != "contact" else "HI", "#5BB8E8")
+        out = out.replace(OG_DEFAULT, f'content="{BASE}/{_rel}"')
     if page.stem == "404":
         import re as _r
         out = _r.sub(r'(href|src)="(?!https?:|mailto:|tel:|#|/|data:)', r'\1="/', out).replace('content="index, follow, max-image-preview:large"', 'content="noindex"')
@@ -307,7 +315,9 @@ for s, c in all_services:
         title, desc = SERVICE_SEO[s["id"]]
     canon = f'{BASE}/services/{s["id"]}.html'
     URLS.append((canon, "0.7"))
-    out = head.replace("{{TITLE}}", e(title)).replace("{{DESCRIPTION}}", e(desc)).replace("{{BODY_CLASS}}", "page-service").replace("{{CANONICAL}}", canon)
+    _g, _col = CAT_ART.get(c["id"], ("AMZ", "#5BB8E8"))
+    _rel = OG.make_og(ROOT, f'assets/og/svc-{s["id"]}.jpg', s["title"], c["title"], SVC_GLYPH.get(s["id"], _g), _col)
+    out = head.replace("{{TITLE}}", e(title)).replace("{{DESCRIPTION}}", e(desc)).replace("{{BODY_CLASS}}", "page-service").replace("{{CANONICAL}}", canon).replace(OG_DEFAULT, f'content="{BASE}/{_rel}"')
     out += header.replace('data-page="services"', 'data-page="services" aria-current="page"') + body + footer
     for k, v in {"FOOTER_SERVICES": footer_services, "FOOTER_BLOG_COL": "", "VER": VER, "KB_JSON": kb_json, "LOG_URL": CONFIG.get("log_url", ""), "GA_ID": CONFIG.get("ga_id", "")}.items():
         out = out.replace("{{" + k + "}}", v)
@@ -366,4 +376,5 @@ ErrorDocument 404 /404.html
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
 </IfModule>
 """)
+OG.save_cache()
 print("sitemap urls:", len(URLS), "blog urls:", len(BLOG_URLS))

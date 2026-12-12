@@ -69,3 +69,8 @@ Rows marked TIMELY in TOPICS.md go before all other todo rows; if a TIMELY date 
 ## Site purpose (owner, 2026-12-12): get hired
 The site exists to get clients for our services (US LLC, UK LTD, trademark, Brand Registry, reinstatement, Section 3, brand approval, wholesale, private label, PPC, Walmart, tax). On health days, after the checks, improve one money service page for buyers: buyer-intent title/description in src/service_seo.py (no prices or guarantees), a clear "what you get / what we need / timeline" section, FAQs buyers ask, and links from related guides to that page. Priority order: us-llc, uk-ltd, trademark-registration, account-reinstatement, brand-approval, section-3, brand-registration, amazon-wholesale, then the rest.
 Lead tracking events in GA4 (only for visitors who Accept cookies): generate_lead (quote form), whatsapp_click, email_click, phone_click, quote_button_click. In the Sunday report, mention any lead counts the owner shares.
+
+## Images (2026-12-12)
+- Share images (Open Graph 1200x630) are made automatically by `src/og.py` for the home, about, services and contact pages, every service page (`assets/og/`) and every blog post, topic page and the blog home (`blog/og/`). Nothing to do by hand.
+- Step diagrams: if a guide's H2 headings are numbered steps ("1. ..." or "Step 1: ..."), and there are 3 or more, the build draws a "steps at a glance" diagram (`blog/img/<slug>-steps.svg`) and puts it before the first H2. Use numbered step headings for how-to guides so they get a diagram.
+- Never use stock photos of people, fake screenshots or images of other companies. Real team or office photos only come from the owner.

@@ -65,7 +65,7 @@ def to_blog(html_text):
     t = t.replace('href="index.html"', 'href="https://amazioo.com/"')
     return _re.sub(r'(href|src)="(?!https?:|mailto:|tel:|#|/|data:)', r'\1="https://amazioo.com/', t)
 
-def blog_render(title, desc, canon, body, cls="page-blog", noindex=False, og_type="website"):
+def blog_render(title, desc, canon, body, cls="page-blog", noindex=False, og_type="website", og_img=None):
     out = head.replace("{{TITLE}}", e(title)).replace("{{DESCRIPTION}}", e(desc)).replace("{{BODY_CLASS}}", "page-guide page-blog " + cls).replace("{{CANONICAL}}", canon)
     hdr = header.replace('      <a href="contact.html" data-page="contact">Contact</a>', f'      <a href="{BLOG_URL}" aria-current="page">Blog</a>\n      <a href="contact.html" data-page="contact">Contact</a>', 1)
     hdr = hdr.replace('    <a href="contact.html">Contact</a>', f'    <a href="{BLOG_URL}">Blog</a>\n    <a href="contact.html">Contact</a>', 1)
@@ -75,6 +75,7 @@ def blog_render(title, desc, canon, body, cls="page-blog", noindex=False, og_typ
         out = out.replace("{{" + k + "}}", v)
     out = out.replace("</body>", f'<script src="https://amazioo.com/js/blog.js?v={VER}" defer></script>\n</body>', 1)
     if noindex: out = _re.sub(r'<meta name="robots"[^>]*>', '<meta name="robots" content="noindex">', out)
+    if og_img: out = out.replace(OG_DEFAULT, f'content="{og_img}"')
     if og_type != "website": out = out.replace('<meta property="og:type" content="website">', f'<meta property="og:type" content="{og_type}">')
     return to_blog(out).replace("{{ROOT}}", "https://amazioo.com/")
 
@@ -110,8 +111,12 @@ def build_blog_pages():
     global BLOG_DIR, BLOG_URLS
     _sh.rmtree(ROOT / "guides", ignore_errors=True)
     BLOG_DIR = ROOT / "blog"
-    _sh.rmtree(BLOG_DIR, ignore_errors=True)
+    BLOG_DIR.mkdir(exist_ok=True)
+    for _p in BLOG_DIR.iterdir():
+        if _p.name in ("og", "img"): continue
+        _sh.rmtree(_p) if _p.is_dir() else _p.unlink()
     (BLOG_DIR / "topics").mkdir(parents=True)
+    (BLOG_DIR / "img").mkdir(exist_ok=True)
     BLOG_URLS = [(BLOG_URL, "1.0")]
     if not GUIDES: return
     used = [tid for tid in BLOG_TOPICS if any(g["tid"] == tid for g in GUIDES)]
@@ -151,7 +156,8 @@ def build_blog_pages():
 <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "Blog", "name": "The Amazioo Blog", "url": BLOG_URL, "publisher": {"@type": "Organization", "name": "Amazioo Limited", "url": "https://amazioo.com/"}, "blogPost": [{"@type": "BlogPosting", "headline": g["title"], "url": g["url"], "datePublished": g["date"]} for g in GUIDES]})}</script>
 '''
     (BLOG_DIR / "index.html").write_text(blog_render("Amazioo Blog: Amazon, US LLC, UK LTD and Trademark Guides",
-        "Practical articles from Amazioo on Amazon account health, brand approval, US LLC and UK LTD formation, trademarks, tax and marketplaces.", BLOG_URL, body, "page-blog-home"))
+        "Practical articles from Amazioo on Amazon account health, brand approval, US LLC and UK LTD formation, trademarks, tax and marketplaces.", BLOG_URL, body, "page-blog-home",
+        og_img=BLOG_BASE + "/" + OG.make_og(ROOT, "blog/og/home.jpg", "Plain answers for Amazon sellers and online founders", "The Amazioo Blog", "BLOG", "#5BB8E8", "blog.amazioo.com")[5:]))
 
     # ----- topic pages -----
     for tid in used:
@@ -172,7 +178,8 @@ def build_blog_pages():
 {cta_band()}
 <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Blog", "item": BLOG_URL}, {"@type": "ListItem", "position": 2, "name": t["name"], "item": canon}]})}</script>
 '''
-        (BLOG_DIR / "topics" / f"{tid}.html").write_text(blog_render(f'{t["name"]}: Articles | Amazioo Blog', t["blurb"], canon, body, "page-blog-topic"))
+        (BLOG_DIR / "topics" / f"{tid}.html").write_text(blog_render(f'{t["name"]}: Articles | Amazioo Blog', t["blurb"], canon, body, "page-blog-topic",
+            og_img=BLOG_BASE + "/" + OG.make_og(ROOT, f"blog/og/topic-{tid}.jpg", t["name"], "Amazioo Blog topic", t["glyph"], t["color"], "blog.amazioo.com")[5:]))
 
     # ----- posts -----
     for g in GUIDES:
@@ -186,6 +193,15 @@ def build_blog_pages():
             toc.append((sid, _re.sub(r"<[^>]+>", "", m.group(1))))
             return f'<h2 id="{sid}">{m.group(1)}</h2>'
         html = _re.sub(r"<h2>(.*?)</h2>", _h2, html)
+        og_url = BLOG_BASE + "/" + OG.make_og(ROOT, f'blog/og/{g["slug"]}.jpg', g["title"], t["short"], g.get("glyph") or t["glyph"], t["color"], "blog.amazioo.com")[5:]
+        steps = [m.group(1).strip() for m in (_re.match(r"^(?:Step\s*)?\d+[.:]\s*(.+)$", txt) for _sid, txt in toc) if m]
+        if len(steps) >= 3:
+            (BLOG_DIR / "img" / f'{g["slug"]}-steps.svg').write_text(OG.steps_svg(g["title"] + ": the steps at a glance", steps, t["color"]))
+            alt = g["title"] + ". The steps at a glance: " + "; ".join(f"{i+1}. {x}" for i, x in enumerate(steps))
+            fig = (f'<figure class="bfig"><img src="{BLOG_BASE}/img/{g["slug"]}-steps.svg" alt="{e(alt)}" width="760" height="{92 + 78 * len(steps) + 40}" loading="lazy" decoding="async">'
+                   f'<figcaption>The steps at a glance. Each one is explained below.</figcaption></figure>')
+            i_h2 = html.find("<h2 ")
+            html = html[:i_h2] + fig + html[i_h2:] if i_h2 > -1 else fig + html
         main_sid = next((x for x in g.get("services", []) if x in svc_by_id), t["main"])
         box = svc_box(main_sid)
         parts = html.split("<h2 ")
@@ -209,7 +225,7 @@ def build_blog_pages():
         schema = [{"@context": "https://schema.org", "@type": "BlogPosting", "headline": g["title"], "description": g["description"], "datePublished": g["date"], "dateModified": upd or g["date"],
                    "author": {"@type": "Organization", "name": "Amazioo Limited", "url": "https://amazioo.com/"},
                    "publisher": {"@type": "Organization", "name": "Amazioo Limited", "logo": {"@type": "ImageObject", "url": "https://amazioo.com/assets/favicon-512.png"}},
-                   "mainEntityOfPage": canon, "inLanguage": "en", "articleSection": t["name"]},
+                   "mainEntityOfPage": canon, "inLanguage": "en", "articleSection": t["name"], "image": og_url},
                   {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
                       {"@type": "ListItem", "position": 1, "name": "Blog", "item": BLOG_URL},
                       {"@type": "ListItem", "position": 2, "name": t["name"], "item": f"{BLOG_BASE}/topics/{g['tid']}.html"},
@@ -233,7 +249,7 @@ def build_blog_pages():
 {cta_band()}
 {"".join(f'<script type="application/ld+json">{json.dumps(x)}</script>' for x in schema)}
 '''
-        (BLOG_DIR / f'{g["slug"]}.html').write_text(blog_render(g["title"] + (" | Amazioo Blog" if len(g["title"]) <= 50 else " | Amazioo"), g["description"], canon, body, "page-blog-post", og_type="article"))
+        (BLOG_DIR / f'{g["slug"]}.html').write_text(blog_render(g["title"] + (" | Amazioo Blog" if len(g["title"]) <= 50 else " | Amazioo"), g["description"], canon, body, "page-blog-post", og_type="article", og_img=og_url))
 
     # ----- 404 -----
     nf = f'''<section class="phero bhero"><canvas class="net" aria-hidden="true"></canvas><div class="phero__inner"><h1 class="reveal">This article took a wrong turn.</h1>

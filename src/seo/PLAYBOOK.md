@@ -59,8 +59,9 @@ After pushing, fetch a changed file from https://amazioo.com with a cache-bustin
 
 ## Picking topics from real demand (every guide day + Sunday)
 Before writing, spend 2-3 searches on demand, then pick the topic:
-1. **Timely first:** WebSearch "Amazon seller news <this month> <year>" and "Amazon policy change <next month>". If a rule or fee change takes effect in the next 3 weeks and is not covered, write that guide first (verify on Amazon's own pages, give dates exactly).
-2. **Search Console demand:** if GSC data is available (MCP key file, or a GSC export the owner shares in src/seo/gsc-queries.csv), take queries with impressions but no matching guide and add/raise them in TOPICS.md. Note in LOG.md which query led to the topic.
-3. **Google suggestions / People also ask:** for the chosen keyword, WebSearch the keyword plus "how", "what", "vs", "2026" and use the recurring questions as H2s and FAQs.
-4. **Seasonality:** Q4 (Oct-Jan) favour returns, peak fees, storage fees, inventory; Jan-Feb favour tax (Form 5472, sales tax, VAT returns); before Prime Day favour PPC and listings.
+1. **Services first (owner, 2026-12-12):** every guide must lead to one of our services (reinstatement, brand approval, Section 3, US LLC, UK LTD, wholesale, private label, PPC, Walmart, tax). Prep/3PL topics and general Amazon news are `later` until the owner says otherwise.
+2. **Timely, only if it ties to a service:** WebSearch "Amazon seller news <this month> <year>" and "Amazon policy change <next month>". If a rule or fee change takes effect in the next 3 weeks and is not covered, write that guide first (verify on Amazon's own pages, give dates exactly).
+3. **Search Console demand:** if GSC data is available (MCP key file, or a GSC export the owner shares in src/seo/gsc-queries.csv), take queries with impressions but no matching guide and add/raise them in TOPICS.md. Note in LOG.md which query led to the topic.
+4. **Google suggestions / People also ask:** for the chosen keyword, WebSearch the keyword plus "how", "what", "vs", "2026" and use the recurring questions as H2s and FAQs.
+5. **Seasonality:** Q4 (Oct-Jan) favour returns, peak fees, storage fees, inventory; Jan-Feb favour tax (Form 5472, sales tax, VAT returns); before Prime Day favour PPC and listings.
 Rows marked TIMELY in TOPICS.md go before all other todo rows; if a TIMELY date has passed, rewrite the row as an evergreen topic or drop it.

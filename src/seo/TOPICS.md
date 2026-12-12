@@ -1,6 +1,6 @@
 # Guide topics backlog
 
-Pick the first row with status `todo`, write it, then change its status to `done YYYY-MM-DD`.
+Pick the first row with status `todo` (rows marked `later` are skipped until the owner says so), write it, then change its status to `done YYYY-MM-DD`.
 Add new rows at the end when research (Google "People also ask", competitor sitemaps, Search Console queries) finds a good topic.
 Each slug becomes src/guides/<slug>.md. Services must be ids from src/services.json.
 
@@ -12,15 +12,15 @@ Each slug becomes src/guides/<slug>.md. Services must be ids from src/services.j
 | 4 | uk-vat-registration-amazon-sellers | uk vat registration for amazon sellers | uk-vat, uk-ltd, 3pl | done 2026-12-07 |
 | 5 | amazon-private-label-vs-wholesale | private label vs wholesale amazon | amazon-private-label, amazon-wholesale, amazon-online-arbitrage | done 2026-12-09 |
 | 6 | amazon-section-3-deactivation | amazon section 3 deactivation | section-3, account-reinstatement | done 2026-12-11 |
-| 34 | amazon-fbm-prepaid-return-labels-december-2026 | amazon prepaid return label fbm december 18 | amazon-private-label, amazon-wholesale, account-reinstatement | todo (TIMELY: publish before 2026-12-18; check Amazon's own announcement first) |
-| 35 | what-can-i-sell-on-amazon-without-approval | what can i sell on amazon without approval | brand-approval, amazon-wholesale, amazon-online-arbitrage | todo (GSC: site already shows for this + "amazon auto approval list") |
 | 36 | amazon-account-deactivated-vs-suspended | amazon seller account deactivated | account-reinstatement, section-3 | todo (GSC: "amazon seller account deactivated" impressions) |
-| 37 | amazon-1-million-insurance-requirement | amazon 1 million insurance requirement sellers | amazon-private-label, amazon-wholesale | todo (TIMELY: rule started 2026-11-02; verify on sellercentral/sell.amazon.com) |
+| 35 | what-can-i-sell-on-amazon-without-approval | what can i sell on amazon without approval | brand-approval, amazon-wholesale, amazon-online-arbitrage | todo (GSC: site already shows for this + "amazon auto approval list") |
+| 29 | amazon-plan-of-action-how-to-write | amazon plan of action | account-reinstatement, section-3 | todo |
 | 7 | uk-ltd-company-for-non-residents | uk ltd company for non residents | uk-ltd, company-id-verification, bank-account | todo |
-| 8 | amazon-fba-prep-center-uk | amazon fba prep center uk | 3pl | todo |
 | 9 | how-to-sell-on-walmart-marketplace | how to sell on walmart marketplace | walmart, us-llc | todo |
-| 10 | tiktok-shop-seller-guide | how to sell on tiktok shop | tiktok-shop, tiktok-marketing | todo |
 | 11 | amazon-ppc-acos-guide | lower amazon acos | amazon-ppc, listing-optimization | todo |
+| 33 | how-to-choose-amazon-account-management-agency | amazon account management services | amazon-private-label, amazon-wholesale, amazon-ppc | todo |
+| 32 | ein-for-non-us-amazon-sellers | ein for non us resident amazon seller | us-llc, irs-tax-filing, bank-account | todo |
+| 10 | tiktok-shop-seller-guide | how to sell on tiktok shop | tiktok-shop, tiktok-marketing | todo |
 | 12 | us-sales-tax-for-amazon-sellers | sales tax for amazon sellers | sales-tax, irs-tax-filing | todo |
 | 13 | amazon-brand-registry-trademark | amazon brand registry trademark | trademark-registration, brand-registration | todo |
 | 14 | amazon-listing-optimization-checklist | amazon listing optimization | listing-optimization, graphic-design | todo |
@@ -36,10 +36,10 @@ Each slug becomes src/guides/<slug>.md. Services must be ids from src/services.j
 | 24 | us-physical-address-for-amazon | us address for amazon seller | us-address, us-llc | todo |
 | 25 | uk-companies-house-id-verification | companies house identity verification | company-id-verification, uk-ltd | todo |
 | 26 | amazon-account-health-rating | amazon account health rating | account-reinstatement, amazon-private-label | todo |
-| 27 | amazon-fba-prep-after-amazon-ended-prep-service | amazon fba prep service ended 2026 | 3pl | todo |
 | 28 | amazon-ungating-category-brand-asin | category vs brand approval amazon | brand-approval | todo |
-| 29 | amazon-plan-of-action-how-to-write | amazon plan of action | account-reinstatement, section-3 | todo |
 | 30 | amazon-seller-verification-video-call | amazon seller verification video call | account-reinstatement, us-llc, uk-ltd | todo |
 | 31 | amazon-tax-interview-w8ben-foreign-llc | amazon tax interview w-8ben foreign owned llc | irs-tax-filing, us-llc | todo |
-| 32 | ein-for-non-us-amazon-sellers | ein for non us resident amazon seller | us-llc, irs-tax-filing, bank-account | todo |
-| 33 | how-to-choose-amazon-account-management-agency | amazon account management services | amazon-private-label, amazon-wholesale, amazon-ppc | todo |
+| 8 | amazon-fba-prep-center-uk | amazon fba prep center uk | 3pl | later (owner: prep/3PL topics later) |
+| 27 | amazon-fba-prep-after-amazon-ended-prep-service | amazon fba prep service ended 2026 | 3pl | later (owner: prep/3PL topics later) |
+| 34 | amazon-fbm-prepaid-return-labels-december-2026 | amazon prepaid return label fbm december 18 | amazon-private-label, amazon-wholesale, account-reinstatement | later (owner: focus on service topics first) |
+| 37 | amazon-1-million-insurance-requirement | amazon 1 million insurance requirement sellers | amazon-private-label, amazon-wholesale | later (owner: focus on service topics first) |

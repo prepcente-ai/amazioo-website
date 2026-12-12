@@ -779,7 +779,7 @@ body{overflow-x:clip;max-width:100%}
 .ai__launch{border-radius:999px}
 
 /* footer: bigger logo + blog column; blog button on service pages */
-.footer__grid{grid-template-columns:1.1fr 1.5fr 1.1fr .9fr}
+.page-blog .footer__grid{grid-template-columns:1.1fr 1.5fr 1.1fr .9fr}
 .footer__brand .nav__logo{font-size:27px;gap:12px}
 .footer__brand .nav__logo img{width:44px;height:44px}
 .footer__blog li{margin-bottom:10px;line-height:1.35}

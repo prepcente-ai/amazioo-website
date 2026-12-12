@@ -66,11 +66,12 @@ def to_blog(html_text):
     return _re.sub(r'(href|src)="(?!https?:|mailto:|tel:|#|/|data:)', r'\1="https://amazioo.com/', t)
 
 def blog_render(title, desc, canon, body, cls="page-blog", noindex=False, og_type="website"):
-    out = head.replace("{{TITLE}}", e(title)).replace("{{DESCRIPTION}}", e(desc)).replace("{{BODY_CLASS}}", "page-guide " + cls).replace("{{CANONICAL}}", canon)
-    hdr = header.replace('data-page="guides"', 'data-page="guides" aria-current="page"')
+    out = head.replace("{{TITLE}}", e(title)).replace("{{DESCRIPTION}}", e(desc)).replace("{{BODY_CLASS}}", "page-guide page-blog " + cls).replace("{{CANONICAL}}", canon)
+    hdr = header.replace('      <a href="contact.html" data-page="contact">Contact</a>', f'      <a href="{BLOG_URL}" aria-current="page">Blog</a>\n      <a href="contact.html" data-page="contact">Contact</a>', 1)
+    hdr = hdr.replace('    <a href="contact.html">Contact</a>', f'    <a href="{BLOG_URL}">Blog</a>\n    <a href="contact.html">Contact</a>', 1)
     hdr = hdr.replace('<span>amazioo<b>.</b></span>', '<span>amazioo<b>.</b></span><span class="nav__blogtag">Blog</span>', 1)
     out += '<div class="bprogress" aria-hidden="true"><span></span></div>' + hdr + body + footer
-    for k, v in {"FOOTER_SERVICES": footer_services, "FOOTER_BLOG": footer_blog, "VER": VER, "KB_JSON": kb_json, "LOG_URL": CONFIG.get("log_url", ""), "GA_ID": CONFIG.get("ga_id", "")}.items():
+    for k, v in {"FOOTER_SERVICES": footer_services, "FOOTER_BLOG_COL": f'<div><h2 class="footer__h">Latest articles</h2><ul class="footer__blog">{footer_blog}</ul></div>', "VER": VER, "KB_JSON": kb_json, "LOG_URL": CONFIG.get("log_url", ""), "GA_ID": CONFIG.get("ga_id", "")}.items():
         out = out.replace("{{" + k + "}}", v)
     out = out.replace("</body>", f'<script src="https://amazioo.com/js/blog.js?v={VER}" defer></script>\n</body>', 1)
     if noindex: out = _re.sub(r'<meta name="robots"[^>]*>', '<meta name="robots" content="noindex">', out)

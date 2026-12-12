@@ -65,3 +65,7 @@ Before writing, spend 2-3 searches on demand, then pick the topic:
 4. **Google suggestions / People also ask:** for the chosen keyword, WebSearch the keyword plus "how", "what", "vs", "2026" and use the recurring questions as H2s and FAQs.
 5. **Seasonality:** Q4 (Oct-Jan) favour returns, peak fees, storage fees, inventory; Jan-Feb favour tax (Form 5472, sales tax, VAT returns); before Prime Day favour PPC and listings.
 Rows marked TIMELY in TOPICS.md go before all other todo rows; if a TIMELY date has passed, rewrite the row as an evergreen topic or drop it.
+
+## Site purpose (owner, 2026-12-12): get hired
+The site exists to get clients for our services (US LLC, UK LTD, trademark, Brand Registry, reinstatement, Section 3, brand approval, wholesale, private label, PPC, Walmart, tax). On health days, after the checks, improve one money service page for buyers: buyer-intent title/description in src/service_seo.py (no prices or guarantees), a clear "what you get / what we need / timeline" section, FAQs buyers ask, and links from related guides to that page. Priority order: us-llc, uk-ltd, trademark-registration, account-reinstatement, brand-approval, section-3, brand-registration, amazon-wholesale, then the rest.
+Lead tracking events in GA4 (only for visitors who Accept cookies): generate_lead (quote form), whatsapp_click, email_click, phone_click, quote_button_click. In the Sunday report, mention any lead counts the owner shares.

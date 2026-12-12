@@ -16,6 +16,8 @@ Placeholders inside pages:
 """
 import hashlib, html, json, pathlib, re
 
+import sys as _sys; _sys.path.insert(0, str(__import__('pathlib').Path(__file__).parent / 'src'))
+from service_seo import SEO as SERVICE_SEO
 ROOT = pathlib.Path(__file__).parent
 SRC = ROOT / "src"
 data = json.loads((SRC / "services.json").read_text())
@@ -290,6 +292,8 @@ for s, c in all_services:
 '''
     title = f'{s["title"]} | Amazioo Limited'
     desc = (s["desc"] + " " + d["intro"][0])[:155].rsplit(" ", 1)[0] + "…"
+    if s["id"] in SERVICE_SEO:
+        title, desc = SERVICE_SEO[s["id"]]
     canon = f'{BASE}/services/{s["id"]}.html'
     URLS.append((canon, "0.7"))
     out = head.replace("{{TITLE}}", e(title)).replace("{{DESCRIPTION}}", e(desc)).replace("{{BODY_CLASS}}", "page-service").replace("{{CANONICAL}}", canon)

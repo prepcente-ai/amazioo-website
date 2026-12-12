@@ -45,3 +45,4 @@ Services list (for directory categories): Amazon Marketing Services, Ecommerce D
 - [x] Crunchbase organization live 2026-12-04: https://www.crunchbase.com/organization/amazioo-limited (founded 2020, HQ Redditch UK, founder Umar Farooq). Added to Organization sameAs with Clutch.
 
 - 2026-12-06 check: listings could not be re-verified by fetch from the unattended run (permission prompt); a web search for "amazioo" does not yet return our Trustpilot/Clutch/Crunchbase pages (new profiles, may take weeks to index). Re-check next Sunday.
+- 2026-12-13 check: web search for "amazioo" still does not return amazioo.com, Trustpilot, Clutch or Crunchbase pages (only an unrelated company "AmazioWorks"). Profile pages could not be fetched from the unattended run. Owner items unchanged (logo uploads, GoodFirms typo, GBP, LinkedIn company page, social bio links, prepcenters.co.uk link, Bing, real reviews). Re-check next Sunday.

@@ -33,3 +33,16 @@ Keywords checked (web search, free): uk vat registration amazon, amazon account 
 New gaps: Seller verification video call is a frequent forum question (UK/EU) with no good guide -> #30.
 Note: competitor sitemaps (globalsolo.global, onlinetaxman.com) could not be fetched from the scheduled run (fetch permission not answered); used site searches instead.
 Brand check: a web search for "amazioo" does not yet show amazioo.com or our directory profiles; brand signals still weak.
+
+## Weekly review 2026-12-13 (Sun)
+Keywords checked (web search, free): amazon ungating service, uk ltd company for non residents, trademark registration for amazon brand registry (+ Amazon seller news Dec 2026 / Jan 2027, Companies House ID verification).
+| Keyword | Top results now | What they cover that we don't (yet) |
+|---|---|---|
+| amazon ungating service | eDesk blog (2 posts), AMZScout, SellerApp, RevenueGeeks, Riverbend, SellerEngine (service page), daytodayebay.co.uk (UK service page), Upwork gigs, Seller Forums, gitbook guides | Restricted-brands lists, category-by-category steps, service pages with clear deliverables. Our guide #3 covers the basics; gap: letter of authorization (#46) and category vs brand vs ASIN (#28). |
+| uk ltd company for non residents | 1st Formations (several posts + non-residents package with banking), Osome (guide + service page), Rapid Formations, Your Company Formations, Quality Company Formations, LegalVision, ANNA Money | All formation agents; they cover registered office vs service address, ID verification, bank account for non-residents, "is it easy" FAQ. Our #7 should answer these with GOV.UK/Companies House facts and an honest banking section. |
+| trademark registration for amazon brand registry | sell.amazon.com (trademark blog, Brand Registry requirements), brandservices.amazon.ca, Gerben Law, Trama TM (service page), LegalVision AU, Helium 10, Dummies | Amazon's own pages dominate; law firms win on "which office, how long". Topic #13 queued. |
+| Amazon news (timely) | ppc.land, selfemployed.com, beBOLD, cahoot.ai, entreresource, SPS Commerce, My Amazon Guy | Bundle policy from 11 Jan 2027 (official News_Amazon post confirmed): competitors already wrote it up. Added TIMELY #45. 2027 FBA fee changes covered by My Amazon Guy/ppc.land (#47, later). |
+
+New gaps: letter of authorization from brand owners (#46); Companies House ID verification is now enforced (GOV.UK, first prosecutions, page updated 11 Dec 2026) -> #25 raised.
+Note: competitor sitemaps (edesk.com, rapidformations.co.uk, 1stformations.co.uk) again could not be fetched in the unattended run (fetch permission not answered); used searches instead.
+Brand check: web search for "amazioo" still returns only an unrelated "AmazioWorks" (Clutch, Trustpilot, hellotax) — risk of brand confusion; our profiles are not indexed yet.

@@ -12,9 +12,11 @@ Each slug becomes src/guides/<slug>.md. Services must be ids from src/services.j
 | 4 | uk-vat-registration-amazon-sellers | uk vat registration for amazon sellers | uk-vat, uk-ltd, 3pl | done 2026-12-07 |
 | 5 | amazon-private-label-vs-wholesale | private label vs wholesale amazon | amazon-private-label, amazon-wholesale, amazon-online-arbitrage | done 2026-12-09 |
 | 6 | amazon-section-3-deactivation | amazon section 3 deactivation | section-3, account-reinstatement | done 2026-12-11 |
+| 45 | amazon-bundle-policy-january-2027 | amazon bundle policy 2027 | brand-approval, amazon-wholesale, amazon-online-arbitrage | todo TIMELY (Amazon rule from 11 Jan 2027; verified on News_Amazon post sellercentral.amazon.com/seller-forums/discussions/t/da850a57-839d-4e38-a96f-298dbc450b69; write by Mon 12-14) |
 | 36 | amazon-account-deactivated-vs-suspended | amazon seller account deactivated | account-reinstatement, section-3 | todo (GSC: "amazon seller account deactivated" impressions) |
 | 35 | what-can-i-sell-on-amazon-without-approval | what can i sell on amazon without approval | brand-approval, amazon-wholesale, amazon-online-arbitrage | todo (GSC: site already shows for this + "amazon auto approval list") |
 | 29 | amazon-plan-of-action-how-to-write | amazon plan of action | account-reinstatement, section-3 | todo |
+| 25 | uk-companies-house-id-verification | companies house identity verification | company-id-verification, uk-ltd | todo (raised 2026-12-13: GOV.UK press release 17 Sep 2026, updated 11 Dec 2026, first prosecutions of unverified directors; existing directors verify with next confirmation statement) |
 | 7 | uk-ltd-company-for-non-residents | uk ltd company for non residents | uk-ltd, company-id-verification, bank-account | todo |
 | 9 | how-to-sell-on-walmart-marketplace | how to sell on walmart marketplace | walmart, us-llc | todo |
 | 11 | amazon-ppc-acos-guide | lower amazon acos | amazon-ppc, listing-optimization | todo |
@@ -34,7 +36,6 @@ Each slug becomes src/guides/<slug>.md. Services must be ids from src/services.j
 | 22 | n8n-automation-for-ecommerce | n8n automation ecommerce | n8n-automation, ai-agents | todo |
 | 23 | irs-form-5472-foreign-owned-llc | form 5472 foreign owned llc | irs-tax-filing, us-llc | todo |
 | 24 | us-physical-address-for-amazon | us address for amazon seller | us-address, us-llc | todo |
-| 25 | uk-companies-house-id-verification | companies house identity verification | company-id-verification, uk-ltd | todo |
 | 26 | amazon-account-health-rating | amazon account health rating | account-reinstatement, amazon-private-label | todo |
 | 28 | amazon-ungating-category-brand-asin | category vs brand approval amazon | brand-approval | todo |
 | 30 | amazon-seller-verification-video-call | amazon seller verification video call | account-reinstatement, us-llc, uk-ltd | todo |
@@ -50,3 +51,5 @@ Each slug becomes src/guides/<slug>.md. Services must be ids from src/services.j
 | 27 | amazon-fba-prep-after-amazon-ended-prep-service | amazon fba prep service ended 2026 | 3pl | later (owner: prep/3PL topics later) |
 | 34 | amazon-fbm-prepaid-return-labels-december-2026 | amazon prepaid return label fbm december 18 | amazon-private-label, amazon-wholesale, account-reinstatement | later (owner: focus on service topics first) |
 | 37 | amazon-1-million-insurance-requirement | amazon 1 million insurance requirement sellers | amazon-private-label, amazon-wholesale | later (owner: focus on service topics first) |
+| 46 | amazon-letter-of-authorization-brand | amazon letter of authorization from brand | brand-approval, amazon-wholesale | todo (needed for bundles, ungating and repackaging; found 2026-12-13) |
+| 47 | amazon-fba-fee-changes-2027 | amazon fba fee changes 2027 | amazon-private-label, amazon-wholesale | later (general fee news; US fulfilment fees from 15 Jan 2027, storage changes 1 Feb 2027 US / 1 Apr 2027 EU per secondary sources; verify on Amazon before writing) |

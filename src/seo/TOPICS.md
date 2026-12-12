@@ -12,6 +12,10 @@ Each slug becomes src/guides/<slug>.md. Services must be ids from src/services.j
 | 4 | uk-vat-registration-amazon-sellers | uk vat registration for amazon sellers | uk-vat, uk-ltd, 3pl | done 2026-12-07 |
 | 5 | amazon-private-label-vs-wholesale | private label vs wholesale amazon | amazon-private-label, amazon-wholesale, amazon-online-arbitrage | done 2026-12-09 |
 | 6 | amazon-section-3-deactivation | amazon section 3 deactivation | section-3, account-reinstatement | done 2026-12-11 |
+| 34 | amazon-fbm-prepaid-return-labels-december-2026 | amazon prepaid return label fbm december 18 | amazon-private-label, amazon-wholesale, account-reinstatement | todo (TIMELY: publish before 2026-12-18; check Amazon's own announcement first) |
+| 35 | what-can-i-sell-on-amazon-without-approval | what can i sell on amazon without approval | brand-approval, amazon-wholesale, amazon-online-arbitrage | todo (GSC: site already shows for this + "amazon auto approval list") |
+| 36 | amazon-account-deactivated-vs-suspended | amazon seller account deactivated | account-reinstatement, section-3 | todo (GSC: "amazon seller account deactivated" impressions) |
+| 37 | amazon-1-million-insurance-requirement | amazon 1 million insurance requirement sellers | amazon-private-label, amazon-wholesale | todo (TIMELY: rule started 2026-11-02; verify on sellercentral/sell.amazon.com) |
 | 7 | uk-ltd-company-for-non-residents | uk ltd company for non residents | uk-ltd, company-id-verification, bank-account | todo |
 | 8 | amazon-fba-prep-center-uk | amazon fba prep center uk | 3pl | todo |
 | 9 | how-to-sell-on-walmart-marketplace | how to sell on walmart marketplace | walmart, us-llc | todo |

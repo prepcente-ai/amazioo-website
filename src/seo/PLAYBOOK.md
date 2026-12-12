@@ -56,3 +56,11 @@ Google Search Console data, Bing Webmaster, Google Business Profile, directory p
 
 ## Deploy check
 After pushing, fetch a changed file from https://amazioo.com with a cache-busting query. If the change is not live after ~3 minutes, Hostinger missed the push: push an empty commit ("Trigger deploy") and check again.
+
+## Picking topics from real demand (every guide day + Sunday)
+Before writing, spend 2-3 searches on demand, then pick the topic:
+1. **Timely first:** WebSearch "Amazon seller news <this month> <year>" and "Amazon policy change <next month>". If a rule or fee change takes effect in the next 3 weeks and is not covered, write that guide first (verify on Amazon's own pages, give dates exactly).
+2. **Search Console demand:** if GSC data is available (MCP key file, or a GSC export the owner shares in src/seo/gsc-queries.csv), take queries with impressions but no matching guide and add/raise them in TOPICS.md. Note in LOG.md which query led to the topic.
+3. **Google suggestions / People also ask:** for the chosen keyword, WebSearch the keyword plus "how", "what", "vs", "2026" and use the recurring questions as H2s and FAQs.
+4. **Seasonality:** Q4 (Oct-Jan) favour returns, peak fees, storage fees, inventory; Jan-Feb favour tax (Form 5472, sales tax, VAT returns); before Prime Day favour PPC and listings.
+Rows marked TIMELY in TOPICS.md go before all other todo rows; if a TIMELY date has passed, rewrite the row as an evergreen topic or drop it.

@@ -777,3 +777,13 @@ body{overflow-x:clip;max-width:100%}
 .ai__bar{border-radius:999px;padding:8px 8px 8px 20px}
 .ai__send,.ai__min{border-radius:999px}
 .ai__launch{border-radius:999px}
+
+/* footer: bigger logo + blog column; blog button on service pages */
+.footer__grid{grid-template-columns:1.1fr 1.5fr 1.1fr .9fr}
+.footer__brand .nav__logo{font-size:27px;gap:12px}
+.footer__brand .nav__logo img{width:44px;height:44px}
+.footer__blog li{margin-bottom:10px;line-height:1.35}
+.footer__all{color:#fff;font-weight:600}
+.blog-cta{display:flex;justify-content:center;margin-top:36px}
+@media (max-width:900px){.footer__grid{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.footer__grid{grid-template-columns:1fr}}

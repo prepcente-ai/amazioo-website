@@ -80,6 +80,14 @@ options = '<option value="">Choose a service</option>' + "".join(
     f'<optgroup label="{e(c["title"])}">' + "".join(f'<option value="{e(s["id"])}">{e(s["title"])}</option>' for s in c["services"]) + "</optgroup>"
     for c in data["categories"]) + '<option value="other">Something else</option>'
 footer_services = "".join(f'<li><a href="services.html#cat-{e(c["id"])}">{e(c["title"])}</a></li>' for c in data["categories"])
+# Blog link: set "blog_url" in src/config.json (e.g. https://blog.amazioo.com/) once the subdomain is live; until then the on-site blog is used.
+BLOG_URL = json.loads((SRC / "config.json").read_text()).get("blog_url", "").strip() or "guides/index.html"
+_fb = []
+for _gf in (SRC / "guides").glob("*.md"):
+    _m = json.loads(re.sub(r"^<!--|-->$", "", _gf.read_text().split("\n", 1)[0].strip()))
+    if not _m.get("draft"): _fb.append((_m["date"], _gf.stem, _m["title"]))
+_fb.sort(reverse=True)
+footer_blog = "".join(f'<li><a href="guides/{e(sl)}.html">{e(t.split(":")[0].split("?")[0])}</a></li>' for d, sl, t in _fb[:5]) + f'<li><a href="{e(BLOG_URL)}" class="footer__all">All blog posts →</a></li>'
 
 VER = hashlib.md5((ROOT / "css/style.css").read_bytes() + (ROOT / "js/main.js").read_bytes() + (ROOT / "js/assistant.js").read_bytes()).hexdigest()[:8]
 faqs = json.loads((SRC / "faqs.json").read_text())
@@ -132,7 +140,7 @@ for page in sorted((SRC / "pages").glob("*.html")):
     out = head.replace("{{TITLE}}", e(meta["title"])).replace("{{DESCRIPTION}}", e(meta["description"])).replace("{{BODY_CLASS}}", meta.get("body", "")).replace("{{CANONICAL}}", canon)
     out += header.replace(f'data-page="{page.stem}"', f'data-page="{page.stem}" aria-current="page"') + body + footer
     for k, v in {"SERVICES_HOME": home_cards, "SERVICES_ALL": services_all, "CATEGORY_NAV": cat_nav,
-                 "SERVICE_OPTIONS": options, "FOOTER_SERVICES": footer_services, "SERVICE_COUNT": str(len(all_services)), "VER": VER, "FAQ_ITEMS": faq_items, "FAQ_SCHEMA": faq_schema, "LOGOS": logos,
+                 "SERVICE_OPTIONS": options, "FOOTER_SERVICES": footer_services, "FOOTER_BLOG": footer_blog, "SERVICE_COUNT": str(len(all_services)), "VER": VER, "FAQ_ITEMS": faq_items, "FAQ_SCHEMA": faq_schema, "LOGOS": logos,
                  "ORBIT_INNER": orbit_inner, "ORBIT_OUTER": orbit_outer, "GALLERY": gallery, "KB_JSON": kb_json, "LOG_URL": CONFIG.get("log_url", ""), "GA_ID": CONFIG.get("ga_id", "")}.items():
         out = out.replace("{{" + k + "}}", v)
     out = out.replace("{{ROOT}}", "")
@@ -185,9 +193,10 @@ def more_html(d, s):
     blocks = "".join(f'<div class="sd-more__item reveal"><h3>{e(h)}</h3><p>{e(t)}</p></div>' for h, t in d["more"])
     return f'''<section class="section sd-more"><div class="wrap wrap--narrow"><div class="sec-head reveal"><span class="eyebrow">Good to know</span><h2>{e(s["title"])}: the details that matter</h2></div>{blocks}</div></section>'''
 def related_guides(sid):
-    gs = [g for g in GUIDES if sid in g.get("services", [])][:3]
+    rel = [g for g in GUIDES if sid in g.get("services", [])]
+    gs = (rel + [g for g in GUIDES if g not in rel])[:6]
     if not gs: return ""
-    return f'''<section class="section guides-rel"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Related guides</span><h2>Learn more before you start</h2></div><div class="guide-grid">{guide_links(gs, "guides/")}</div></div></section>'''
+    return f'''<section class="section guides-rel"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">From our blog</span><h2>Learn more before you start</h2></div><div class="guide-grid">{guide_links(gs, "guides/")}</div><div class="blog-cta reveal"><a href="{e(BLOG_URL)}" class="btn btn--dark blog-cta__btn">Read more on the Amazioo blog →</a></div></div></section>'''
 num_of = {s["id"]: i + 1 for i, (s, c) in enumerate(all_services)}
 missing = []
 for s, c in all_services:
@@ -298,7 +307,7 @@ for s, c in all_services:
     URLS.append((canon, "0.7"))
     out = head.replace("{{TITLE}}", e(title)).replace("{{DESCRIPTION}}", e(desc)).replace("{{BODY_CLASS}}", "page-service").replace("{{CANONICAL}}", canon)
     out += header.replace('data-page="services"', 'data-page="services" aria-current="page"') + body + footer
-    for k, v in {"FOOTER_SERVICES": footer_services, "VER": VER, "KB_JSON": kb_json, "LOG_URL": CONFIG.get("log_url", ""), "GA_ID": CONFIG.get("ga_id", "")}.items():
+    for k, v in {"FOOTER_SERVICES": footer_services, "FOOTER_BLOG": footer_blog, "VER": VER, "KB_JSON": kb_json, "LOG_URL": CONFIG.get("log_url", ""), "GA_ID": CONFIG.get("ga_id", "")}.items():
         out = out.replace("{{" + k + "}}", v)
     out = to_sub(out).replace("{{ROOT}}", "../")
     (ROOT / "services" / f'{s["id"]}.html').write_text(out)
@@ -312,7 +321,7 @@ for old in (ROOT / "guides").glob("*.html"):
 def render(title, desc, canon, body, cls):
     out = head.replace("{{TITLE}}", e(title)).replace("{{DESCRIPTION}}", e(desc)).replace("{{BODY_CLASS}}", cls).replace("{{CANONICAL}}", canon)
     out += header + body + footer
-    for k, v in {"FOOTER_SERVICES": footer_services, "VER": VER, "KB_JSON": kb_json, "LOG_URL": CONFIG.get("log_url", ""), "GA_ID": CONFIG.get("ga_id", "")}.items():
+    for k, v in {"FOOTER_SERVICES": footer_services, "FOOTER_BLOG": footer_blog, "VER": VER, "KB_JSON": kb_json, "LOG_URL": CONFIG.get("log_url", ""), "GA_ID": CONFIG.get("ga_id", "")}.items():
         out = out.replace("{{" + k + "}}", v)
     return to_sub(out).replace("{{ROOT}}", "../")
 for g in GUIDES:

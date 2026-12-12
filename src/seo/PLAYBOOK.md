@@ -77,3 +77,14 @@ Lead tracking events in GA4 (only for visitors who Accept cookies): generate_lea
 - Every service page has a visual (`assets/svc/<id>.webp`, made from its "included" list) under the overview. The main money services also have a "process at a glance" diagram from `src/service_process.py`; keep those steps short and factual.
 - Team: `src/team.json` drives the team section on the About page. Add only real people the owner names, with a real photo in `assets/team/`. Never invent team members.
 - The home page "Behind the scenes" gallery still uses stock photos; replace them with the owner's real photos when he sends them.
+
+## Investment topics (owner idea, 2026-12-12)
+People who want to invest in an Amazon business are our best clients, so topics 38-44 in TOPICS.md target them. Mix them into the todo order (one every week or two). Strict rules, because the US FTC has repeatedly sued Amazon "automation" and done-for-you companies over earnings claims:
+- Never promise income, profit, ROI, "passive income", "get rich" or "guaranteed" anything. No example earnings unless they come from a real, documented Amazioo case the owner approved.
+- Every investment post must explain the risks plainly (stock that does not sell, account health, IP complaints, fees, ads) and say that results vary and many sellers lose money.
+- Use real costs only with a source (Amazon fee pages, official sites). Give ranges, not promises.
+- End with the honest-consultation box: "Tell us your budget and we'll tell you honestly what is realistic."
+- Link the home page profit calculator (https://amazioo.com/#calculator) where it fits.
+
+## Success stories (real only)
+The owner will send real client stories. Publish them only when he provides: what the client needed, what we did, the result, rough timeline, and the client's permission (name or anonymous, e.g. "a wholesale seller from Lahore"). Hide account IDs, order numbers and personal details. Add a line: "Every account is different; this is one client's result, not a promise." Use `"topic": "selling-on-amazon"` (or the matching topic) and `"glyph": "WIN"` in the guide meta. Never invent a story, client, quote or number.

@@ -39,6 +39,13 @@ Each slug becomes src/guides/<slug>.md. Services must be ids from src/services.j
 | 28 | amazon-ungating-category-brand-asin | category vs brand approval amazon | brand-approval | todo |
 | 30 | amazon-seller-verification-video-call | amazon seller verification video call | account-reinstatement, us-llc, uk-ltd | todo |
 | 31 | amazon-tax-interview-w8ben-foreign-llc | amazon tax interview w-8ben foreign owned llc | irs-tax-filing, us-llc | todo |
+| 38 | how-much-money-to-start-amazon-business | how much money do i need to start selling on amazon | amazon-wholesale, amazon-private-label, amazon-online-arbitrage | todo |
+| 39 | is-amazon-fba-worth-it | is amazon fba worth it | amazon-private-label, amazon-wholesale | todo |
+| 40 | questions-before-investing-in-amazon-business | investing in an amazon business | amazon-wholesale, amazon-private-label, one-to-one-call | todo |
+| 41 | amazon-automation-scams-how-to-spot | amazon automation scam | amazon-wholesale, amazon-private-label, one-to-one-call | todo |
+| 42 | wholesale-vs-private-label-cost-and-time | amazon wholesale vs private label investment | amazon-wholesale, amazon-private-label | todo |
+| 43 | amazon-profit-calculation-fees-ppc-returns | how to calculate amazon profit | amazon-ppc, amazon-wholesale, amazon-private-label | todo |
+| 44 | start-amazon-usa-uk-business-from-pakistan | how to start amazon business from pakistan | us-llc, uk-ltd, bank-account, amazon-wholesale | todo |
 | 8 | amazon-fba-prep-center-uk | amazon fba prep center uk | 3pl | later (owner: prep/3PL topics later) |
 | 27 | amazon-fba-prep-after-amazon-ended-prep-service | amazon fba prep service ended 2026 | 3pl | later (owner: prep/3PL topics later) |
 | 34 | amazon-fbm-prepaid-return-labels-december-2026 | amazon prepaid return label fbm december 18 | amazon-private-label, amazon-wholesale, account-reinstatement | later (owner: focus on service topics first) |

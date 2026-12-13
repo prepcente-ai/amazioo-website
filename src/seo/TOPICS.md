@@ -12,7 +12,7 @@ Each slug becomes src/guides/<slug>.md. Services must be ids from src/services.j
 | 4 | uk-vat-registration-amazon-sellers | uk vat registration for amazon sellers | uk-vat, uk-ltd, 3pl | done 2026-12-07 |
 | 5 | amazon-private-label-vs-wholesale | private label vs wholesale amazon | amazon-private-label, amazon-wholesale, amazon-online-arbitrage | done 2026-12-09 |
 | 6 | amazon-section-3-deactivation | amazon section 3 deactivation | section-3, account-reinstatement | done 2026-12-11 |
-| 45 | amazon-bundle-policy-january-2027 | amazon bundle policy 2027 | brand-approval, amazon-wholesale, amazon-online-arbitrage | todo TIMELY (Amazon rule from 11 Jan 2027; verified on News_Amazon post sellercentral.amazon.com/seller-forums/discussions/t/da850a57-839d-4e38-a96f-298dbc450b69; write by Mon 12-14) |
+| 45 | amazon-bundle-policy-january-2027 | amazon bundle policy 2027 | brand-approval, amazon-wholesale, amazon-online-arbitrage | done 2026-12-14 |
 | 36 | amazon-account-deactivated-vs-suspended | amazon seller account deactivated | account-reinstatement, section-3 | todo (GSC: "amazon seller account deactivated" impressions) |
 | 35 | what-can-i-sell-on-amazon-without-approval | what can i sell on amazon without approval | brand-approval, amazon-wholesale, amazon-online-arbitrage | todo (GSC: site already shows for this + "amazon auto approval list") |
 | 29 | amazon-plan-of-action-how-to-write | amazon plan of action | account-reinstatement, section-3 | todo |

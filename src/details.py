@@ -151,8 +151,8 @@ D = {
   faqs=[("WooCommerce or Shopify?", "Both work well. We'll recommend one based on your budget and needs."),
         ("Can you add a store to my current website?", "Yes, if it runs on WordPress.")]),
 "trademark-registration": dict(
-  intro=["A registered trademark protects your brand name and logo, and it's the key to Amazon Brand Registry.",
-         "We handle the process from search to submission, so your application is filed correctly the first time."],
+  intro=["Trademark registration protects your brand name and logo in the countries where you sell, and a registered or pending trademark is what Amazon Brand Registry asks for.",
+         "We handle trademark registration for Amazon sellers and online brands in the US and UK, from the conflict search and class choice to filing with the USPTO or UKIPO, so your application is filed correctly the first time."],
   included=["Trademark search for conflicts", "Choosing the right classes and goods", "Preparing the application", "Filing with the right trademark office", "Tracking the application", "Help responding to office actions"],
   who=["Private Label sellers", "Brands applying for Amazon Brand Registry", "Any business protecting its name"],
   faqs=[("Which countries can you file in?", "We can advise on the US, UK and other markets depending on where you sell."),

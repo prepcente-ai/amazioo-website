@@ -245,4 +245,26 @@ X = {
             ("Do I need a seller account to enrol?", "No. Amazon allows brands to enrol even if they do not sell on Amazon, but features such as A+ Content and Brand Stores need a selling account."),
         ],
     },
+    "trademark-registration": {
+        "need": [
+            "The brand name, and your logo if you want to protect it too",
+            "The products you sell or plan to sell, so we can choose the right classes and goods",
+            "Who will own the trademark (you personally or your company), with the owner's full name and address",
+            "The countries or Amazon marketplaces where you sell or plan to sell",
+            "Any earlier trademark filings or office letters for this brand",
+        ],
+        "more": [
+            ("Search before you file", "A trademark office can refuse a name that is too close to an existing mark for similar goods, and a third party can oppose it. A search before filing costs far less than a refused application or a rebrand after your packaging is printed."),
+            ("A trademark protects one country or region", "A UK trademark protects your brand in the UK and the Isle of Man only, and a US trademark protects it in the United States. File where you sell. Amazon Brand Registry accepts trademarks from approved government offices, so the office should match the marketplaces you care about."),
+            ("Sellers outside the US need a US attorney for USPTO filings", "Since August 3, 2019, the USPTO requires foreign-domiciled applicants, such as sellers living in Pakistan, the UK or the UAE, to be represented by a lawyer licensed in the United States. Every applicant must also give a real domicile address. We work with US-licensed attorneys for these filings."),
+            ("What happens after a UK filing", "GOV.UK says the UK Intellectual Property Office sends an examination report within 2 to 3 weeks, you have 2 months to resolve any objections, and the application is then published for 2 months so others can oppose it. With no issues, a UK trademark is usually granted around 3 to 4 months after you apply, and it lasts 10 years before renewal."),
+            ("You can start Brand Registry while you wait", "Amazon accepts a pending trademark application for Brand Registry in many cases, so you do not always have to wait for registration. The brand name you enrol must match the trademark exactly, so file the name exactly as it appears on your product."),
+        ],
+        "faqs": [
+            ("How long does trademark registration take?", "It depends on the office. In the UK, GOV.UK says it usually takes around 3 to 4 months if there are no issues. US applications usually take longer, often many months. Objections or oppositions add time in both."),
+            ("Should I register a word mark or a logo?", "For most sellers the brand name as a word mark comes first, because it protects the name in any font or style and is what Amazon Brand Registry matches against. A logo can be filed as well if it is an important part of your brand."),
+            ("Can you guarantee my trademark will be approved?", "No. The trademark office decides. We search for conflicts first and tell you honestly about any risk before you file, so you can choose a stronger name if needed."),
+            ("Who owns the trademark?", "You do. The application is filed in your name or your company's name, never ours."),
+        ],
+    },
 }

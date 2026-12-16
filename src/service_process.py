@@ -6,4 +6,5 @@ PROCESS = {
     "account-reinstatement": ("How we work on your reinstatement", ["Read the notice and your Account Health page", "Find the real root cause", "Collect invoices and supporting documents", "Write a clear plan of action", "Submit once and handle Amazon's replies"]),
     "brand-approval": ("How we get you approved", ["Check which brands and categories are restricted", "Find an authorised supplier or distributor", "Get invoices that match Amazon's rules", "Apply in Seller Central", "List the products and start selling"]),
     "section-3": ("How we handle a Section 3 case", ["Review the Section 3 notice and account", "Work out what Amazon is concerned about", "Gather evidence and documents", "Prepare a complete, honest appeal", "Submit and follow up with Amazon"]),
+    "amazon-wholesale": ("How we run your wholesale account", ["Check your account, budget and categories", "Research products and authorised suppliers", "Apply to suppliers and get brand approvals", "Order, prep and send stock to FBA", "Price, restock and watch account health"]),
 }

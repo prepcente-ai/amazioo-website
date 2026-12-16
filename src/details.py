@@ -60,12 +60,13 @@ D = {
         ("Can my brand name be printed on a sticker or label?", "For Brand Registry, Amazon asks for a product or packaging photo with the brand name permanently affixed. Stickers, labels and tags do not count, so we plan your packaging with this in mind."),
         ("Is Private Label better than Wholesale?", "Neither is better for everyone. Private Label needs more upfront work and investment but gives you your own brand; Wholesale sells existing brands with less product risk. We'll compare both for your budget on a call.")]),
 "amazon-wholesale": dict(
-  intro=["Wholesale means buying established brands' products in bulk from authorised distributors and selling them on Amazon. You sell products people already search for, so it can be a faster route to steady sales.",
-         "We find profitable products, help open supplier accounts, list the products and manage stock, pricing and the Buy Box, A to Z."],
+  intro=["Amazon wholesale means buying genuine branded products in bulk from the brand or its authorised distributors and reselling them on existing Amazon listings. You sell products people already search for, so you do not have to build a new brand or create demand from zero.",
+         "Our Amazon wholesale account management service handles it A to Z: product and supplier research, supplier applications, brand approvals with the right invoices, listings, FBA shipments, pricing for the Featured Offer (Buy Box) and day-to-day account health. The supplier accounts and the Amazon account stay in your name."],
   included=["Product and brand research with profit and sales estimates", "Finding authorised distributors and opening supplier accounts", "Brand approvals where needed", "Listing products and matching to the right ASINs", "Repricing strategy to win the Buy Box", "Purchase orders, shipments and inventory planning", "Account health monitoring and customer service"],
   who=["Sellers who want lower-risk, steady sales", "Businesses with capital to invest in inventory", "Private Label sellers adding a second income stream"],
   faqs=[("Is wholesale safer than Private Label?", "It usually has lower product risk because demand already exists, but margins can be smaller. We'll help you compare on a call."),
-        ("Do you provide supplier contacts?", "We help you find and apply to authorised suppliers that fit your budget and categories.")]),
+        ("Do you provide supplier contacts?", "We help you find and apply to authorised suppliers that fit your budget and categories."),
+        ("Can I sell wholesale on Amazon from Pakistan or the UK?", "Yes, many wholesale sellers live outside the marketplace they sell in. You will usually need a company (for example a US LLC or UK LTD) that suppliers will accept, a bank or payment account, and a prep centre or FBA for the stock. We can help with each step.")]),
 "amazon-online-arbitrage": dict(
   intro=["Amazon online arbitrage means buying genuine, discounted products from online retailers and reselling them on Amazon for a profit. It's a practical way to start selling on Amazon with a smaller budget than wholesale or private label.",
          "Our team finds profitable deals, checks restrictions, brand complaint risk and Amazon fees before you buy, then helps you prep, ship to FBA and manage the account."],

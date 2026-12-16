@@ -118,10 +118,17 @@ X = {
         "more": [
             ("How wholesale works", "You buy genuine branded products in bulk from the brand or its authorised distributors and sell them on existing Amazon listings. Profit comes from good buying, fast-moving products and smart pricing, not from creating a new brand."),
             ("Why supplier quality matters", "Amazon can ask for invoices at any time. Buying only from authorised sources protects your account from authenticity complaints and gives you the paperwork you need for brand approvals."),
+            ("Check the supplier before the first order", "Amazon's own seller guide says sellers are responsible for selling authentic products, and suggests checking a supplier's business licence and, for branded goods, a brand authorisation letter. We also check the address, reviews and complaints before you pay. Retail-to-retail drop shipping is not allowed, and Amazon says auctions and liquidation are not valid sources of supply."),
+            ("Invoices that work for brand approval", "For many restricted brands and categories, Amazon's seller guide asks for a purchase invoice from a manufacturer or distributor dated within the last 180 days, showing a combined purchase of at least 10 units, with your name and address matching your seller account. Requirements can differ by brand and category, so we check the exact request in Seller Central before you buy."),
+            ("Winning the Featured Offer (Buy Box)", "Several sellers usually share one wholesale listing, and Amazon features the most competitive offers. Amazon says price, fast and reliable delivery, a good order experience and having stock all matter, and an out-of-stock item cannot be featured. We price and restock with this in mind instead of racing to the lowest price."),
+            ("What the first months look like", "The early work is research, supplier applications and approvals, so the first orders take time. Some suppliers will not open an account for new sellers, and margins on wholesale products are often thin. Results vary, and we tell you honestly if a product or budget does not look workable."),
         ],
         "faqs": [
             ("How much money do I need to start wholesale?", "It depends on the products and suppliers' minimum orders. We look at your budget on the first call and suggest a realistic starting plan instead of a one-size-fits-all number."),
             ("Can you open supplier accounts for me?", "We find suppliers, prepare your applications and help you through approval. The account is in your company's name, so you stay in control."),
+            ("Why won't some distributors open an account for me?", "Many distributors only work with registered businesses, and some ask for a company address, tax details or a resale certificate, or prefer sellers with a sales history. Having a proper company and complete paperwork ready makes approval more likely, though the supplier always decides."),
+            ("Do I need a Professional selling plan?", "For a wholesale business it is the usual choice, because it allows bulk listing tools and selling to Amazon Business customers. Amazon lists the plan as a monthly fee plus selling fees; check the current fee on Amazon's pricing page."),
+            ("Can you guarantee profit or the Buy Box?", "No. Amazon decides which offer is featured, and prices, competition and fees change. We aim for products with healthy demand and margins and show you the numbers before you buy."),
         ],
     },
     "3pl": {

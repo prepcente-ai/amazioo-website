@@ -13,7 +13,7 @@ Each slug becomes src/guides/<slug>.md. Services must be ids from src/services.j
 | 5 | amazon-private-label-vs-wholesale | private label vs wholesale amazon | amazon-private-label, amazon-wholesale, amazon-online-arbitrage | done 2026-12-09 |
 | 6 | amazon-section-3-deactivation | amazon section 3 deactivation | section-3, account-reinstatement | done 2026-12-11 |
 | 45 | amazon-bundle-policy-january-2027 | amazon bundle policy 2027 | brand-approval, amazon-wholesale, amazon-online-arbitrage | done 2026-12-14 |
-| 36 | amazon-account-deactivated-vs-suspended | amazon seller account deactivated | account-reinstatement, section-3 | todo (GSC: "amazon seller account deactivated" impressions) |
+| 36 | amazon-account-deactivated-vs-suspended | amazon seller account deactivated | account-reinstatement, section-3 | done 2026-12-18 |
 | 35 | what-can-i-sell-on-amazon-without-approval | what can i sell on amazon without approval | brand-approval, amazon-wholesale, amazon-online-arbitrage | todo (GSC: site already shows for this + "amazon auto approval list") |
 | 29 | amazon-plan-of-action-how-to-write | amazon plan of action | account-reinstatement, section-3 | todo |
 | 25 | uk-companies-house-id-verification | companies house identity verification | company-id-verification, uk-ltd | todo (raised 2026-12-13: GOV.UK press release 17 Sep 2026, updated 11 Dec 2026, first prosecutions of unverified directors; existing directors verify with next confirmation statement) |

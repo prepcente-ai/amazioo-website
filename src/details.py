@@ -243,11 +243,11 @@ D = {
   faqs=[("Can you help with a limited PayPal account?", "We can review the issue and help you respond."),
         ("Do I need a company?", "A business account works best with a registered company.")]),
 "irs-tax-filing": dict(
-  intro=["US companies, including LLCs owned by non-residents, have yearly filing requirements with the IRS. Missing them can mean penalties.",
-         "We prepare and file your IRS returns correctly and on time."],
+  intro=["US tax filing for foreign-owned LLCs: a US LLC owned by a non-resident usually has to file Form 5472 with a pro forma Form 1120 every year it has transactions with its owner, even with no sales. The IRS penalty for missing it starts at $25,000.",
+         "We prepare your Form 5472 and pro forma 1120, fax or mail them to the right IRS address on time, and help you catch up on missed years."],
   included=["Review of your company type and filing needs", "Collecting records", "Preparing the required forms", "Filing with the IRS", "Deadline reminders"],
   who=["US LLC and corporation owners", "Non-resident business owners", "Amazon and Walmart sellers"],
-  faqs=[("I have a US LLC but no US income. Do I still need to file?", "Often yes. We'll check what applies to your company."),
+  faqs=[("I have a US LLC but no US income. Do I still need to file?", "Often yes. A foreign-owned single-member LLC usually files Form 5472 with a pro forma Form 1120 whenever it had transactions with its owner, such as formation costs or money paid in. We check what applies to your company."),
         ("Can you file for past years?", "We can review your situation and help catch up.")]),
 "sales-tax": dict(
   intro=["US sales tax rules depend on where you sell and how much. Marketplaces collect some of it, but you may still have obligations.",

@@ -3,6 +3,28 @@
 # Rules: no invented prices, numbers, guarantees or client results. Facts must be checkable.
 
 X = {
+    "irs-tax-filing": {
+        "need": [
+            "Your LLC's formation documents and EIN letter",
+            "The owner's full name, address, country of residence and foreign tax ID number, if you have one",
+            "Bank and payment statements for the tax year (US bank, Payoneer, Wise, Stripe, Amazon or Shopify payouts)",
+            "A list of money you put into the LLC or took out of it during the year, and who paid the formation costs",
+            "Copies of any earlier IRS filings or IRS letters for the company",
+        ],
+        "more": [
+            ("Who has to file Form 5472", "The IRS calls a US LLC that is wholly owned by one foreign person a foreign-owned U.S. disregarded entity. Its instructions say such an LLC must file a pro forma Form 1120 with Form 5472 attached for any year it has a reportable transaction with a related party, such as its owner. Most single-member LLCs owned by sellers in Pakistan, the UK or the UAE fall in this group."),
+            ("Reportable transactions are wider than most owners think", "For a foreign-owned single-member LLC, the IRS counts amounts paid or received in connection with forming, dissolving, acquiring or disposing of the company, including contributions to it and distributions from it. Paying the formation fee yourself or moving money between you and the LLC can be enough, even in a year with no sales."),
+            ("Paper only, sent to a special address", "The Form 5472 instructions say a foreign-owned U.S. disregarded entity cannot file Form 5472 electronically. The return is faxed or mailed to a special IRS unit in Ogden, Utah, with 'Foreign-owned U.S. DE' written across the top of the Form 1120, not to the normal Form 1120 addresses."),
+            ("Deadline and extension", "Form 5472 is due with the pro forma Form 1120, by that return's due date. For an LLC that uses the calendar year this is normally April 15. An extension can be requested on Form 7004, which must be faxed or mailed by the regular due date."),
+            ("The penalty is serious", "The IRS can assess a $25,000 penalty for not filing Form 5472 on time and in the right way, and a substantially incomplete form counts as not filing. If the failure continues more than 90 days after an IRS notice, a further $25,000 can apply for each 30-day period, and the IRS says there is no maximum."),
+        ],
+        "faqs": [
+            ("My LLC had no sales this year. Do I still need to file Form 5472?", "Often yes. The trigger is a reportable transaction with a related party, not profit. Paying formation costs or putting money into the LLC can count, so most new foreign-owned LLCs need to file in their first year."),
+            ("Can Form 5472 be filed online?", "Not for a foreign-owned single-member LLC. The IRS instructions say it must be faxed or mailed to a special address, so make sure whoever files for you keeps the fax confirmation or mailing proof."),
+            ("Is Form 5472 the same as paying US income tax?", "No. Form 5472 is an information return. Whether you owe US income tax is a separate question that depends on your activities and your country's tax treaty. We tell you what applies and when you should speak to a tax adviser in your country as well."),
+            ("I missed Form 5472 for past years. What now?", "Do not ignore it. We review which years are missing, prepare the late returns and explain the options. The IRS decides on any penalty, so we cannot promise it will be removed."),
+        ],
+    },
     "account-reinstatement": {
         "need": [
             "The exact deactivation or suspension notice from Seller Central (screenshot or copied text)",

@@ -403,5 +403,14 @@ ErrorDocument 404 /404.html
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
 </IfModule>
 """)
+# Links to index.html redirect to the folder URL (Ahrefs: "page has links to redirect"); link to the final URL instead.
+import re as _re2
+for _f in ROOT.rglob("*.html"):
+    if any(x in _f.parts for x in (".git", "src")) or _f.name.startswith("google"): continue
+    _h = _f.read_text(); _n = _h
+    _n = _n.replace('href="https://amazioo.com/index.html"', 'href="https://amazioo.com/"').replace('href="https://blog.amazioo.com/index.html"', 'href="https://blog.amazioo.com/"')
+    if not _f.relative_to(ROOT).parts[0] == "blog":
+        _n = _re2.sub(r'href="(?:\.\./)*index\.html"', 'href="/"', _n).replace('href="/index.html"', 'href="/"')
+    if _n != _h: _f.write_text(_n)
 OG.save_cache()
 print("sitemap urls:", len(URLS), "blog urls:", len(BLOG_URLS))

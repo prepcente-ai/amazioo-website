@@ -28,6 +28,12 @@ BLOG_TOPICS = {k: v for k, v in BLOG_TOPICS.items()}
 _svc_topic = {sid: tid for tid, t in BLOG_TOPICS.items() for sid in t["services"]}
 POPULAR = ["us-llc", "uk-ltd", "trademark-registration", "account-reinstatement", "brand-approval", "amazon-wholesale"]
 
+def topic_desc(b):
+    # Meta description 120-158 chars (Ahrefs: "too short" under ~110)
+    for suf in (" Free, practical guides from Amazioo for Amazon and ecommerce sellers in the US and UK.", " Free, practical guides from Amazioo for Amazon and online sellers.", " Practical guides from Amazioo."):
+        if len(b) < 120 and len(b + suf) <= 158: return b + suf
+    return b
+
 def post_topic(g):
     if g.get("topic") in BLOG_TOPICS: return g["topic"]
     for sid in g.get("services", []):
@@ -178,7 +184,7 @@ def build_blog_pages():
 {cta_band()}
 <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Blog", "item": BLOG_URL}, {"@type": "ListItem", "position": 2, "name": t["name"], "item": canon}]})}</script>
 '''
-        (BLOG_DIR / "topics" / f"{tid}.html").write_text(blog_render(f'{t["name"]}: Articles | Amazioo Blog', t["blurb"], canon, body, "page-blog-topic",
+        (BLOG_DIR / "topics" / f"{tid}.html").write_text(blog_render(f'{t["name"]}: Articles | Amazioo Blog', topic_desc(t["blurb"]), canon, body, "page-blog-topic",
             og_img=BLOG_BASE + "/" + OG.make_og(ROOT, f"blog/og/topic-{tid}.jpg", t["name"], "Amazioo Blog topic", t["glyph"], t["color"], "blog.amazioo.com")[5:]))
 
     # ----- posts -----

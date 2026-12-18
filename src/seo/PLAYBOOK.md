@@ -88,3 +88,9 @@ People who want to invest in an Amazon business are our best clients, so topics 
 
 ## Success stories (real only)
 The owner will send real client stories. Publish them only when he provides: what the client needed, what we did, the result, rough timeline, and the client's permission (name or anonymous, e.g. "a wholesale seller from Lahore"). Hide account IDs, order numbers and personal details. Add a line: "Every account is different; this is one client's result, not a promise." Use `"topic": "selling-on-amazon"` (or the matching topic) and `"glyph": "WIN"` in the guide meta. Never invent a story, client, quote or number.
+
+## Ahrefs Site Audit emails (added 2026-12-18)
+Ahrefs (free account, project "Amazioo") crawls amazioo.com about once a week and emails the results ("Ahrefs Site Audit").
+On health-check days (Tue/Thu/Sat) and on Sunday research, search Gmail with the connector for `from:ahrefs newer_than:8d`. If a Site Audit email is there, read it and fix every Error and every Warning that our build controls (meta description length, links to redirects, slow pages, missing from sitemap, broken links, missing alt text). Note in LOG.md which Ahrefs issues were fixed and which are not ours to fix. Ignore Ahrefs marketing emails.
+Known and accepted: contact.html?service=... pages are noindex (canonical to contact.html); "changed pages", "title/meta changed" notices are just our own improvements.
+Lessons from Ahrefs so far: link to final URLs (never to index.html or old /guides/ paths); keep meta descriptions 120-158 characters on every page, including blog topic pages.

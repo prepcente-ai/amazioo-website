@@ -378,7 +378,7 @@ if GUIDES:
         llms.append(f"- [{g['title']}]({BLOG_BASE}/{g['slug']}.html): {g['description']}")
     llms.append("")
 (ROOT / "llms.txt").write_text("\n".join(llms))
-(ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /src/\n\nSitemap: {BASE}/sitemap.xml\n")
+(ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /src/\n\nSitemap: {BASE}/sitemap.xml\nSitemap: {BLOG_URL}sitemap.xml\n")
 bsm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'] + [f"  <url><loc>{u}</loc><lastmod>{today}</lastmod><priority>{pr}</priority></url>" for u, pr in BLOG_URLS] + ["</urlset>"]
 (BLOG_DIR / "sitemap.xml").write_text("\n".join(bsm) + "\n")
 (BLOG_DIR / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BLOG_URL}sitemap.xml\n")
